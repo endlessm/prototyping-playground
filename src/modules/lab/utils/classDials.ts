@@ -1,10 +1,14 @@
 import type { DialConfig } from 'dialkit/vanilla'
 
-// Class dials: when Inspect selects an element, its own spacing, radius and
-// size classes from its `class="…"` in the component's source, as dials that
-// rewrite one token of that one attribute in the draft. Only plain tokens
-// count; ones behind a variant (`md:p-4`, `hover:rounded-lg`), arbitrary
-// values (`p-[13px]`) and `:class` bindings are left to code.
+// Class dials: when Inspect selects an element, its spacing, typography,
+// radius and size classes from its `class="…"` in the component's source, as
+// dials that rewrite one token of that one attribute in the draft. Only plain
+// tokens count; ones behind a variant (`md:p-4`, `hover:rounded-lg`),
+// arbitrary values (`p-[13px]`) and `:class` bindings are left to code.
+// Common dials the element has no class for yet (padding, margin, gap, the
+// type, radius) are offered too: the first change adds the class, and a
+// select's **Not set** takes it out again. Typography offers the system's own
+// scale, read from its theme (`--text-h1`, `--font-weight-semibold`…).
 // Finding the element in the source is a heuristic, as the rendered DOM keeps
 // no link to it: the longest static class attribute whose tokens are all on
 // the element, or for a button or link with none of its own, its icon.
@@ -16,21 +20,57 @@ export type DialArea =
   | { kind: 'gap' }
   | { kind: 'outline' }
 
-export type ClassFolder = 'spacing' | 'radius' | 'size'
+export type ClassFolder = 'spacing' | 'typography' | 'radius' | 'size'
+export const CLASS_FOLDERS: ClassFolder[] = [
+  'spacing',
+  'typography',
+  'radius',
+  'size',
+]
+
+/** A select's entry that leaves the class out. */
+export const NOT_SET = '\u0000not-set'
+
+export interface DialOption {
+  value: string
+  label: string
+}
 
 export interface ClassDial {
   /** The dial's key in its folder, such as `paddingX`. */
   key: string
   folder: ClassFolder
-  /** The token in the source, such as `px-4`. */
-  token: string
+  /** The token in the source, such as `px-4`; null while there is none. */
+  token: string | null
   /** The utility it belongs to, such as `px` or `rounded-t`. */
   utility: string
   area: DialArea
-  /** The dial's value: a number on the spacing scale, or a keyword. */
+  /**
+   * The dial's value: a number on the spacing scale, or a keyword. Without
+   * a token, a slider starts at what the element renders and a select at
+   * **Not set**.
+   */
   value: number | string
-  /** DialKit's config for it. */
-  config: DialConfig[string]
+  /** A slider's range and step. */
+  range?: [min: number, max: number, step: number]
+  /** A select's entries, without **Not set**. */
+  options?: DialOption[]
+  /** What the element renders without a token, for **Not set**'s label. */
+  rendered?: string
+}
+
+/** The type scale a system's theme declares, as select entries. */
+export interface TypeScale {
+  fontSize: DialOption[]
+  fontWeight: DialOption[]
+  lineHeight: DialOption[]
+  letterSpacing: DialOption[]
+}
+export const NO_TYPE_SCALE: TypeScale = {
+  fontSize: [],
+  fontWeight: [],
+  lineHeight: [],
+  letterSpacing: [],
 }
 
 const ALL: Side[] = ['top', 'right', 'bottom', 'left']
@@ -39,15 +79,6 @@ const Y: Side[] = ['top', 'bottom']
 
 // Each spacing utility: its dial's key and the space it changes.
 const SPACING: Record<string, [string, DialArea]> = {
-  m: ['margin', { kind: 'margin', sides: ALL }],
-  mx: ['marginX', { kind: 'margin', sides: X }],
-  my: ['marginY', { kind: 'margin', sides: Y }],
-  mt: ['marginTop', { kind: 'margin', sides: ['top'] }],
-  mr: ['marginRight', { kind: 'margin', sides: ['right'] }],
-  mb: ['marginBottom', { kind: 'margin', sides: ['bottom'] }],
-  ml: ['marginLeft', { kind: 'margin', sides: ['left'] }],
-  ms: ['marginStart', { kind: 'margin', sides: ['left'] }],
-  me: ['marginEnd', { kind: 'margin', sides: ['right'] }],
   p: ['padding', { kind: 'padding', sides: ALL }],
   px: ['paddingX', { kind: 'padding', sides: X }],
   py: ['paddingY', { kind: 'padding', sides: Y }],
@@ -57,6 +88,15 @@ const SPACING: Record<string, [string, DialArea]> = {
   pl: ['paddingLeft', { kind: 'padding', sides: ['left'] }],
   ps: ['paddingStart', { kind: 'padding', sides: ['left'] }],
   pe: ['paddingEnd', { kind: 'padding', sides: ['right'] }],
+  m: ['margin', { kind: 'margin', sides: ALL }],
+  mx: ['marginX', { kind: 'margin', sides: X }],
+  my: ['marginY', { kind: 'margin', sides: Y }],
+  mt: ['marginTop', { kind: 'margin', sides: ['top'] }],
+  mr: ['marginRight', { kind: 'margin', sides: ['right'] }],
+  mb: ['marginBottom', { kind: 'margin', sides: ['bottom'] }],
+  ml: ['marginLeft', { kind: 'margin', sides: ['left'] }],
+  ms: ['marginStart', { kind: 'margin', sides: ['left'] }],
+  me: ['marginEnd', { kind: 'margin', sides: ['right'] }],
   gap: ['gap', { kind: 'gap' }],
   'gap-x': ['gapX', { kind: 'gap' }],
   'gap-y': ['gapY', { kind: 'gap' }],
@@ -127,6 +167,41 @@ export const SIZE_WORDS = [
   'prose',
   'none',
 ]
+const ALIGNS = ['left', 'center', 'right', 'justify', 'start', 'end']
+// Typography's dials: their utility and the type scale entry they offer.
+const TYPE: Record<
+  'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing' | 'textAlign',
+  string
+> = {
+  fontSize: 'text',
+  fontWeight: 'font',
+  lineHeight: 'leading',
+  letterSpacing: 'tracking',
+  textAlign: 'text',
+}
+
+// The order dials take in their folder, whatever the class order.
+const ORDER = [
+  ...Object.values(SPACING).map(([key]) => key),
+  ...Object.keys(TYPE),
+  ...Object.values(RADIUS_SIDES),
+  ...Object.values(SIZE),
+]
+
+/** What an element renders for each dial a missing class could add. */
+export const RENDERED_PROPERTY: Record<string, string> = {
+  paddingX: 'padding-left',
+  paddingY: 'padding-top',
+  marginX: 'margin-left',
+  marginY: 'margin-top',
+  gap: 'row-gap',
+  fontSize: 'font-size',
+  fontWeight: 'font-weight',
+  lineHeight: 'line-height',
+  letterSpacing: 'letter-spacing',
+  textAlign: 'text-align',
+  radius: 'border-top-left-radius',
+}
 
 const SCALE = /^\d+(?:\.\d+)?$/
 const FRACTION = /^\d+\/\d+$/
@@ -140,8 +215,139 @@ const SIZE_UTILITIES = Object.keys(SIZE).sort((a, b) => b.length - a.length)
 const sliderMax = (value: number, floor: number) =>
   Math.max(floor, Math.ceil(Math.abs(value) * 2))
 
+const named = (options: DialOption[], name: string) =>
+  options.some((option) => option.value === name)
+const plain = (names: string[]) =>
+  names.map((name) => ({ value: name, label: name }))
+
+// --- The system's type scale ---
+
+const FAMILIES: [keyof TypeScale, string][] = [
+  ['fontSize', '--text-'],
+  ['fontWeight', '--font-weight-'],
+  ['lineHeight', '--leading-'],
+  ['letterSpacing', '--tracking-'],
+]
+// `--text-*` also holds the theme's text colours and shadows.
+const NOT_SIZES = /^(?:color|shadow)-/
+
+// `1.125rem` reads better as the pixels it renders.
+function shownSize(value: string) {
+  const rem = /^(-?\d*\.?\d+)rem$/.exec(value.trim())
+  return rem ? `${Number(rem[1]) * 16}px` : value.trim()
+}
+const pixels = (value: string) => Number.parseFloat(shownSize(value)) || 0
+
+/**
+ * The type scale of a system's theme tokens: each size, weight, line height
+ * and letter spacing it declares, named as its class writes it (`2_8xl` is
+ * `text-2.8xl`) and labelled with its value. Sizes and weights go smallest
+ * first; the rest keep the theme's order.
+ */
+export function typeScale(
+  tokens: { name: string; value: string }[],
+): TypeScale {
+  const scale: TypeScale = {
+    fontSize: [],
+    fontWeight: [],
+    lineHeight: [],
+    letterSpacing: [],
+  }
+  const values: Record<string, string> = {}
+  for (const token of tokens)
+    for (const [family, prefix] of FAMILIES) {
+      if (!token.name.startsWith(prefix)) continue
+      const raw = token.name.slice(prefix.length)
+      // `--text-h1--line-height` belongs to `text-h1`; escapes aren't names.
+      if (!raw || raw.includes('--') || raw.includes('\\')) continue
+      if (family === 'fontSize' && NOT_SIZES.test(raw)) continue
+      const name = raw.replaceAll('_', '.')
+      if (named(scale[family], name)) continue
+      values[`${family}:${name}`] = token.value
+      scale[family].push({
+        value: name,
+        label: `${name} · ${shownSize(token.value)}`,
+      })
+    }
+  const by = (family: keyof TypeScale) => (option: DialOption) =>
+    pixels(values[`${family}:${option.value}`] ?? '')
+  for (const family of ['fontSize', 'fontWeight'] as const) {
+    const size = by(family)
+    scale[family].sort((a, b) => size(a) - size(b))
+  }
+  // Tailwind's own `leading-none` isn't a theme token.
+  if (!named(scale.lineHeight, 'none'))
+    scale.lineHeight.unshift({ value: 'none', label: 'none · 1' })
+  return scale
+}
+
+// --- Dials for the tokens an element has ---
+
+function typeDial(bare: string, scale: TypeScale): ClassDial | null {
+  const base = {
+    folder: 'typography' as const,
+    area: { kind: 'outline' } as const,
+  }
+  const text = /^text-(.+)$/.exec(bare)?.[1]
+  if (text && ALIGNS.includes(text))
+    return {
+      ...base,
+      key: 'textAlign',
+      token: bare,
+      utility: 'text',
+      value: text,
+      options: plain(ALIGNS),
+    }
+  if (text && named(scale.fontSize, text))
+    return {
+      ...base,
+      key: 'fontSize',
+      token: bare,
+      utility: 'text',
+      value: text,
+      options: scale.fontSize,
+    }
+  const weight = /^font-(.+)$/.exec(bare)?.[1]
+  if (weight && named(scale.fontWeight, weight))
+    return {
+      ...base,
+      key: 'fontWeight',
+      token: bare,
+      utility: 'font',
+      value: weight,
+      options: scale.fontWeight,
+    }
+  const leading = /^leading-(.+)$/.exec(bare)?.[1]
+  if (leading && (named(scale.lineHeight, leading) || SCALE.test(leading)))
+    return {
+      ...base,
+      key: 'lineHeight',
+      token: bare,
+      utility: 'leading',
+      value: leading,
+      // `leading-6` is on the spacing scale, outside the theme's names.
+      options: named(scale.lineHeight, leading)
+        ? scale.lineHeight
+        : [{ value: leading, label: leading }, ...scale.lineHeight],
+    }
+  const tracking = /^tracking-(.+)$/.exec(bare)?.[1]
+  if (tracking && named(scale.letterSpacing, tracking))
+    return {
+      ...base,
+      key: 'letterSpacing',
+      token: bare,
+      utility: 'tracking',
+      value: tracking,
+      options: scale.letterSpacing,
+    }
+  return null
+}
+
 /** The dial for one class token, or null when it isn't one of these. */
-export function classDial(token: string): ClassDial | null {
+export function classDial(
+  token: string,
+  scale: TypeScale = NO_TYPE_SCALE,
+): ClassDial | null {
   if (token.includes(':') || token.includes('[')) return null
   const negative = token.startsWith('-')
   const bare = negative ? token.slice(1) : token
@@ -161,10 +367,12 @@ export function classDial(token: string): ClassDial | null {
       utility,
       area,
       value,
-      config: [value, utility.startsWith('m') ? -max : 0, max, 0.5],
+      range: [utility.startsWith('m') ? -max : 0, max, 0.5],
     }
   }
   if (negative) return null
+  const type = typeDial(bare, scale)
+  if (type) return type
   const radius = /^rounded(?:-(t|r|b|l|tl|tr|br|bl|s|e))?(?:-(.+))?$/.exec(bare)
   if (radius) {
     const side = radius[1] ?? ''
@@ -177,7 +385,7 @@ export function classDial(token: string): ClassDial | null {
       utility: side ? `rounded-${side}` : 'rounded',
       area: { kind: 'outline' },
       value: size,
-      config: { type: 'select', options: RADII, default: size },
+      options: plain(RADII),
     }
   }
   for (const utility of SIZE_UTILITIES) {
@@ -192,40 +400,148 @@ export function classDial(token: string): ClassDial | null {
     }
     if (SCALE.test(rest)) {
       const value = Number(rest)
-      return {
-        ...base,
-        value,
-        config: [value, 0, sliderMax(value, 96), 0.5],
-      }
+      return { ...base, value, range: [0, sliderMax(value, 96), 0.5] }
     }
     if (SIZE_WORDS.includes(rest) || FRACTION.test(rest))
       return {
         ...base,
         value: rest,
-        config: {
-          type: 'select',
-          options: SIZE_WORDS.includes(rest)
-            ? SIZE_WORDS
-            : [rest, ...SIZE_WORDS],
-          default: rest,
-        },
+        options: plain(
+          SIZE_WORDS.includes(rest) ? SIZE_WORDS : [rest, ...SIZE_WORDS],
+        ),
       }
   }
   return null
 }
 
-/** The dials for an element's tokens, the first of each utility. */
-export function classDials(tokens: string[]): ClassDial[] {
-  const dials: ClassDial[] = []
-  for (const token of tokens) {
-    const dial = classDial(token)
-    if (dial && !dials.some((other) => other.key === dial.key)) dials.push(dial)
+// --- Dials for classes the element doesn't have yet ---
+
+/** Reads a CSS property as the selected element renders it. */
+export type ReadRendered = (property: string) => string
+
+// A token, without a variant, that already sets what a dial would, in a way
+// the dial can't read (`px-[13px]`, `text-lg/7`): adding a class would fight it.
+function sets(tokens: string[], key: string, scale: TypeScale) {
+  const plainTokens = tokens
+    .filter((token) => !token.includes(':'))
+    .map((token) => token.replace(/^-/, ''))
+  const starts = (...prefixes: string[]) =>
+    plainTokens.some((token) =>
+      prefixes.some((prefix) => token.startsWith(prefix)),
+    )
+  switch (key) {
+    // A side's own class (`mt-2`) leaves the axis to it.
+    case 'paddingX':
+      return starts('p-', 'px-', 'pl-', 'pr-', 'ps-', 'pe-')
+    case 'paddingY':
+      return starts('p-', 'py-', 'pt-', 'pb-')
+    case 'marginX':
+      return starts('m-', 'mx-', 'ml-', 'mr-', 'ms-', 'me-')
+    case 'marginY':
+      return starts('m-', 'my-', 'mt-', 'mb-')
+    case 'gap':
+      return starts('gap-', 'gap-x-', 'gap-y-', 'space-x-', 'space-y-')
+    case 'fontSize':
+      return plainTokens.some((token) => {
+        if (/^text-\[(?:\d|length:)/.test(token)) return true
+        const sized = /^text-([^/]+)\//.exec(token)?.[1]
+        return Boolean(sized && named(scale.fontSize, sized))
+      })
+    case 'fontWeight':
+      return starts('font-[')
+    case 'lineHeight':
+      return starts('leading-')
+    case 'letterSpacing':
+      return starts('tracking-')
+    case 'textAlign':
+      return false
+    case 'radius':
+      return starts('rounded')
+    default:
+      return true
   }
-  return dials
 }
 
-/** The token a dial writes for a value. */
-export function tokenFor(dial: ClassDial, value: number | string): string {
+const MISSING: { key: string; utility: string; folder: ClassFolder }[] = [
+  { key: 'paddingX', utility: 'px', folder: 'spacing' },
+  { key: 'paddingY', utility: 'py', folder: 'spacing' },
+  { key: 'marginX', utility: 'mx', folder: 'spacing' },
+  { key: 'marginY', utility: 'my', folder: 'spacing' },
+  { key: 'gap', utility: 'gap', folder: 'spacing' },
+  { key: 'fontSize', utility: 'text', folder: 'typography' },
+  { key: 'fontWeight', utility: 'font', folder: 'typography' },
+  { key: 'lineHeight', utility: 'leading', folder: 'typography' },
+  { key: 'letterSpacing', utility: 'tracking', folder: 'typography' },
+  { key: 'textAlign', utility: 'text', folder: 'typography' },
+  { key: 'radius', utility: 'rounded', folder: 'radius' },
+]
+
+function missingDial(
+  entry: (typeof MISSING)[number],
+  scale: TypeScale,
+  read: ReadRendered,
+): ClassDial | null {
+  const rendered = read(RENDERED_PROPERTY[entry.key]!).trim()
+  const base = { ...entry, token: null, rendered }
+  if (entry.folder === 'spacing') {
+    const sides = entry.key === 'gap' ? null : entry.key.endsWith('X') ? X : Y
+    const kind = entry.key.startsWith('padding') ? 'padding' : 'margin'
+    // Snapped to the dial's step: 13px starts at 3.5.
+    const value = Math.round(((Number.parseFloat(rendered) || 0) / 4) * 2) / 2
+    const max = sliderMax(value, 16)
+    return {
+      ...base,
+      area: sides ? { kind, sides } : { kind: 'gap' },
+      value,
+      range: [kind === 'margin' && sides ? -max : 0, max, 0.5],
+    }
+  }
+  const options =
+    entry.folder === 'radius'
+      ? plain(RADII)
+      : entry.key === 'textAlign'
+        ? plain(ALIGNS)
+        : scale[entry.key as keyof TypeScale]
+  if (!options.length) return null
+  return { ...base, area: { kind: 'outline' }, value: NOT_SET, options }
+}
+
+const rank = (dial: ClassDial) => ORDER.indexOf(dial.key)
+
+/**
+ * The dials for an element's tokens, the first of each utility, in a fixed
+ * order. With `read`, the common dials it has no class for are added, at what
+ * the element renders; gap only for a flex or grid container.
+ */
+export function classDials(
+  tokens: string[],
+  scale: TypeScale = NO_TYPE_SCALE,
+  read?: ReadRendered,
+): ClassDial[] {
+  const dials: ClassDial[] = []
+  for (const token of tokens) {
+    const dial = classDial(token, scale)
+    if (dial && !dials.some((other) => other.key === dial.key)) dials.push(dial)
+  }
+  if (read) {
+    const layout = /flex|grid/.test(read('display'))
+    for (const entry of MISSING) {
+      if (dials.some((dial) => dial.key === entry.key)) continue
+      if (entry.key === 'gap' && !layout) continue
+      if (sets(tokens, entry.key, scale)) continue
+      const dial = missingDial(entry, scale, read)
+      if (dial) dials.push(dial)
+    }
+  }
+  return dials.sort((a, b) => rank(a) - rank(b))
+}
+
+/** The token a dial writes for a value, or null to leave the class out. */
+export function tokenFor(
+  dial: ClassDial,
+  value: number | string,
+): string | null {
+  if (value === NOT_SET) return null
   if (dial.folder === 'radius')
     return value === BASE_RADIUS ? dial.utility : `${dial.utility}-${value}`
   if (typeof value === 'number') {
@@ -237,17 +553,37 @@ export function tokenFor(dial: ClassDial, value: number | string): string {
   return `${dial.utility}-${value}`
 }
 
+/** The labels a class panel needs. */
+export interface ClassWords {
+  folders: Record<ClassFolder, string>
+  /** **Not set**, with what the element renders without the class. */
+  notSet: (rendered?: string) => string
+}
+
+/** One dial's DialKit config. */
+function dialConfig(dial: ClassDial, words: ClassWords): DialConfig[string] {
+  if (dial.range) return [dial.value as number, ...dial.range]
+  return {
+    type: 'select',
+    options: [
+      {
+        value: NOT_SET,
+        label: words.notSet(dial.token ? undefined : dial.rendered),
+      },
+      ...(dial.options ?? []),
+    ],
+    default: String(dial.value),
+  }
+}
+
 /** The DialKit config of the selected element's dials, by folder. */
-export function classConfig(
-  dials: ClassDial[],
-  folders: Record<ClassFolder, string>,
-): DialConfig {
+export function classConfig(dials: ClassDial[], words: ClassWords): DialConfig {
   const config: DialConfig = {}
-  for (const folder of ['spacing', 'radius', 'size'] as const) {
+  for (const folder of CLASS_FOLDERS) {
     const own = dials.filter((dial) => dial.folder === folder)
     if (!own.length) continue
-    config[folders[folder]] = Object.fromEntries(
-      own.map((dial) => [dial.key, dial.config]),
+    config[words.folders[folder]] = Object.fromEntries(
+      own.map((dial) => [dial.key, dialConfig(dial, words)]),
     )
   }
   return config
@@ -410,6 +746,33 @@ export function rewriteToken(
     code.slice(0, attribute.valueStart) +
     parts.join('') +
     code.slice(attribute.valueEnd)
+  )
+}
+
+/**
+ * The code with one token of one class attribute changed: replaced, added at
+ * its end (`from` null) or taken out (`to` null). Unchanged when the
+ * attribute no longer holds `from`.
+ */
+export function setToken(
+  code: string,
+  attribute: Pick<ClassAttribute, 'valueStart' | 'valueEnd'>,
+  from: string | null,
+  to: string | null,
+) {
+  if (from && to) return rewriteToken(code, attribute, from, to)
+  const value = code.slice(attribute.valueStart, attribute.valueEnd)
+  let next = value
+  if (from) {
+    const parts = value.split(/(\s+)/)
+    const index = parts.indexOf(from)
+    if (index < 0) return code
+    // The token and the space before it, or after it when it comes first.
+    parts.splice(index > 0 ? index - 1 : index, parts.length > 1 ? 2 : 1)
+    next = parts.join('')
+  } else if (to) next = value.trim() ? `${value.trimEnd()} ${to}` : to
+  return (
+    code.slice(0, attribute.valueStart) + next + code.slice(attribute.valueEnd)
   )
 }
 

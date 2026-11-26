@@ -28,8 +28,10 @@ import {
   classDials,
   elementRange,
   findElementSource,
-  rewriteToken,
+  setToken,
   tokenFor,
+  typeScale,
+  type ClassWords,
   type ElementTraits,
 } from '../utils/classDials'
 import {
@@ -335,18 +337,40 @@ const editorHighlight = computed(() => {
 
 const PROPS = 'props'
 const ELEMENT = 'element'
-const folders = computed(() => ({
-  spacing: t('lab.playground.spacing'),
-  radius: t('lab.playground.radius'),
-  size: t('lab.playground.size'),
+const classWords = computed<ClassWords>(() => ({
+  folders: {
+    spacing: t('lab.playground.spacing'),
+    typography: t('lab.playground.typography'),
+    radius: t('lab.playground.radius'),
+    size: t('lab.playground.size'),
+  },
+  notSet: (rendered) =>
+    rendered
+      ? t('lab.playground.notSetRendered', { value: rendered })
+      : t('lab.playground.notSet'),
 }))
-// The selected element's own classes: only when it has a class attribute of
-// its own, only locally, and only for someone who may change the system.
+const folders = computed(() => classWords.value.folders)
+const scale = computed(() => typeScale(system.value.tokens))
+// The selected element's own classes, and the common ones it lacks at what
+// it renders: only when it has a class attribute of its own, only locally,
+// and only for someone who may change the system.
 const elementDials = computed(() => {
+  void inspector.version.value
   const found = source.value
-  if (!draft.value.editable.value || !found?.attribute || found.depth !== 0)
+  const element = inspector.selected.value
+  if (
+    !draft.value.editable.value ||
+    !found?.attribute ||
+    found.depth !== 0 ||
+    !element
+  )
     return []
-  return classDials(found.attribute.tokens)
+  const style = element.ownerDocument.defaultView?.getComputedStyle(element)
+  return classDials(
+    found.attribute.tokens,
+    scale.value,
+    style ? (property) => style.getPropertyValue(property) : undefined,
+  )
 })
 
 const panels = computed<DialPanel[]>(() => {
@@ -380,7 +404,7 @@ const panels = computed<DialPanel[]>(() => {
     list.push({
       id: ELEMENT,
       name: t('lab.playground.element'),
-      config: classConfig(dials, folders.value),
+      config: classConfig(dials, classWords.value),
       // Its values change as it is dragged; only another element or another
       // set of classes rebuilds it.
       signature: `${source.value!.attribute!.start}|${dials.map((dial) => dial.key).join()}`,
@@ -421,7 +445,11 @@ function valueAt(values: Record<string, unknown>, path: string): unknown {
     )
 }
 
-function dialsChanged(panel: string, dialed: Record<string, DialValue>) {
+function dialsChanged(
+  panel: string,
+  dialed: Record<string, DialValue>,
+  changed: string[],
+) {
   wasReset.value = false
   if (panel === PROPS) {
     for (const control of controls.value.filter(dialable)) {
@@ -437,12 +465,16 @@ function dialsChanged(panel: string, dialed: Record<string, DialValue>) {
   if (!found?.attribute) return
   let code = target.value
   let attribute = found.attribute
+  // Only the dials that moved write: the others may start at what the
+  // element renders, which no class says yet.
   for (const dial of elementDials.value) {
-    const value = valueAt(dialed, `${folders.value[dial.folder]}.${dial.key}`)
+    const path = `${folders.value[dial.folder]}.${dial.key}`
+    if (!changed.includes(path)) continue
+    const value = valueAt(dialed, path)
     if (value === undefined) continue
     const token = tokenFor(dial, value as number | string)
     if (token === dial.token) continue
-    code = rewriteToken(code, attribute, dial.token, token)
+    code = setToken(code, attribute, dial.token, token)
     attribute = attributeAt(code, attribute.start) ?? attribute
   }
   if (code === target.value) return
@@ -506,7 +538,7 @@ const dialHighlight = computed<{ boxes: Box[]; label: string } | null>(() => {
   const size = first.folder === 'spacing' ? spaceSize(boxes, first.area) : null
   return {
     boxes,
-    label: `${folders.value[first.folder]} › ${first.key} = ${first.token}${size === null ? '' : ` · ${size}px`}`,
+    label: `${folders.value[first.folder]} › ${first.key} = ${first.token ?? classWords.value.notSet(first.rendered)}${size === null ? '' : ` · ${size}px`}`,
   }
 })
 

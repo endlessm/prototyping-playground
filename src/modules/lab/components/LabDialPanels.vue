@@ -34,7 +34,8 @@ const props = defineProps<{
   disabled?: boolean
 }>()
 const emit = defineEmits<{
-  change: [panel: string, values: Record<string, DialValue>]
+  /** A panel's values, and the paths of the dials that changed. */
+  change: [panel: string, values: Record<string, DialValue>, changed: string[]]
   /** The dials under the pointer or focus, as paths; empty when none. */
   hover: [panel: string | null, paths: string[]]
 }>()
@@ -48,6 +49,21 @@ const kits = new Map<
 // Values set from outside come back through DialKit's subscription; they
 // aren't changes.
 let applying = false
+
+// DialKit reports all of a panel's values; the last ones tell which changed.
+function flatten(
+  values: Record<string, unknown>,
+  prefix = '',
+  into: Record<string, unknown> = {},
+) {
+  for (const [key, value] of Object.entries(values)) {
+    const path = prefix ? `${prefix}.${key}` : key
+    if (value && typeof value === 'object' && !Array.isArray(value))
+      flatten(value as Record<string, unknown>, path, into)
+    else into[path] = value
+  }
+  return into
+}
 
 // DialKit's look, from the studio's own tokens, so it reads as part of it.
 const LOOK: Record<string, string> = {
@@ -82,9 +98,15 @@ function sync() {
     if (entry?.signature === panel.signature) continue
     entry?.kit.destroy()
     const kit = createDialKit(panel.name, panel.config, { id: panel.id })
+    let last = flatten(kit.getValues() as Record<string, unknown>)
     kit.subscribe((values) => {
-      if (!applying)
-        emit('change', panel.id, values as Record<string, DialValue>)
+      const now = flatten(values as Record<string, unknown>)
+      const changed = Object.keys(now).filter(
+        (path) => now[path] !== last[path],
+      )
+      last = now
+      if (!applying && changed.length)
+        emit('change', panel.id, values as Record<string, DialValue>, changed)
     }, false)
     kits.set(panel.id, { kit, signature: panel.signature })
   }

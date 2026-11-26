@@ -21,8 +21,11 @@ import {
   classDials,
   elementRange,
   findElementSource,
+  NOT_SET,
   rewriteToken,
+  setToken,
   tokenFor,
+  typeScale,
 } from '../../src/modules/lab/utils/classDials'
 
 const prop = (fields: Partial<PropDoc> & { name: string; type: string }) => ({
@@ -121,7 +124,7 @@ describe('[LAB-07] class tokens as dials', () => {
       utility: 'px',
       value: 4,
       area: { kind: 'padding', sides: ['left', 'right'] },
-      config: [4, 0, 16, 0.5],
+      range: [0, 16, 0.5],
     })
     expect(classDial('gap-x-2.5')).toMatchObject({
       key: 'gapX',
@@ -131,7 +134,7 @@ describe('[LAB-07] class tokens as dials', () => {
     expect(classDial('-mt-2')).toMatchObject({
       key: 'marginTop',
       value: -2,
-      config: [-2, -16, 16, 0.5],
+      range: [-16, 16, 0.5],
     })
   })
 
@@ -185,13 +188,185 @@ describe('[LAB-07] class tokens as dials', () => {
   })
 
   test('the dials are grouped in folders', () => {
-    const config = classConfig(classDials(['p-2', 'rounded-md', 'w-4']), {
-      spacing: 'Spacing',
-      radius: 'Radius',
-      size: 'Size',
-    })
+    const config = classConfig(
+      classDials(['p-2', 'rounded-md', 'w-4']),
+      WORDS_FOR_CLASSES,
+    )
     expect(Object.keys(config)).toEqual(['Spacing', 'Radius', 'Size'])
     expect(config.Spacing).toEqual({ padding: [2, 0, 16, 0.5] })
+  })
+
+  test('a select offers Not set first, which leaves the class out', () => {
+    const config = classConfig(classDials(['rounded-md']), WORDS_FOR_CLASSES)
+    const radius = (config.Radius as Record<string, { options: unknown[] }>)
+      .radius!
+    expect(radius.options[0]).toEqual({ value: NOT_SET, label: 'Not set' })
+    expect(tokenFor(classDial('rounded-md')!, NOT_SET)).toBeNull()
+  })
+})
+
+const WORDS_FOR_CLASSES = {
+  folders: {
+    spacing: 'Spacing',
+    typography: 'Typography',
+    radius: 'Radius',
+    size: 'Size',
+  },
+  notSet: (rendered?: string) =>
+    rendered ? `Not set · ${rendered}` : 'Not set',
+}
+
+// A theme as `stylesheetTokens` reads it: Tailwind's scale and the system's.
+const THEME = typeScale([
+  { name: '--text-sm', value: '0.875rem' },
+  { name: '--text-sm--line-height', value: '1.25rem' },
+  { name: '--text-h1', value: '56px' },
+  { name: '--text-2_8xl', value: '28px' },
+  { name: '--text-color-gray-mid', value: '#808097' },
+  { name: '--text-shadow-xs', value: '0px 1px 1px black' },
+  { name: '--font-weight-bold', value: '700' },
+  { name: '--font-weight-normal', value: '400' },
+  { name: '--leading-tight', value: '1.25' },
+  { name: '--leading-body', value: '24px' },
+  { name: '--tracking-thin', value: '-1px' },
+])
+
+describe('[LAB-07] typography dials', () => {
+  test('the theme’s type scale, named as its classes write it, labelled with its value', () => {
+    expect(THEME.fontSize).toEqual([
+      { value: 'sm', label: 'sm · 14px' },
+      { value: '2.8xl', label: '2.8xl · 28px' },
+      { value: 'h1', label: 'h1 · 56px' },
+    ])
+    expect(THEME.fontWeight.map((option) => option.value)).toEqual([
+      'normal',
+      'bold',
+    ])
+    expect(THEME.lineHeight.map((option) => option.value)).toEqual([
+      'none',
+      'tight',
+      'body',
+    ])
+    expect(THEME.letterSpacing).toEqual([
+      { value: 'thin', label: 'thin · -1px' },
+    ])
+  })
+
+  test('size, weight, line height, tracking and alignment tokens are selects', () => {
+    expect(classDial('text-h1', THEME)).toMatchObject({
+      key: 'fontSize',
+      folder: 'typography',
+      utility: 'text',
+      value: 'h1',
+    })
+    expect(classDial('font-bold', THEME)).toMatchObject({
+      key: 'fontWeight',
+      value: 'bold',
+    })
+    expect(classDial('leading-6', THEME)?.options?.[0]).toEqual({
+      value: '6',
+      label: '6',
+    })
+    expect(classDial('tracking-thin', THEME)).toMatchObject({
+      key: 'letterSpacing',
+    })
+    expect(classDial('text-center', THEME)).toMatchObject({
+      key: 'textAlign',
+      value: 'center',
+    })
+    expect(tokenFor(classDial('text-sm', THEME)!, 'h1')).toBe('text-h1')
+  })
+
+  test('colours, families and sizes with a line height are left to code', () => {
+    for (const token of [
+      'text-gray-mid',
+      'text-muted',
+      'font-heading',
+      'text-sm/6',
+      'text-[13px]',
+    ])
+      expect(classDial(token, THEME)).toBeNull()
+  })
+})
+
+describe('[LAB-07] dials for classes the element lacks', () => {
+  const rendered: Record<string, string> = {
+    display: 'flex',
+    'padding-left': '12px',
+    'padding-top': '6px',
+    'margin-left': '0px',
+    'margin-top': '0px',
+    'row-gap': '8px',
+    'font-size': '14px',
+    'font-weight': '400',
+    'line-height': '20px',
+    'letter-spacing': 'normal',
+    'text-align': 'start',
+    'border-top-left-radius': '0px',
+  }
+  const read = (property: string) => rendered[property] ?? ''
+
+  test('the common ones are offered at what the element renders, in a fixed order', () => {
+    const dials = classDials(['flex', 'text-h1', 'px-4'], THEME, read)
+    expect(dials.map((dial) => [dial.key, dial.token])).toEqual([
+      ['paddingX', 'px-4'],
+      ['paddingY', null],
+      ['marginX', null],
+      ['marginY', null],
+      ['gap', null],
+      ['fontSize', 'text-h1'],
+      ['fontWeight', null],
+      ['lineHeight', null],
+      ['letterSpacing', null],
+      ['textAlign', null],
+      ['radius', null],
+    ])
+    expect(dials.find((dial) => dial.key === 'paddingY')).toMatchObject({
+      value: 1.5,
+      utility: 'py',
+    })
+    expect(dials.find((dial) => dial.key === 'fontWeight')).toMatchObject({
+      value: NOT_SET,
+      rendered: '400',
+    })
+  })
+
+  test('a class already setting it, even one the dial can’t read, keeps it out', () => {
+    const keys = classDials(
+      ['p-[13px]', 'text-sm/6', 'leading-[1.1]', 'rounded-[3px]'],
+      THEME,
+      (property) => (property === 'display' ? 'block' : '0px'),
+    ).map((dial) => dial.key)
+    expect(keys).toEqual([
+      'marginX',
+      'marginY',
+      'fontWeight',
+      'letterSpacing',
+      'textAlign',
+    ])
+  })
+
+  test('a side’s own class leaves its axis out', () => {
+    const keys = classDials(['mt-2', 'pl-1'], THEME, read).map(
+      (dial) => dial.key,
+    )
+    expect(keys).toContain('paddingY')
+    expect(keys).toContain('marginX')
+    expect(keys).not.toContain('paddingX')
+    expect(keys).not.toContain('marginY')
+  })
+
+  test('Not set shows what the element renders without the class', () => {
+    const config = classConfig(
+      classDials(['flex'], THEME, read),
+      WORDS_FOR_CLASSES,
+    )
+    const weight = (config.Typography as Record<string, { options: unknown[] }>)
+      .fontWeight!
+    expect(weight.options[0]).toEqual({
+      value: NOT_SET,
+      label: 'Not set · 400',
+    })
   })
 })
 
@@ -257,6 +432,20 @@ describe('[LAB-06] finding a stage element in its source', () => {
     ])!
     expect(found.depth).toBe(1)
     expect(found.attribute?.tokens).toEqual(['text-lg'])
+  })
+
+  test('a missing token is added at the attribute’s end, and Not set takes one out', () => {
+    const header = bestClassAttribute(CARD, ['flex', 'gap-2', 'px-4'])!
+    const added = setToken(CARD, header, null, 'font-bold')
+    expect(added).toContain('<header class="flex gap-2 px-4 font-bold">')
+    expect(setToken(CARD, header, 'gap-2', null)).toContain(
+      '<header class="flex px-4">',
+    )
+    expect(setToken(CARD, header, 'flex', null)).toContain(
+      '<header class="gap-2 px-4">',
+    )
+    const title = bestClassAttribute(CARD, ['text-lg'])!
+    expect(setToken(CARD, title, 'text-lg', null)).toContain('<h2 class="">')
   })
 
   test('a token is rewritten in that one attribute only', () => {

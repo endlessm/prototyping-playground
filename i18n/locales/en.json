@@ -1102,9 +1102,12 @@
       "codeOnly": "Playground can’t start {name}. Its required prop {prop} can only be set in code.",
       "element": "Selected element",
       "spacing": "Spacing",
+      "typography": "Typography",
       "radius": "Radius",
       "size": "Size",
-      "noClassDials": "{element} has no spacing, radius or size classes to change here.",
+      "notSet": "Not set",
+      "notSetRendered": "Not set · {value}",
+      "noClassDials": "{element} has no classes of its own to change here.",
       "elementReadOnly": "Class dials change the draft, so they need permission to change this system.",
       "selected": "Selected {element}",
       "selectionCleared": "Selection cleared"

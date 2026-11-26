@@ -142,6 +142,9 @@ function writeEntry(document: PreviewDocument, options: PreviewOptions) {
   const versions = versionDrafts(document, options)
   const dir = path.join(options.workDir, document.key)
   mkdirSync(dir, { recursive: true })
+  // Tailwind watches an `@source` folder only if it exists when the
+  // stylesheet compiles, so a first version's classes would wait for a restart.
+  if (versions) mkdirSync(versions.dir, { recursive: true })
   const relative = (file: string) => {
     const link = posix(path.relative(dir, file))
     return link.startsWith('.') ? link : `./${link}`
