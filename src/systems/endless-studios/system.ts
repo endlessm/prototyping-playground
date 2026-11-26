@@ -80,6 +80,7 @@ export default {
       'floating-vue': 'runtime/floating-vue.ts',
       '#ui/types': 'runtime/ui-types.ts',
       axios: 'runtime/axios.ts',
+      '~/components/Leader/Generic/AdminCard.vue': 'runtime/AdminCard.vue',
     },
   },
 } satisfies SystemSpec;

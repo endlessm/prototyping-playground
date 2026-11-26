@@ -34,7 +34,7 @@ Implemented in `../runtime/`, installed by `createStudiosApp`, never copied:
 | `useNuxtApp`, `$dayjs`, `useDayjs` (dayjs-nuxt), `useState` | `runtime/nuxt-app.ts` |
 | `useStreamingGraphQLQuery` (`composables/useStreamingGraphQLQuery.ts`) | `runtime/streaming-graphql.ts`: one page of sample items |
 | `useNotificationsCount`, `useBackendError`, `useParentalConsentPolling` (`composables/`) | `runtime/composables.ts`: same query and messages; the error toast is logged; no parental-consent polling, so a k-ID challenge stays open. The originals rely on Nuxt auto-imports inside `.ts` files, which the build gives only to `.vue` files |
-| `resolveProfilePic` (`plugins/mixin.js`) | `runtime/mixin.ts` |
+| `resolveProfilePic`, `resolveImage` (`plugins/mixin.js`) | `runtime/mixin.ts` |
 | `components/Generic/InfiniteScroll.vue` | `runtime/InfiniteScroll.vue`: renders the given items. The original needs `@vueuse/core`, which isn't a dependency here, and aliasing that package would also replace Nuxt UI's copy |
 | `vue-i18n` | `runtime/nuxt-app.ts` (`useI18n`) |
 | `utils/dashboardRoute.ts`, `graphql_schemas/notifications.js` | `runtime/app-modules.ts`: the constants copied components use. The originals import `vue-router` and `graphql-request`, which Studio's dependency check refuses in a system's .ts and .js files |
@@ -44,6 +44,7 @@ Implemented in `../runtime/`, installed by `createStudiosApp`, never copied:
 | `#ui/types` (Nuxt UI's types through Nuxt's alias) | `runtime/ui-types.ts`: the same types from `@nuxt/ui`, for `KID/KIDEmailOption` |
 | `axios` (`plugins/custom/fileUpload.js`, `Task/FileUploadStates/FileCard`) | `runtime/axios.ts`: a cancel token and a POST that reports progress and answers 204, as S3 does. The real package bundles its `package.json`, whose `dist/` paths the build's file check reports as missing |
 | `StudioLayout.vue` (`components/App/`) | `runtime/AppShell.vue`, used by the `shell` option: the same frame around the copied sidebar, top bar and footer, without the global modals and onboarding |
+| `components/Leader/Generic/AdminCard.vue` | `runtime/AdminCard.vue`: the same card. The original imports its icon by a computed path (`SVG/shared/${icon}.vue`), which Studio's import check refuses; this finds the icon among the copied `SVG/shared` files by name and shows none for an icon not copied |
 
 A stand-in is registered in one place:
 
