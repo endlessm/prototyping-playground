@@ -38,7 +38,9 @@ const resolve = (spec, from) => {
   else if (spec.startsWith('.')) base = path.posix.normalize(path.posix.join(path.posix.dirname(from), spec))
   else return null
   base = base.split('?')[0]
-  for (const candidate of [base, `${base}.ts`, `${base}.js`, `${base}.vue`, `${base}/index.ts`, `${base}/index.js`])
+  // TypeScript's ESM style names a .ts file with .js, which Vite resolves.
+  const stem = base.replace(/\.js$/, '')
+  for (const candidate of [base, `${base}.ts`, `${base}.js`, `${base}.vue`, `${base}/index.ts`, `${base}/index.js`, `${stem}.ts`])
     if (show(candidate)) return candidate
   return { missing: base }
 }

@@ -26,7 +26,7 @@ Inputs: the components to bring (or "the next batch", step 1), and a running dev
    | an auto-imported Nuxt composable or helper | a file in `runtime/` plus one `export` line in `studios/nuxt-shims.ts` |
    | a module by path or package name | a file in `runtime/` plus an `app.aliases` entry in `system.ts`, keyed by the exact specifier |
    | Nuxt's `#ui/types` | already aliased to `runtime/ui-types.ts` |
-   | `~/assets/….svg?component` (nuxt-svgo) | an alias to a `runtime/*.ts` that imports the file with `?raw` and renders one `<svg>` |
+   | `~/assets/….svg?component` (nuxt-svgo) | nothing: the preview pipeline turns any copied SVG imported with `?component` into a component |
    | a computed import path (`` import(`~/components/SVG/shared/${icon}.vue`) ``) | leave the file out unless an existing stand-in already covers it (`runtime/AdminCard.vue` does for `Leader/Generic/AdminCard`): a stand-in that redraws the component is no longer the app's code |
    | `@vueuse/core` | a stand-in for the composable; never alias the package, which would replace Nuxt UI's copy |
    | a package Nuxt UI itself imports, even for types only (`import type { SortingState } from '@tanstack/vue-table'`) | none: an alias replaces it for Nuxt UI too and breaks its components. Declare the package in the system's `package.json` at Nuxt UI's version instead, like any missing dependency (`@tanstack/vue-table` is declared this way) |

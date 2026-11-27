@@ -16,6 +16,7 @@ import { loadRegistry } from '../modules/registry.ts'
 import { draftMap, versionDraftsDir } from '../files/drafts-folder.ts'
 import { versionStages, type VersionStage } from './lab-versions.ts'
 import { standInNames } from './stand-ins.ts'
+import { svgComponent } from './svg-component.ts'
 
 import {
   COMPILE_ROUTE,
@@ -350,6 +351,8 @@ async function systemPlugins(system: InstalledSystem, root: string) {
     enforce: 'pre',
     config: () => ({ resolve: { alias: aliases } }),
   })
+  if (app.source)
+    plugins.push(svgComponent(path.resolve(system.dir, app.source)))
   if (app.nuxtUi) {
     // Nuxt UI is reached from the system's own packages.
     const ui =

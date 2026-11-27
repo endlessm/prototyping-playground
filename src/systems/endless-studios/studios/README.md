@@ -18,7 +18,7 @@ The Lab lists every `.vue` file in `components/` under **App components**, with 
 
 ## Images and asset URLs
 
-The preview build answers Nuxt's own aliases at this folder: `~/` and, for templates, `assets/`. A template's `src="~/assets/images/logo.svg"` compiles to an import of `assets/images/logo.svg`, and a script's `import logo from '~/assets/images/logo.svg'` goes through `~/`; both reach the copied file, so a newly copied component needs no list of the images it names.
+The preview build answers Nuxt's own aliases at this folder: `~/` and, for templates, `assets/`. A template's `src="~/assets/images/logo.svg"` compiles to an import of `assets/images/logo.svg`, and a script's `import logo from '~/assets/images/logo.svg'` goes through `~/`; both reach the copied file, so a newly copied component needs no list of the images it names. An SVG imported as a component with nuxt-svgo's `?component` (`~/assets/images/skills/subdomain/marketing.svg?component`) becomes a component drawing that file's `<svg>`, answered by the preview pipeline (`tooling/preview/svg-component.ts`), also with no list.
 
 ## Stand-ins
 
