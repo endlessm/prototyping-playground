@@ -7,3 +7,4 @@ export { useStore } from '../runtime/store';
 export { useNotificationsCount } from '../runtime/composables';
 export { useSvgSymbolsContainer } from '../runtime/svg-symbols';
 export { useBackendError } from '../runtime/composables';
+export { calcTimeBetween } from './utils/time';

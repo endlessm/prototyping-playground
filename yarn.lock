@@ -4547,17 +4547,22 @@ __metadata:
     "@iconify/vue": "npm:^5.0.3"
     "@nuxt/ui": "npm:~4.8.2"
     "@tailwindcss/typography": "npm:^0.5.16"
+    "@tanstack/vue-table": "npm:^8.21.3"
     "@tiptap/extension-image": "npm:^3.32.0"
     "@tiptap/extension-link": "npm:^3.32.0"
+    "@vuepic/vue-datepicker": "npm:^11.0.2"
     "@vueuse/core": "npm:^14.3.0"
     axios: "npm:0.21.4"
+    date-fns: "npm:^4.1.0"
     dompurify: "npm:^3.3.0"
     linkify-html: "npm:~4.2"
     linkifyjs: "npm:~4.2"
     lodash: "npm:^4.17.21"
+    marked: "npm:^17.0.4"
     qrcode.vue: "npm:^3.9.1"
     vue: "npm:^3.5.44"
     vue-mention: "npm:^2.0.0-alpha.3"
+    vue-multiselect: "npm:^3.0.0"
     zod: "npm:^4.3.6"
   languageName: unknown
   linkType: soft
@@ -6441,6 +6446,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vuepic/vue-datepicker@npm:^11.0.2":
+  version: 11.0.3
+  resolution: "@vuepic/vue-datepicker@npm:11.0.3"
+  dependencies:
+    date-fns: "npm:^4.1.0"
+  peerDependencies:
+    vue: ">=3.3.0"
+  checksum: 10c0/84c466cdb0e33687f3cc3f6507f7ce244fbdc225b06692f08c8211782a02ca6a0891814e491d34721474f556a6be5fd8beec87bb959b65aab17ed3d2ae920558
+  languageName: node
+  linkType: hard
+
 "@vueuse/core@npm:14.4.0, @vueuse/core@npm:^14.1.0, @vueuse/core@npm:^14.2.1, @vueuse/core@npm:^14.3.0":
   version: 14.4.0
   resolution: "@vueuse/core@npm:14.4.0"
@@ -8090,6 +8106,13 @@ __metadata:
     d3: "npm:^7.9.0"
     lodash-es: "npm:^4.17.21"
   checksum: 10c0/0dc91fc79300eb0a4eab5a48a76c2baf3ce439c389d19e2f015729bb57dafd75e1e9a4c2880daf016e81ee45caca7b21745c13b23b6cd2a786ce84767e88323e
+  languageName: node
+  linkType: hard
+
+"date-fns@npm:^4.1.0":
+  version: 4.4.0
+  resolution: "date-fns@npm:4.4.0"
+  checksum: 10c0/988f0a13db183f5dfc85c36bbb6847a9c135a9225888bbea4005876ec15539a8613c21a07370a4e7ea543918d5a1cafb423c528b42cdbbde5fdfddb178126b21
   languageName: node
   linkType: hard
 
@@ -11608,7 +11631,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:^17.0.1":
+"marked@npm:^17.0.1, marked@npm:^17.0.4":
   version: 17.0.6
   resolution: "marked@npm:17.0.6"
   bin:
@@ -16805,6 +16828,13 @@ __metadata:
     floating-vue: ^2.0.0-beta.1
     vue: ^3.2
   checksum: 10c0/76f988678f9faa0db8c7b72fb1e962c19eefdca8422bb5b97ad085212164eae3587b3bf42459bf7f16283a4c0e5195b580aa25cc89bda7108b3343822dffda79
+  languageName: node
+  linkType: hard
+
+"vue-multiselect@npm:^3.0.0":
+  version: 3.5.0
+  resolution: "vue-multiselect@npm:3.5.0"
+  checksum: 10c0/bf12a34c15cd984bbff1b6d4d346de549e9ad69d19c665bdab1743f986d7726dafc4060a1d037030d7cd8d2a7ee1ce9f375d20f66cce9c2f8600331b95d4d5a6
   languageName: node
   linkType: hard
 

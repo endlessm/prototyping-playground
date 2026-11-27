@@ -39,6 +39,8 @@ Implemented in `../runtime/`, installed by `createStudiosApp`, never copied:
 | `vue-i18n` | `runtime/nuxt-app.ts` (`useI18n`) |
 | `utils/dashboardRoute.ts`, `graphql_schemas/notifications.js` | `runtime/app-modules.ts`: the constants copied components use. The originals import `vue-router` and `graphql-request`, which Studio's dependency check refuses in a system's .ts and .js files |
 | `useSvgSymbolsContainer` (`composables/useSvgSymbolsContainer.ts`) | `runtime/svg-symbols.ts`: the same symbol sharing, reading the element without `@vueuse/core` |
+| `<VueDatePicker>` (`plugins/vue-datetime.js`) | not a stand-in: `libraries/vue-app.ts` registers the real `@vuepic/vue-datepicker` globally, as the plugin does, loaded with its stylesheet on first use |
+| `calcTimeBetween` (`utils/time.ts`) | none: the copied `utils/time.ts` itself, exported from `nuxt-shims.ts` because the app auto-imports its `utils/` |
 | `~/assets/images/loader/endless-loader.svg?component` (nuxt-svgo) | `runtime/endless-loader-svg.ts`: the copied SVG file rendered as one `<svg>` component, for `Generic/CircularLoading` |
 | `floating-vue` (the `Dropdown` and `options` vue-mention imports) | `runtime/floating-vue.ts`: a theme registry and a dropdown that shows its `popper` slot above its anchor while `shown`, for PostCard's @mention list |
 | `#ui/types` (Nuxt UI's types through Nuxt's alias) | `runtime/ui-types.ts`: the same types from `@nuxt/ui`, for `KID/KIDEmailOption` |

@@ -18,6 +18,16 @@ addCollection(lucide);
 // Loaded only by screens that ask for it: the copied sidebar, top bar and footer, with their styles, stay out of the rest.
 const AppShell = defineAsyncComponent(() => import('../runtime/AppShell.vue'));
 
+// The app registers the date picker globally (`plugins/vue-datetime.js`). Loaded on first use, with its stylesheet,
+// so screens without a date field don't carry it.
+const VueDatePicker = defineAsyncComponent(async () => {
+  const [picker] = await Promise.all([
+    import('@vuepic/vue-datepicker'),
+    import('@vuepic/vue-datepicker/dist/main.css'),
+  ]);
+  return picker.default;
+});
+
 export { sampleUsers };
 export type { SampleUser, SampleUserName, UserOption, QuerySamples, StoreSample };
 
@@ -76,6 +86,7 @@ export function createStudiosApp({ component, props, system = {}, ssr = false }:
   app.use(ui);
   app.use(store);
   app.component('NuxtLink', NuxtLink);
+  app.component('VueDatePicker', VueDatePicker);
   app.provide(NUXT_APP_KEY, runtime);
   Object.assign(app.config.globalProperties, {
     $t: i18n.t,
