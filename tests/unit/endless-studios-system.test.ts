@@ -268,7 +268,7 @@ describe('context, skills and agent guidance', () => {
       'review-animations',
     ]
     expect(catalog.skills.map(({ name }) => name).sort()).toEqual(
-      [...copied, 'write-sample-data'].sort(),
+      [...copied, 'bring-app-component', 'write-sample-data'].sort(),
     )
     for (const name of copied) {
       const skill = catalog.skills.find((entry) => entry.name === name)
