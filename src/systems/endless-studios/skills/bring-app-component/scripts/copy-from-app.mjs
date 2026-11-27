@@ -70,6 +70,7 @@ while (todo.length) {
   if (!/\.(vue|ts|js)$/.test(file)) continue
   const text = bytes.toString('utf8')
   const specs = [
+    // Studio's import check reads `import type` too, so a type-only package still needs a stand-in.
     ...[...text.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((m) => m[1]),
     ...[...text.matchAll(/src=["'](~\/assets\/[^"']+)["']/g)].map((m) => m[1]),
   ]

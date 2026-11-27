@@ -27,8 +27,10 @@ Inputs: the components to bring (or "the next batch", step 1), and a running dev
    | a module by path or package name | a file in `runtime/` plus an `app.aliases` entry in `system.ts`, keyed by the exact specifier |
    | Nuxt's `#ui/types` | already aliased to `runtime/ui-types.ts` |
    | `~/assets/….svg?component` (nuxt-svgo) | an alias to a `runtime/*.ts` that imports the file with `?raw` and renders one `<svg>` |
-   | a computed import path (`` import(`~/components/SVG/shared/${icon}.vue`) ``) | alias the component's own specifier to a `runtime/<Name>.vue` that finds the piece with `import.meta.glob` (see `runtime/AdminCard.vue`) |
+   | a computed import path (`` import(`~/components/SVG/shared/${icon}.vue`) ``) | leave the file out unless an existing stand-in already covers it (`runtime/AdminCard.vue` does for `Leader/Generic/AdminCard`): a stand-in that redraws the component is no longer the app's code |
    | `@vueuse/core` | a stand-in for the composable; never alias the package, which would replace Nuxt UI's copy |
+   | a package Nuxt UI itself imports, even for types only (`import type { SortingState } from '@tanstack/vue-table'`) | none: an alias replaces it for Nuxt UI too and breaks its components. Leave the file out and report the package, like any missing dependency |
+   | a helper the app auto-imports from its `utils/` (`calcTimeBetween`, with no import line) | copy the `utils/` file and export the name from `studios/nuxt-shims.ts`; the copy script can't see it, so read each copied script for names it never imports |
    | a package that bundles its own `package.json` (axios) | an alias to a small stand-in covering only the calls the copy makes |
 
    Add each stand-in's row to the stand-ins table in `studios/README.md`; `tests/unit/endless-studios-system.test.ts` checks that every alias and shim export is listed. `runtime/`, `system.ts` and the README are shared: re-read them right before each edit and patch the lines, never rewrite a whole file.
@@ -48,6 +50,8 @@ Inputs: the components to bring (or "the next batch", step 1), and a running dev
    | an open accordion or panel that stays shut | it measures itself when it mounts, before the preview is laid out, and reads 0px | mount it a frame later: `onMounted(() => requestAnimationFrame(() => (laidOut.value = true)))` and `v-if="laidOut"` |
    | `missing translation` in the console | it passes its labels through `$t` | give it locale keys (`overview`), not text |
    | a prop read only in `created` or `mounted` doesn't follow its dial | Options API copies the prop into `data` once | remount it on that prop: `:key="defaultFilter"` |
+   | a menu or palette that opens only on a click stays shut | its open state is internal `data`, and the Lab's Inspect catches clicks on the stage, programmatic ones too | set that data through a template ref: `watchPostEffect(() => { if (menu.value) menu.value.showDDL = props.open })` |
+   | a component that looks up an element by id (`document.getElementById('project-modal')`) crashes on a click | the element belongs to the screen around it | put that id on the component itself (`id="project-modal"`), which falls through to its root |
    | wrong text, "ago ago", raw keys | a `runtime/` stand-in that ignores an argument | fix the stand-in for every caller, and say so |
 
    If the dev server log shows `Failed to resolve import`, go back to step 3. Read the crash's stack on the page: it names the file and line.
