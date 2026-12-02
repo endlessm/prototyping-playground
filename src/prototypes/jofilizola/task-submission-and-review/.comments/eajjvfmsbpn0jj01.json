@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "id": "eajjvfmsbpn0jj01",
+  "artifact": "h3v5rntnfcmgrzw0",
+  "artifactTitle": "Review queue",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Tasks\"",
+    "at": {
+      "x": 0.7181,
+      "y": 0.7813
+    },
+    "selector": "li.min-w-0:nth-of-type(5) > button.group.relative",
+    "tag": "button",
+    "path": ".flex-1 > .relative > .isolate > .min-w-0 > .group",
+    "text": "Tasks",
+    "box": {
+      "left": 58,
+      "top": 237,
+      "width": 149,
+      "height": 32,
+      "viewport": 1082
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "v6y6t9fgv7jyc9q4",
+      "author": {
+        "contributor": "ajpsmg2v100zstt4"
+      },
+      "body": "It's not the teacher who creates tasks, they can override the due date only. But it's useful to have the task creation in this prototype.",
+      "createdAt": "2026-12-02T05:45:32.869Z"
+    }
+  ]
+}

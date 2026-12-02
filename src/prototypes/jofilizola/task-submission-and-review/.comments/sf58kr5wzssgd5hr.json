@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "sf58kr5wzssgd5hr",
+  "artifact": "xx865dr4h9f4zaa4",
+  "artifactTitle": "Task · Not started",
+  "anchor": {
+    "kind": "section",
+    "label": "Section \"Rewards (+ 250 XP)Aesthetics & Visual D…\"",
+    "at": {
+      "x": 0.5106,
+      "y": 0.0581
+    },
+    "selector": "aside.flex.flex-col > div.flex.flex-col:nth-of-type(1) > section.flex.flex-col",
+    "tag": "section",
+    "path": ".mx-auto > .grid > .flex > .flex > .flex",
+    "text": "Rewards (+ 250 XP)Aesthetics & Visual Design+ 125 XPAnimation & Effects+ 125 XP",
+    "box": {
+      "left": 766,
+      "top": 248,
+      "width": 268,
+      "height": 172,
+      "viewport": 1082
+    },
+    "quote": "REWARDS (+ 250 XP)"
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ajpsmg2v100zstt4"
+    },
+    "at": "2026-12-02T05:40:27.034Z"
+  },
+  "messages": [
+    {
+      "id": "h2s5hhbea1gx1v8m",
+      "author": {
+        "contributor": "ajpsmg2v100zstt4"
+      },
+      "body": "Please improve this style, its coming from nowhere",
+      "createdAt": "2026-12-02T05:40:27.035Z"
+    }
+  ]
+}

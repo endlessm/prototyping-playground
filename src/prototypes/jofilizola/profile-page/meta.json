@@ -1,0 +1,23 @@
+{
+  "formatVersion": 1,
+  "title": "Profile Page",
+  "created": "2026-12-02",
+  "studioId": "yg30j06h0m726bkj",
+  "ownerContributorId": "ajpsmg2v100zstt4",
+  "systemId": "8x5spen6xtvp96a9",
+  "order": [
+    "Overview.vue",
+    "1 Learners",
+    "2 Mentors",
+    "3 Educators",
+    "4 Shared outside",
+    "1 Learners/PixelFox27 (Newcomer).vue",
+    "1 Learners/Indie7 (Contributor).vue",
+    "1 Learners/Crafter7 (Maintainer).vue",
+    "3 Educators/Aisha Rahman (School educator).vue",
+    "3 Educators/Sam Okafor (Independent educator).vue",
+    "3 Educators/Sofia Reyes (Educator who learns).vue",
+    "4 Shared outside/Microcredential page.vue",
+    "4 Shared outside/Program certificate.vue"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "id": "h624fhn2wcfns5df",
+  "artifact": "te6dhb3cw66sy0nt",
+  "artifactTitle": "PixelFox27 (Newcomer) · Portfolio, private to the cohort",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Level BuilderBuilt a first playable lev…\"",
+    "at": {
+      "x": 0.2265,
+      "y": 0.2639
+    },
+    "selector": "div.relative.flex:nth-of-type(2)",
+    "tag": "div",
+    "path": ".@container > .flex > .flex > .grid > .relative",
+    "text": "Level BuilderBuilt a first playable levelAchieved in Oct 21, 2026",
+    "box": {
+      "left": 584,
+      "top": 1834,
+      "width": 490,
+      "height": 268,
+      "viewport": 1122
+    }
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ajpsmg2v100zstt4"
+    },
+    "at": "2026-12-02T05:47:46.765Z"
+  },
+  "messages": [
+    {
+      "id": "m6ymheyph9434knw",
+      "author": {
+        "contributor": "ajpsmg2v100zstt4"
+      },
+      "body": "Adjust this color everywhere to the corresponding stone shade",
+      "createdAt": "2026-12-02T05:47:46.765Z"
+    }
+  ]
+}
