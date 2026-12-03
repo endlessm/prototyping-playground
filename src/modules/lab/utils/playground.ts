@@ -5,7 +5,10 @@ import {
   NUMBER_LITERAL as NUMBER,
   STRING_LITERAL as STRING,
 } from '../../../../tooling/systems/literals'
-import type { PropDoc } from '../../../../tooling/systems/props'
+import type {
+  ComponentPropsDoc,
+  PropDoc,
+} from '../../../../tooling/systems/props'
 
 export { literalValue }
 
@@ -54,6 +57,8 @@ const CONTENT = new Set([
   'placeholder',
   'text',
 ])
+// The prop an overlay shows with, bound with `v-model:open`.
+const OPEN = 'open'
 
 // `"a" | "b"`, as the metadata tooling prints a union of string literals.
 function literalUnion(type: string) {
@@ -139,6 +144,12 @@ export function controlFor(
       (prop.required || CONTENT.has(prop.name))
     ) {
       control.start = sampleText(prop.name)
+      control.seeded = true
+    }
+    // An overlay (a modal, a slideover) shows nothing while it is closed,
+    // and its examples open it from a trigger the stage doesn't have.
+    if (control.kind === 'switch' && prop.name === OPEN && !control.start) {
+      control.start = true
       control.seeded = true
     }
   }
@@ -262,4 +273,27 @@ export function blockingProp(
       control.start === undefined &&
       values[control.name] === undefined,
   )
+}
+
+/**
+ * A frame's props, then the props an open version declares that the frame
+ * doesn't. The frame already gives the version what its original requires
+ * (a `comment` object it builds from flat props), so none of the added props
+ * is required: a dial only offers to change them.
+ */
+export function withVersionProps(
+  own: ComponentPropsDoc,
+  added: ComponentPropsDoc | null | undefined,
+): ComponentPropsDoc {
+  if (!added) return own
+  const names = new Set(own.props.map(({ name }) => name))
+  return {
+    ...own,
+    props: [
+      ...own.props,
+      ...added.props
+        .filter(({ name }) => !names.has(name))
+        .map((prop) => ({ ...prop, required: false })),
+    ],
+  }
 }

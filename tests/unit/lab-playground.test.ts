@@ -11,6 +11,7 @@ import {
   literalValue,
   readValues,
   stageProps,
+  withVersionProps,
   writeQuery,
 } from '../../src/modules/lab/utils/playground'
 
@@ -61,11 +62,22 @@ describe('a prop maps to one control', () => {
     ).toMatchObject({ kind: 'select', start: undefined, unset: false })
   })
 
-  test('boolean is a switch, off unless its default says otherwise', () => {
+  test('boolean is a switch, off unless its default says otherwise; an overlay’s open starts on', () => {
     expect(BUTTON[3]).toMatchObject({ kind: 'switch', start: false })
     expect(
       controlFor(prop({ name: 'open', type: 'boolean', default: 'true' })),
     ).toMatchObject({ kind: 'switch', start: true })
+    expect(controlFor(prop({ name: 'open', type: 'boolean' }))).toMatchObject({
+      kind: 'switch',
+      start: true,
+      seeded: true,
+    })
+    expect(
+      controlFor(prop({ name: 'open', type: 'boolean' }), false),
+    ).toMatchObject({
+      start: false,
+      seeded: true,
+    })
   })
 
   test('string is a text field, number a number field', () => {
@@ -309,5 +321,39 @@ describe('what the stage gets', () => {
       'calm',
     )
     expect(blockingProp([...BUTTON, seeded], {})).toBeUndefined()
+  })
+})
+
+describe('an open version’s props', () => {
+  test('a prop its original requires never blocks the frame that supplies it', () => {
+    const frame = {
+      name: 'community-feed-comment',
+      native: false,
+      props: [prop({ name: 'username', type: 'string', default: "'priya'" })],
+    }
+    const version = {
+      name: 'Comment',
+      native: false,
+      props: [
+        prop({
+          name: 'comment',
+          type: 'Record<string, unknown>',
+          required: true,
+        }),
+        prop({ name: 'username', type: 'string', required: true }),
+        prop({ name: 'compact', type: 'boolean' }),
+      ],
+    }
+    const merged = withVersionProps(frame, version)
+    expect(merged.props.map(({ name }) => name)).toEqual([
+      'username',
+      'comment',
+      'compact',
+    ])
+    expect(merged.props.find(({ name }) => name === 'comment')!.required).toBe(
+      false,
+    )
+    expect(blockingProp(merged.props.map((p) => controlFor(p)))).toBeUndefined()
+    expect(withVersionProps(frame, null)).toBe(frame)
   })
 })
