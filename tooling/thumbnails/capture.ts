@@ -51,11 +51,11 @@ export const CHROMIUM_INSTALL = 'yarn playwright install chromium'
 
 /**
  * Starts a headless Chromium, or throws `ChromiumMissing` when Playwright
- * has no browser installed. Elsewhere it is Playwright's headless shell. On
- * Windows the shell is a console program, so a dev server without a console
- * (started by `yarn studio dev restart` or an agent) made Windows open a
- * terminal window for it; the full Chromium, headless too, is a windowed
- * program and opens none. `CHROMIUM_INSTALL` installs both.
+ * has no browser installed. Outside Windows it is Playwright's headless
+ * shell. On Windows the shell is a console program: started by a dev server
+ * that has no console (`yarn studio dev restart`, an agent), it makes
+ * Windows open a terminal window. The full Chromium, headless too, is a
+ * windowed program and opens none. `CHROMIUM_INSTALL` installs both.
  */
 export async function launchThumbnailBrowser(
   browserType?: Pick<BrowserType, 'launch'>,
