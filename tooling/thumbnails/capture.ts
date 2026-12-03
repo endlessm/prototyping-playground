@@ -4,7 +4,7 @@
 // and the previous picture stays. Playwright's headless Chromium does it;
 // one browser serves many captures, and it is loaded only when needed, so
 // the build and the dev server never need it.
-import type { Browser } from 'playwright'
+import type { Browser, BrowserType } from 'playwright'
 import { NO_SYSTEM, PREVIEW_ROUTE } from '../preview/constants.ts'
 import { previewAddress } from '../preview/protocol.ts'
 import { prototypeFingerprint } from './fingerprint.ts'
@@ -51,12 +51,23 @@ export const CHROMIUM_INSTALL = 'yarn playwright install chromium'
 
 /**
  * Starts a headless Chromium, or throws `ChromiumMissing` when Playwright
- * has no browser installed.
+ * has no browser installed. Elsewhere it is Playwright's headless shell. On
+ * Windows the shell is a console program, so a dev server without a console
+ * (started by `yarn studio dev restart` or an agent) made Windows open a
+ * terminal window for it; the full Chromium, headless too, is a windowed
+ * program and opens none. `CHROMIUM_INSTALL` installs both.
  */
-export async function launchThumbnailBrowser(): Promise<Browser> {
-  const { chromium } = await import('playwright')
+export async function launchThumbnailBrowser(
+  browserType?: Pick<BrowserType, 'launch'>,
+  platform: NodeJS.Platform = process.platform,
+): Promise<Browser> {
+  const chromium = browserType ?? (await import('playwright')).chromium
   try {
-    return await chromium.launch({ headless: true })
+    return await chromium.launch(
+      platform === 'win32'
+        ? { headless: true, channel: 'chromium' }
+        : { headless: true },
+    )
   } catch (error) {
     const message = (error as Error).message ?? ''
     if (/Executable doesn't exist|playwright install/i.test(message))
