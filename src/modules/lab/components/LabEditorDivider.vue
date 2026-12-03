@@ -61,7 +61,7 @@ function key(event: KeyboardEvent) {
     :aria-label="label"
     :aria-valuenow="Math.round(width || current())"
     :aria-valuemin="MIN"
-    class="group sticky top-4 h-[min(75vh,48rem)] w-3 cursor-col-resize touch-none items-stretch justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    class="group h-full w-3 cursor-col-resize touch-none items-stretch justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
     @pointerdown="start"
     @keydown="key"
     @dblclick="width = 0"

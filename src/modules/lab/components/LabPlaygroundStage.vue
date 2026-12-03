@@ -130,9 +130,10 @@ function settled(view: Window) {
 </script>
 
 <template>
-  <div>
-    <div ref="wrapper" class="relative">
+  <div class="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+    <div ref="wrapper" class="relative lg:min-h-0 lg:flex-1">
       <SystemPreviewFrame
+        class="lg:h-full"
         :system-id="systemId"
         :artifact="artifact"
         :title="title"
@@ -141,7 +142,7 @@ function settled(view: Window) {
         :error-height="200"
         :loading-text="t('lab.stage.loading')"
         :error-text="t('lab.stage.error')"
-        frame-class="h-[min(var(--frame-height),40vh)] lg:h-[min(var(--frame-height),70vh)]"
+        frame-class="h-[40vh] lg:h-full"
         @fit="fit"
         @load="loaded"
         @state="state = $event"

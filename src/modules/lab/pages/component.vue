@@ -47,6 +47,9 @@ const tab = computed(() =>
     ? tabAt(route.path, props.system.id, component.value.slug)
     : undefined,
 )
+// The Playground fits the panel's height on wide screens: its stage, code and
+// dials share what's left under the tabs, and only the dials scroll.
+const fits = computed(() => tab.value?.id === 'playground')
 useHead({
   title: () =>
     [
@@ -63,7 +66,11 @@ useHead({
   <div v-if="!component" class="mx-auto w-full max-w-3xl px-4 py-6">
     <AppNotFound to="/lab" label="lab.viewComponents" />
   </div>
-  <div v-else class="w-full px-4 py-6">
+  <div
+    v-else
+    class="w-full px-4 py-6"
+    :class="{ 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col': fits }"
+  >
     <header class="mb-4">
       <h1 class="text-3xl font-semibold tracking-tight text-highlighted">
         {{ title }}
@@ -77,7 +84,10 @@ useHead({
       :slug="component.slug"
       :app="Boolean(component.app)"
     />
-    <div class="pt-6">
+    <div
+      class="pt-6"
+      :class="{ 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col': fits }"
+    >
       <NuxtPage />
     </div>
   </div>

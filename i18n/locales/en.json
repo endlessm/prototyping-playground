@@ -1114,8 +1114,6 @@
     },
     "inspect": {
       "toggle": "Inspect",
-      "hint": "Click an element on the stage to see its box, its code and the dials that change it. Press Escape to clear.",
-      "hintNoCode": "Click an element on the stage to see its box and the dials that change it. Press Escape to clear.",
       "clear": "Clear selection"
     },
     "editor": {

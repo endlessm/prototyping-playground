@@ -28,9 +28,9 @@ export const PLAYGROUND_PROPS: InjectionKey<Record<string, unknown>> = Symbol(
 // Inline, since the system's Tailwind doesn't scan the studio's files.
 export const EXAMPLE_ROW =
   'display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 24px;'
-// A component's playground: the same row, its content centred on a stage at
-// least as tall as the studio's stage frame starts.
-export const PLAYGROUND_STAGE = `${EXAMPLE_ROW} justify-content: center; min-height: 160px; box-sizing: border-box;`
+// A component's playground: the same row, its content centred on a stage
+// that fills the studio's stage frame, which sets its own height.
+export const PLAYGROUND_STAGE = `${EXAMPLE_ROW} justify-content: center; min-height: max(160px, 100vh); box-sizing: border-box;`
 
 export const Example = defineComponent({
   name: 'Example',

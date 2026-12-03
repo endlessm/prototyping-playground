@@ -22,7 +22,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import path from 'node:path'
-import type { FrameLocator, Page } from 'playwright'
+import type { FrameLocator, Locator, Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { useBrowser } from './setup/browser'
 import {
@@ -734,6 +734,60 @@ function scenarios(
         .poll(() => stageLabel(page).textContent())
         .toMatch(/^<span> inline-flex/)
       expect(await page.locator('[data-lab-dial^="element:"]').count()).toBe(0)
+    },
+  )
+
+  test.runIf(local)(
+    '[LAB-07] the page fits the screen with the stage and the code to its bottom, Inspect sits at the right, and New version follows Read-only',
+    async () => {
+      const page = await open(playground('pill'))
+      await page.setViewportSize({ width: 1600, height: 1000 })
+      await visible(stage(page).getByText('Label'))
+      const editor = page.getByRole('region', { name: 'Code of DockPill.vue' })
+      const readOnly = editor.getByText('Read-only')
+      const newVersion = editor.getByRole('button', { name: 'New version' })
+      await visible(newVersion)
+      const frame = page.locator('iframe[data-preview-frame]')
+      // The page fits the screen: nothing scrolls but the dials, and the
+      // stage and the code reach down to the bottom of the panel.
+      await expect
+        .poll(() =>
+          frame.evaluate((element) => {
+            const body = element.closest('[data-slot="body"]')!
+            return body.scrollHeight - body.clientHeight
+          }),
+        )
+        .toBe(0)
+      const bottom = async (locator: Locator) => {
+        const box = (await locator.boundingBox())!
+        return box.y + box.height
+      }
+      const frameBottom = await bottom(frame)
+      expect(frameBottom).toBeGreaterThan(1000 - 80)
+      expect(frameBottom).toBeLessThanOrEqual(1000)
+      expect(Math.abs((await bottom(editor)) - frameBottom)).toBeLessThan(4)
+      const frameHeight = (await frame.boundingBox())!.height
+      await expect
+        .poll(() =>
+          stage(page)
+            .locator('[data-playground]')
+            .evaluate((box) => Math.round(box.getBoundingClientRect().height)),
+        )
+        .toBe(Math.round(frameHeight))
+      const label = (await readOnly.boundingBox())!
+      const button = (await newVersion.boundingBox())!
+      expect(button.x).toBeGreaterThan(label.x + label.width)
+      expect(
+        Math.abs(button.y + button.height / 2 - (label.y + label.height / 2)),
+      ).toBeLessThan(4)
+      const toggle = (await inspect(page).boundingBox())!
+      const panel = (await page
+        .getByRole('region', { name: 'Props', exact: true })
+        .boundingBox())!
+      expect(toggle.x + toggle.width).toBeGreaterThan(panel.x)
+      expect(
+        await page.getByText('Click an element on the stage').count(),
+      ).toBe(0)
     },
   )
 

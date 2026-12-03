@@ -11,8 +11,9 @@ import type { PlaygroundCode } from '../composables/playgroundCode'
 // such as an app component's original. Inspect marks the selected element's
 // lines (`highlight`). Its header keeps one layout at every width: what is
 // open (`heading`, or the file's name) and whether it is saved, then the
-// `actions` slot (New version, Show original, Changes) with Discard and Save
-// together at the end. `notice` sits under the reason.
+// `actions` slot (Save as my version, Show original, Changes) with Discard and
+// Save together at the end. The `primary` slot (New version) ends the first
+// row, after the status. `notice` sits under the reason.
 const props = defineProps<{
   draft: PlaygroundCode
   highlight?: { from: number; to: number } | null
@@ -21,7 +22,11 @@ const props = defineProps<{
   /** What the code is called, such as a version's name; its file's name otherwise. */
   named?: string
 }>()
-defineSlots<{ actions?: () => unknown; notice?: () => unknown }>()
+defineSlots<{
+  actions?: () => unknown
+  primary?: () => unknown
+  notice?: () => unknown
+}>()
 const { t } = useI18n()
 const overlay = useOverlay()
 const discardModal = overlay.create(SourceDiscardModal)
@@ -79,6 +84,7 @@ useEventListener(
         <span role="status" class="shrink-0 text-xs text-muted">{{
           status
         }}</span>
+        <slot name="primary" />
       </div>
       <div
         v-if="$slots.actions || draft.editable.value"

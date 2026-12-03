@@ -645,16 +645,11 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
       @click="reload"
     />
   </div>
-  <div v-else class="space-y-3">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <USwitch
-        v-model="inspecting"
-        size="sm"
-        :label="t('lab.inspect.toggle')"
-      />
-      <p class="min-w-0 flex-1 text-xs text-muted">
-        {{ t(showsCode ? 'lab.inspect.hint' : 'lab.inspect.hintNoCode') }}
-      </p>
+  <div
+    v-else
+    class="space-y-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-3 lg:space-y-0"
+  >
+    <div class="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
       <UButton
         v-if="inspector.selected.value"
         size="xs"
@@ -663,6 +658,11 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
         icon="i-lucide-x"
         :label="t('lab.inspect.clear')"
         @click="inspector.clear()"
+      />
+      <USwitch
+        v-model="inspecting"
+        size="lg"
+        :label="t('lab.inspect.toggle')"
       />
     </div>
     <p
@@ -690,11 +690,11 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
     </p>
     <p role="status" class="sr-only">{{ announced }}</p>
     <div
-      class="grid items-start gap-6"
+      class="grid items-start gap-6 lg:min-h-0 lg:flex-1 lg:items-stretch"
       :class="
         showsCode
-          ? 'lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[var(--editor-width)_auto_minmax(0,1fr)_18rem] xl:gap-x-3'
-          : 'lg:grid-cols-[minmax(0,1fr)_18rem]'
+          ? 'lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[var(--editor-width)_auto_minmax(0,1fr)_18rem] xl:grid-rows-[minmax(0,1fr)] xl:gap-x-3'
+          : 'lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[minmax(0,1fr)]'
       "
       :style="
         showsCode
@@ -705,7 +705,7 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
       <template v-if="showsCode">
         <!-- Beside the stage on wide screens; under it otherwise. -->
         <div
-          class="order-last h-[28rem] min-w-0 lg:col-span-2 xl:sticky xl:top-4 xl:order-none xl:col-span-1 xl:h-[min(75vh,48rem)]"
+          class="order-last h-[28rem] min-w-0 lg:col-span-2 lg:h-auto lg:min-h-0 xl:order-none xl:col-span-1"
         >
           <LabPlaygroundEditor
             :key="version?.id ?? 'original'"
@@ -714,10 +714,9 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
             :heading="editorHeading"
             :named="versionName || undefined"
           >
-            <template v-if="offersVersion || version" #actions>
+            <template v-if="offersVersion" #primary>
               <UButton
-                v-if="offersVersion"
-                size="xs"
+                size="md"
                 icon="i-lucide-git-branch-plus"
                 :label="
                   t(creating ? 'lab.versions.creating' : 'lab.versions.new')
@@ -725,34 +724,34 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
                 :loading="creating"
                 @click="newVersion"
               />
-              <template v-else-if="version">
-                <UButton
-                  v-if="offersCopy"
-                  size="xs"
-                  icon="i-lucide-git-branch-plus"
-                  :label="t('lab.versions.saveAsMine')"
-                  :loading="Boolean(copying)"
-                  @click="saveAsMine"
-                />
-                <UButton
-                  size="xs"
-                  color="neutral"
-                  variant="ghost"
-                  icon="i-lucide-arrow-left"
-                  :class="GHOST_FOCUS"
-                  :label="t('lab.versions.original')"
-                  @click="openOriginal"
-                />
-                <UButton
-                  size="xs"
-                  color="neutral"
-                  variant="ghost"
-                  icon="i-lucide-file-diff"
-                  :class="GHOST_FOCUS"
-                  :label="t('lab.changes.view')"
-                  :to="changesAddress(system.id, component.slug, version.id)"
-                />
-              </template>
+            </template>
+            <template v-if="version && !offersVersion" #actions>
+              <UButton
+                v-if="offersCopy"
+                size="xs"
+                icon="i-lucide-git-branch-plus"
+                :label="t('lab.versions.saveAsMine')"
+                :loading="Boolean(copying)"
+                @click="saveAsMine"
+              />
+              <UButton
+                size="xs"
+                color="neutral"
+                variant="ghost"
+                icon="i-lucide-arrow-left"
+                :class="GHOST_FOCUS"
+                :label="t('lab.versions.original')"
+                @click="openOriginal"
+              />
+              <UButton
+                size="xs"
+                color="neutral"
+                variant="ghost"
+                icon="i-lucide-file-diff"
+                :class="GHOST_FOCUS"
+                :label="t('lab.changes.view')"
+                :to="changesAddress(system.id, component.slug, version.id)"
+              />
             </template>
             <template v-if="original && !version" #notice>
               <span class="mt-1 block font-mono wrap-anywhere">
@@ -773,8 +772,11 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
         />
       </template>
       <!-- The stage stays in view while the dials scroll: above them on
-           narrow screens, beside them on wide ones. -->
-      <div class="sticky top-0 z-10 min-w-0 bg-default pb-2 lg:top-4 lg:pb-0">
+           narrow screens; on wide ones the page fits the screen and only the
+           dials scroll. -->
+      <div
+        class="sticky top-0 z-10 min-w-0 bg-default pb-2 lg:static lg:flex lg:min-h-0 lg:flex-col lg:pb-0"
+      >
         <i18n-t
           v-if="blocking"
           :keypath="
@@ -811,7 +813,7 @@ const editorWidth = useLocalStorage('design-studio:lab-editor-width', 0)
       <section
         ref="panelColumn"
         aria-labelledby="lab-playground-props"
-        class="relative min-w-0 space-y-3"
+        class="relative min-w-0 space-y-3 lg:min-h-0 lg:overflow-y-auto"
         @focusin="remember"
       >
         <!-- DialKit's panel shows the title; Reset sits in its header. -->
