@@ -75,6 +75,7 @@ import { loadRegistry } from '../../../../tooling/modules/registry.ts'
 import { appComponents } from '../../../../tooling/preview/lab-versions.ts'
 import { appCopy, appOriginal } from '../../../../tooling/systems/app-copy.ts'
 import {
+  appRelativeImports,
   readVersionMarker,
   sameVersionMarker,
   versionMarker,
@@ -263,7 +264,7 @@ async function create(
   return addVersion(context, {
     marker: { system: system.id, component: slug, revision: original.revision },
     title: titleOf(system, context.root, slug),
-    source: original.source,
+    source: appRelativeImports(original.source, original.path),
   })
 }
 

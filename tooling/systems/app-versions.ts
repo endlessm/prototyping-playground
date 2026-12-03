@@ -70,6 +70,30 @@ export function splitStudioMarkers(source: string) {
   return { markers, body: withoutStudioMarkers(source) }
 }
 
+// A static import's or reexport's `from`, a side-effect import, or a dynamic
+// `import(…)`, with a relative specifier.
+const RELATIVE_IMPORT =
+  /(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}\/[^'"\n]+)\2/g
+
+/**
+ * An app file's text for a version in a prototype, where its relative imports
+ * no longer reach their files: each one becomes the `~/` path the app's file
+ * meant, from `appPath` (the file's path inside the copy, such as
+ * `components/Feed/Card.vue`). A path that would leave the copy stays as is.
+ */
+export function appRelativeImports(source: string, appPath: string) {
+  const folder = appPath.split('/').slice(0, -1)
+  return source.replace(RELATIVE_IMPORT, (all, lead, quote, specifier) => {
+    const parts = [...folder]
+    for (const part of (specifier as string).split('/')) {
+      if (part === '.' || part === '') continue
+      if (part !== '..') parts.push(part)
+      else if (!parts.pop()) return all
+    }
+    return `${lead}${quote}~/${parts.join('/')}${quote}`
+  })
+}
+
 /** Whether two texts hold the same version marker, or both none. */
 export function sameVersionMarker(before: string, after: string) {
   const a = readVersionMarker(before)

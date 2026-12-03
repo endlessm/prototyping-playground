@@ -90,6 +90,14 @@ export function sourceProblems(
     problems.push(
       `${path.relative(policy.root, file).split(path.sep).join('/')}:${location ? `${location.line}:${location.column}:` : ''} ${message}`,
     )
+  // A Lab version is a copy of an app file and renders in its original's
+  // place, so it may use what the app file does: the system's packages,
+  // unscoped styles and the system's stylesheet.
+  const marker =
+    prototypeCode && file.endsWith('.vue') ? readVersionMarker(source) : null
+  const labVersion = Boolean(
+    marker && policy.system?.id && marker.system === policy.system.id,
+  )
   const allowed = (specifier: string) => {
     const name = specifier.split('?')[0]!
     if (name === 'vue' || name === '#studio/prototype') return true
@@ -101,7 +109,7 @@ export function sourceProblems(
       file.endsWith('.examples.vue')
     )
       return true
-    if (systemCode && policy.system) {
+    if ((systemCode || labVersion) && policy.system) {
       const pkg = path.join(policy.system.dir, 'package.json')
       const dependencies = existsSync(pkg)
         ? (JSON.parse(readFileSync(pkg, 'utf8')).dependencies ?? {})
@@ -182,17 +190,13 @@ export function sourceProblems(
         )
       if (block) scripts.push(block.content)
     }
-    const labVersion =
-      prototypeCode &&
-      Boolean(policy.system) &&
-      readVersionMarker(source)?.system === policy.system?.id
     for (const style of descriptor.styles) {
       for (const match of style.content.matchAll(/url\(\s*["']?([^)'"\s]+)/g))
         if (!match[1]!.startsWith('data:') && !allowed(match[1]!))
           report(
             `Forbidden asset "${match[1]}". Import an asset inside this prototype.`,
           )
-      if (prototypeCode && !style.scoped && !style.module)
+      if (prototypeCode && !labVersion && !style.scoped && !style.module)
         report(
           'Styles must be scoped or module CSS. Add scoped to the style block.',
         )
@@ -200,8 +204,6 @@ export function sourceProblems(
         report(
           'Style source escapes this prototype. Move it inside the prototype.',
         )
-      // A Lab version is a copy of an app file, whose scoped styles may
-      // reference the system's stylesheet as the app does; nothing else may.
       const content =
         labVersion && policy.system
           ? style.content.replace(REFERENCE, (all, _quote, specifier) =>
