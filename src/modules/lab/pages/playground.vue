@@ -50,6 +50,7 @@ import {
   controlFor,
   readValues,
   stageProps,
+  withVersionProps,
   writeQuery,
   type ControlValue,
 } from '../utils/playground'
@@ -119,20 +120,10 @@ const versionCode = local
 const kept = (): Record<string, string> =>
   versionId.value ? { version: versionId.value } : {}
 
-// The props the version declares that its frame doesn't come after the
-// frame's own.
 const propsDoc = computed(() => {
   const own = data.value?.props
-  const added = version.value ? versionCode?.props.value : null
-  if (!own || !added) return own ?? null
-  const names = new Set(own.props.map(({ name }) => name))
-  return {
-    ...own,
-    props: [
-      ...own.props,
-      ...added.props.filter(({ name }) => !names.has(name)),
-    ],
-  }
+  if (!own) return null
+  return withVersionProps(own, version.value ? versionCode?.props.value : null)
 })
 
 const controls = computed(() => {

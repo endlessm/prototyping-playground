@@ -5,7 +5,10 @@ import {
   NUMBER_LITERAL as NUMBER,
   STRING_LITERAL as STRING,
 } from '../../../../tooling/systems/literals'
-import type { PropDoc } from '../../../../tooling/systems/props'
+import type {
+  ComponentPropsDoc,
+  PropDoc,
+} from '../../../../tooling/systems/props'
 
 export { literalValue }
 
@@ -270,4 +273,27 @@ export function blockingProp(
       control.start === undefined &&
       values[control.name] === undefined,
   )
+}
+
+/**
+ * A frame's props, then the props an open version declares that the frame
+ * doesn't. The frame already gives the version what its original requires
+ * (a `comment` object it builds from flat props), so none of the added props
+ * is required: a dial only offers to change them.
+ */
+export function withVersionProps(
+  own: ComponentPropsDoc,
+  added: ComponentPropsDoc | null | undefined,
+): ComponentPropsDoc {
+  if (!added) return own
+  const names = new Set(own.props.map(({ name }) => name))
+  return {
+    ...own,
+    props: [
+      ...own.props,
+      ...added.props
+        .filter(({ name }) => !names.has(name))
+        .map((prop) => ({ ...prop, required: false })),
+    ],
+  }
 }
