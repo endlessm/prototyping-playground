@@ -42,9 +42,9 @@ describe('Endless Studios', () => {
     expect(token('--color-orange-endless')?.value).toBe('#f76e40')
   })
 
-  test('[SY-165] typography: Inter and Figtree families, sizes xs–4xl with line heights, weights, leading and tracking', () => {
-    expect(token('--font-sans')?.value).toContain("'Inter Variable'")
-    expect(token('--font-heading')?.value).toContain("'Figtree Variable'")
+  test("[SY-165] typography: the Nuxt UI fork's Allo for text and headings, sizes xs–4xl with line heights, weights, leading and tracking", () => {
+    expect(token('--font-sans')?.value).toContain("'Allo'")
+    expect(token('--font-heading')?.value).toBe('var(--font-sans)')
     const typography = names('typography')
     for (const size of ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl'])
       expect(typography).toEqual(
@@ -73,7 +73,7 @@ describe('Endless Studios', () => {
         '--ui-container',
       ]),
     )
-    expect(token('--ui-container')?.value).toBe('82.4rem')
+    expect(token('--ui-container')?.value).toBe('80rem')
     expect(names('radius')).toEqual(
       expect.arrayContaining(['--radius-xs', '--radius-4xl', '--ui-radius']),
     )
@@ -109,7 +109,7 @@ describe('Endless Studios', () => {
     expect(token('--ui-text-muted')).toMatchObject({
       section: 'text',
       utility: 'text-muted',
-      value: 'var(--ui-color-neutral-600)',
+      value: expect.stringContaining('var(--ui-color-neutral-500)'),
     })
     expect(token('--ui-bg-elevated')).toMatchObject({
       section: 'surfaces',

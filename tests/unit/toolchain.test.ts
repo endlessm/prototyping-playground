@@ -8,11 +8,13 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const yarnrc = parse(readFileSync('.yarnrc.yml', 'utf8'))
 const workflow = parse(readFileSync('.github/workflows/checks.yml', 'utf8'))
 
-// Every file under the studio's own source folders.
+// Every file under the studio's own source folders, without the packages a
+// system installs for itself.
 const sourceFiles = ['tooling', 'src', 'app', '.github'].flatMap((folder) =>
   readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
-    .map((entry) => path.join(entry.parentPath, entry.name)),
+    .map((entry) => path.join(entry.parentPath, entry.name))
+    .filter((file) => !file.split(path.sep).includes('node_modules')),
 )
 
 // The commands a job runs, in order.

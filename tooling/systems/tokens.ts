@@ -219,9 +219,14 @@ export function themeTokens(css: string, scope: ThemeScope): ThemeToken[] {
         for (const [name, value] of declarationsOf(body)) set(name, value)
         continue
       }
-      // @layer, @media, @supports…
+      // @layer, @media, @supports… A preference query (high contrast, reduced
+      // motion) holds another mode's values, not the page's own.
       if (selector.startsWith('@')) {
-        if (/^@(layer|media|supports)\b/.test(selector)) visit(blocksOf(body))
+        if (
+          /^@(layer|media|supports)\b/.test(selector) &&
+          !/^@media\b.*\bprefers-/.test(selector)
+        )
+          visit(blocksOf(body))
         continue
       }
       const selectors = selector.split(',').map((part) => part.trim())
