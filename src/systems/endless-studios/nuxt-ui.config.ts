@@ -70,17 +70,12 @@ export default {
         },
       ],
     },
+    // The card's radius and shaded variant come from the Nuxt UI fork, so the system's cards match its own.
     card: {
-      slots: {
-        root: 'rounded-2xl',
-      },
       variants: {
         variant: {
           flat: {
             root: 'ring-0 bg-default',
-          },
-          shaded: {
-            root: 'bg-default divide-y divide-default shadow-[0_25px_50px_-12px_rgba(0,0,0,0.08)]',
           },
           soft: {
             root: 'bg-elevated',

@@ -4,6 +4,37 @@
 @import '@fontsource-variable/figtree';
 @import '../studios/assets/css/main.css';
 
+/* The system renders with the Nuxt UI fork, whose type and text tones win over
+   the app's: the app's theme resets every font, so the fork's Allo is named
+   again, and the app's unlayered text tokens are set back to the fork's
+   values (src/runtime/index.css in the fork). */
+@theme {
+  --font-sans:
+    'Allo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-heading: var(--font-sans);
+}
+
+:root {
+  --ui-text: var(--ui-color-neutral-700);
+  --ui-text-dimmed: var(--ui-color-neutral-400);
+  --ui-text-muted: color-mix(
+    in oklab,
+    var(--ui-color-neutral-500),
+    var(--ui-color-neutral-600) 20%
+  );
+  --ui-text-toned: var(--ui-color-neutral-600);
+  --ui-text-highlighted: var(--ui-color-neutral-900);
+  --ui-container: 80rem;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ui-text-dimmed: var(--ui-color-neutral-500);
+    --ui-text-muted: var(--ui-color-neutral-600);
+  }
+}
+
 /* The app's layout (layouts/new.vue) puts every page on bg-slate-50 through
    <body>'s class; base.css alone leaves a screen white. */
 body {

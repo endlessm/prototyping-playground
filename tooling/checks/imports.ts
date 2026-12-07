@@ -75,7 +75,13 @@ export function sourceProblems(
   policy: ImportPolicy,
 ): string[] {
   const prototypeCode = within(file, policy.prototypesDir)
-  const systemCode = Boolean(policy.system && within(file, policy.system.dir))
+  // A system may install its own version of a package (its Nuxt UI), which
+  // then lives in its folder's node_modules: that is a dependency, not code.
+  const systemCode = Boolean(
+    policy.system &&
+    within(file, policy.system.dir) &&
+    !within(file, path.join(policy.system.dir, 'node_modules')),
+  )
   if (!prototypeCode && !systemCode) return []
   const parts = path.relative(policy.prototypesDir, file).split(path.sep)
   if (parts.length < 3) return []

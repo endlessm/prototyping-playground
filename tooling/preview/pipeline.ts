@@ -361,6 +361,22 @@ async function systemPlugins(system: InstalledSystem, root: string) {
       throw new Error(
         `${system.folder} configures Nuxt UI, but @nuxt/ui is not installed; run yarn install.`,
       )
+    // The stylesheet's `@import '@nuxt/ui'` takes the same copy as the
+    // components; otherwise it resolves to the studio's own Nuxt UI.
+    plugins.push({
+      name: `studio-preview-nuxt-ui-css:${system.key}`,
+      enforce: 'pre',
+      config: () => ({
+        resolve: {
+          alias: [
+            {
+              find: /^@nuxt\/ui$/,
+              replacement: posix(path.join(ui, 'dist/runtime/index.css')),
+            },
+          ],
+        },
+      }),
+    })
     const NuxtUI = await importDefault(path.join(ui, 'dist/vite.mjs'))
     const config = await importDefault(path.join(system.dir, app.nuxtUi.config))
     const imports: (string | { from: string; imports: string[] })[] = ['vue']

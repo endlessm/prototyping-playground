@@ -153,11 +153,12 @@ describe('the declaration', () => {
     ])
     expect(ui.button.compoundVariants.length).toBeGreaterThan(0)
     expect(ui.alert.slots.root).toBe('rounded-xl')
-    expect(ui.card.slots.root).toBe('rounded-2xl')
+    expect(ui.card).not.toHaveProperty('slots')
     expect(Object.keys(ui.card.variants.variant)).toEqual(
-      expect.arrayContaining(['flat', 'shaded', 'soft', 'ghost', 'bordered']),
+      expect.arrayContaining(['flat', 'soft', 'ghost', 'bordered']),
     )
     expect(ui.card.variants.variant).not.toHaveProperty('outline')
+    expect(ui.card.variants.variant).not.toHaveProperty('shaded')
     for (const key of [
       'badge',
       'breadcrumb',
