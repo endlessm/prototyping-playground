@@ -136,7 +136,7 @@ describe('the declaration', () => {
       colors: Record<string, string>
       button: { variants: Variants; compoundVariants: unknown[] }
       alert: { slots: { root: string } }
-      card: { slots: { root: string }; variants: Variants }
+      card: { slots?: { root: string }; variants: Variants }
     }
     expect(ui.colors).toEqual({
       primary: 'orange',
