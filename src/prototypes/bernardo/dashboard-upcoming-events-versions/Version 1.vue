@@ -43,7 +43,7 @@ function formatDate(dateStr: string): string {
 </script>
 
 <template>
-  <UCard :title="$t('events.upcoming_events')" variant="outline" class="w-full">
+  <UCard :title="$t('events.upcoming_events')" variant="shaded" class="w-full ring ring-black/10 contrast-more:ring-(--ui-border-control)">
     <UPageList v-if="events.length">
       <UPageCard
         v-for="event in events"
