@@ -29,6 +29,13 @@ _Avoid_: screen props (props belong to the view).
 **Named state**:
 A titled variation of a view with its own permanent link, such as a signed-out or empty experience.
 
+**Version**:
+One attempt at a view, kept with the view's other attempts and with its own permanent link. Each has a status: in the running, picked (at most one per view) or rejected.
+_Avoid_: copy, alt (a loose duplicate of a view); the Lab's versions (a contributor's copy of an app component).
+
+**Direction**:
+What the next version of a view should change, kept on the version it starts from; the Next direction briefs the version not made yet.
+
 **System**:
 The product's components, visual language and context available to an assigned prototype.
 _Avoid_: Vue project, Nuxt system.

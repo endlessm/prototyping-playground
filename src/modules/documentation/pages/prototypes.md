@@ -77,6 +77,8 @@ Use **New** in the file tree to add views, documents, diagrams, canvases or fold
 
 Right-click a file for its actions: **Edit source**, **Open in a new tab** (a view on its own, without the studio around it), **Open in editor**, **Show in Explorer** (**Reveal in Finder** on a Mac), **Copy link**, **Copy path**, **Rename** and **Delete**.
 
+A view's menu also has **Make versioned**, which keeps each new attempt at the screen as a version beside the others. See [Versions of a view](versions.md).
+
 Links use permanent IDs kept in each file, so a link to a prototype, view, state, document or canvas keeps working when you rename or move it within its prototype. The tree always shows the real file names. When a file moves, the studio repairs the links, embeds and imports that point at it; moves made while the studio isn't running may need the agent's help.
 
 ## How do documents, diagrams and canvases connect?

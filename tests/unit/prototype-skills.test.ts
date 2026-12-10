@@ -31,6 +31,21 @@ describe('the Prototypes module’s agent skills', () => {
     expect(text).not.toMatch(/asChild|Base UI|\.tsx|pnpm/)
   })
 
+  test('[VER-61] build-prototype says how to iterate with versions: read the Next direction, make the version with the command, leave statuses alone', () => {
+    const text = skill('build-prototype')
+    for (const topic of [
+      '## Iterating with versions',
+      'yarn studio versions src/prototypes/',
+      'next.direction',
+      '`yarn studio versions <view> next`',
+      '`--yes`',
+      'Never change a status unless the person asks',
+      'Make versioned',
+      'only when the person asks',
+    ])
+      expect(text).toContain(topic)
+  })
+
   test('[PR-166] organize-prototype covers rename, move, duplicate, archive, restore, the previewed delete command, and checking links', () => {
     expect(prototypes.skills).toContainEqual(
       expect.objectContaining({ path: 'skills/organize-prototype/' }),
