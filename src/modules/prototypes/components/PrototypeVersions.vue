@@ -12,6 +12,7 @@ import {
 } from '../../../../tooling/manifest/versions'
 import type { OpenArtifact } from '../composables/usePrototype'
 import { useVersionSteps, versionAddress } from '../composables/useVersionSteps'
+import PrototypeVersionActions from './PrototypeVersionActions.vue'
 import PrototypeVersionCard from './PrototypeVersionCard.vue'
 
 // A versioned view's versions under its stage, newest first after the Next
@@ -152,7 +153,9 @@ async function step(event: KeyboardEvent) {
         :folded="folded(version)"
         @fold="fold(version, $event)"
       >
-        <template #actions />
+        <template #actions>
+          <PrototypeVersionActions :prototype="prototype" :version="version" />
+        </template>
       </PrototypeVersionCard>
     </ol>
   </section>
