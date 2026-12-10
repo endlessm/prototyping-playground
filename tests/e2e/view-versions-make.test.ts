@@ -74,8 +74,9 @@ const navigation = (page: Page) =>
   page.getByRole('navigation', { name: 'Card Explorations' })
 const row = (page: Page, name: string) =>
   navigation(page).getByRole('link', { name, exact: true })
+// The stage's frame comes first; a versioned view's strip pictures follow it.
 const view = (page: Page): FrameLocator =>
-  page.locator('iframe[data-preview-frame]').contentFrame()
+  page.locator('iframe[data-preview-frame]').first().contentFrame()
 const artifactOf = (url: string) => url.split('/artifacts/')[1]
 
 async function sees(frame: FrameLocator, text: string) {
@@ -132,8 +133,12 @@ describe('view versions: making a view versioned, on the dev server', () => {
     await expect
       .poll(
         () =>
+          // Not the toast's hidden screen-reader copy, which holds it too.
           page
-            .getByText('Notes now has versions, starting with v01.')
+            .getByText('Notes now has versions, starting with v01.', {
+              exact: true,
+            })
+            .filter({ visible: true })
             .isVisible(),
         { timeout: 30_000 },
       )
