@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { buildManifest } from '../../tooling/manifest/build'
 import type { InstalledSystem } from '../../tooling/systems/registry'
 import { identity as viewIdentity } from '../../src/modules/prototypes/types/view/identity'
+import { check as viewCheck } from '../../src/modules/prototypes/types/view/states'
+import { auditIdentities } from '../../tooling/identity/audit'
 import {
   addVersion,
   formatVersionsFile,
@@ -334,6 +336,79 @@ describe('a versioned view in the manifest', () => {
     expect(build().problems).toEqual([
       'src/prototypes/bernardo/tracer/Card/Notes.md: a versioned view holds only its version files, v01.vue, v02.vue and so on, beside versions.json.',
       'src/prototypes/bernardo/tracer/Card/deeper/v05.vue: a versioned view holds only its version files, v01.vue, v02.vue and so on, beside versions.json.',
+    ])
+  })
+})
+
+// tests/fixtures/view-versions: Ada's Card Explorations, which the e2e
+// scenarios of every View versions ticket share.
+describe('the Card Explorations fixture', () => {
+  const FOLDER = 'tests/fixtures/view-versions'
+  const types = [
+    {
+      id: 'view',
+      extensions: ['.vue'],
+      identity: viewIdentity,
+      check: viewCheck,
+    },
+  ]
+
+  test('[VER-00] builds with a 4-version Card (v02 picked, v03 rejected) and a 2-version Badge', () => {
+    const { manifest, artifacts, problems } = buildManifest({
+      root: process.cwd(),
+      prototypesFolder: FOLDER,
+      systems: [],
+      fileTypes: types,
+    })
+    expect(problems).toEqual([])
+    const [prototype] = manifest.prototypes
+    const list = artifacts[prototype!.id]!
+    expect(list.map(({ title, path }) => [title, path])).toEqual([
+      ['Card · v01', 'Card/v01'],
+      ['Card · v02', 'Card/v02'],
+      ['Card · v03', 'Card/v03'],
+      ['Card · v04', 'Card/v04'],
+      ['Badge · v01', 'Badge/v01'],
+      ['Badge · v02', 'Badge/v02'],
+      ['Notes', 'Notes'],
+    ])
+    const card = list[0]!.versionOf!
+    expect(card.opens).toBe('vvc2000000000001')
+    expect(
+      card.versions.map(({ name, status }) => `${name} ${status}`),
+    ).toEqual(['v01 running', 'v02 picked', 'v03 rejected', 'v04 running'])
+    expect(card.next).toMatch(/^Move the rule/)
+    expect(list[1]!.states).toEqual([
+      { id: 'vvs1000000000001', title: 'Empty' },
+      { id: 'vvs2000000000001', title: 'Full' },
+    ])
+    expect(list[4]!.versionOf!.opens).toBe('vvb2000000000001')
+  })
+
+  test('[VER-00] the identity audit counts every version and its states on their own', () => {
+    const audit = auditIdentities(process.cwd(), types, {
+      prototypesFolder: FOLDER,
+      contributorsFolder: 'tests/fixtures/contributors',
+    })
+    expect(audit.missing).toEqual([])
+    expect(audit.missingStates).toEqual([])
+    expect(audit.problems).toEqual([])
+    const ids = audit.resources
+      .filter(({ kind }) => kind === 'artifact' || kind === 'state')
+      .map(
+        ({ path: file, title, studioId }) =>
+          `${file.slice(FOLDER.length + 1)}${title ? ` (${title})` : ''} ${studioId}`,
+      )
+    expect(ids).toEqual([
+      'ada/card-explorations/Badge/v01.vue vvb1000000000001',
+      'ada/card-explorations/Badge/v02.vue vvb2000000000001',
+      'ada/card-explorations/Card/v01.vue vvc1000000000001',
+      'ada/card-explorations/Card/v02.vue vvc2000000000001',
+      'ada/card-explorations/Card/v02.vue (Empty) vvs1000000000001',
+      'ada/card-explorations/Card/v02.vue (Full) vvs2000000000001',
+      'ada/card-explorations/Card/v03.vue vvc3000000000001',
+      'ada/card-explorations/Card/v04.vue vvc4000000000001',
+      'ada/card-explorations/Notes.vue vv0n000000000001',
     ])
   })
 })

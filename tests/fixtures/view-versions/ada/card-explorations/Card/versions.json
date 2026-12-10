@@ -1,0 +1,17 @@
+{
+  "order": [
+    "vvc1000000000001",
+    "vvc2000000000001",
+    "vvc3000000000001",
+    "vvc4000000000001"
+  ],
+  "status": {
+    "vvc2000000000001": "picked",
+    "vvc3000000000001": "rejected"
+  },
+  "direction": {
+    "vvc1000000000001": "Make the art bigger.",
+    "vvc3000000000001": "Too dark. Go back to the light card and add a rule."
+  },
+  "next": "Move the rule over the card's bottom edge, inset from its sides."
+}
