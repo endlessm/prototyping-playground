@@ -20,6 +20,8 @@ When a screen shows skills, XP, levels, badges, certificates or credentials, rea
 
 When a view needs a string the app's locale files lack, or its copy is reviewed, read [Voice and tone](context/voice-and-tone.md): "Before writing a string", then Voice, Casing and Words, and Spanish when the view has an `es` state.
 
+When generating, auditing or commissioning 3D icons, subdomain badges or spot illustrations, read [Iconography](context/iconography.md): build the prompt from the Master Prompt Template with the subdomain's row in the Subdomain Catalog, and accept an asset only when it passes every gate of the 7-Gate QA Checklist.
+
 When a view or named state needs a particular signed-in user, store state or GraphQL responses, or the console reports an `[Endless Studios]` gap, follow [Write sample data](skills/write-sample-data/SKILL.md).
 
 When asked to bring more of the app's components into the system or the Lab, or when an app component's Lab Playground opens blank, code-only or crashes, follow [Bring an app component](skills/bring-app-component/SKILL.md).
