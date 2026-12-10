@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { identityHint } from '../contributors/identity.ts'
-import { fileAccess, FileServiceError } from '../files/source.ts'
+import { fileAccess, FileServiceError, ordinaryFile } from '../files/source.ts'
 import {
   referenceAdapters,
   viewVersions,
@@ -46,8 +46,7 @@ function viewFolder(root: string, target: string) {
     .relative(root, path.resolve(root, target.replace(/[\\/]+$/, '')))
     .split(path.sep)
     .join('/')
-  const base = path.posix.basename(relative)
-  if (base === VERSIONS_FILE || path.posix.extname(base))
+  if (ordinaryFile(path.join(root, relative)))
     relative = path.posix.dirname(relative)
   const match =
     /^src\/prototypes\/([a-z0-9][a-z0-9-]*)\/([^/]+)\/(?:[^/]+\/)*[^/]+$/.exec(
@@ -61,8 +60,8 @@ function viewFolder(root: string, target: string) {
     !absolute ||
     !prototype ||
     !realFolder(root, path.relative(root, prototype)) ||
-    !readable(path.join(prototype, 'meta.json')) ||
-    !readable(path.join(absolute, VERSIONS_FILE))
+    !ordinaryFile(path.join(prototype, 'meta.json')) ||
+    !ordinaryFile(path.join(absolute, VERSIONS_FILE))
   )
     throw new Refusal(
       `Give a versioned view's folder (it holds ${VERSIONS_FILE}) or one of its versions, without symbolic links. ${USAGE}`,
@@ -72,15 +71,6 @@ function viewFolder(root: string, target: string) {
     folder: path.join(root, relative),
     contributor: match[1]!,
     prototype,
-  }
-}
-
-function readable(file: string) {
-  try {
-    readFileSync(file)
-    return true
-  } catch {
-    return false
   }
 }
 
