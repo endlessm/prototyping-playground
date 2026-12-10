@@ -1241,6 +1241,10 @@
     "pick": "Pick",
     "reject": "Reject",
     "backToRunning": "Put back in the running",
-    "saveFailed": "The status wasn’t saved"
+    "saveFailed": "The status wasn’t saved",
+    "compare": "Compare",
+    "compareChoose": "Choose a version in the strip to compare with",
+    "compared": "Compared version {name}",
+    "stopComparing": "Stop comparing"
   }
 }
