@@ -11,16 +11,21 @@ import {
   type ViewVersion,
 } from '../../../../tooling/manifest/versions'
 import type { OpenArtifact } from '../composables/usePrototype'
+import { useMayChange } from '../composables/usePrototypeActions'
 import { useVersionSteps, versionAddress } from '../composables/useVersionSteps'
+import { useVersionWrites } from '../composables/useVersionWrites'
 import PrototypeVersionActions from './PrototypeVersionActions.vue'
 import PrototypeVersionCard from './PrototypeVersionCard.vue'
 import PrototypeVersionCompareButton from './PrototypeVersionCompareButton.vue'
+import PrototypeVersionDirection from './PrototypeVersionDirection.vue'
+import PrototypeVersionNext from './PrototypeVersionNext.vue'
 
 // A versioned view's versions under its stage, newest first after the Next
 // card (the version not made yet, with its direction), with a count and a
 // toggle per status that shows only that status. Rejected versions fold to
 // a tab. The left and right arrow keys open the newer and older version
-// shown. Read-only: the open card's actions come from other parts.
+// shown. The open card's actions and the Next card's writing are for
+// whoever may change the prototype; everyone else reads.
 const props = defineProps<{
   prototype: ManifestPrototype
   artifacts: ManifestArtifact[]
@@ -28,6 +33,8 @@ const props = defineProps<{
 }>()
 const { t } = useI18n()
 const { view, current } = useVersionSteps(() => props.artifact)
+const editable = useMayChange(() => props.prototype)
+const { setDirection } = useVersionWrites(() => props.prototype.id)
 
 const versions = computed(() => [...(view.value?.versions ?? [])].reverse())
 const counts = computed(() =>
@@ -128,22 +135,12 @@ async function step(event: KeyboardEvent) {
       class="-m-1 flex items-stretch gap-3 overflow-x-auto p-1"
       @keydown="step"
     >
-      <li
-        data-version="next"
-        class="flex w-48 shrink-0 flex-col gap-1 rounded-md border border-dashed border-default p-3 text-xs"
-      >
-        <p class="font-medium text-highlighted">
-          {{ next }} <span class="text-muted">· {{ t('versions.next') }}</span>
-        </p>
-        <p
-          v-if="view?.next"
-          class="line-clamp-5 text-default"
-          :title="view.next"
-        >
-          {{ view.next }}
-        </p>
-        <p v-else class="text-muted">{{ t('versions.noDirection') }}</p>
-      </li>
+      <PrototypeVersionNext
+        v-if="view"
+        :prototype="prototype"
+        :view="view"
+        :name="next"
+      />
       <PrototypeVersionCard
         v-for="version in shown"
         :key="version.id"
@@ -156,6 +153,13 @@ async function step(event: KeyboardEvent) {
       >
         <template #actions>
           <PrototypeVersionActions :prototype="prototype" :version="version" />
+          <PrototypeVersionDirection
+            v-if="editable"
+            :label="t('versions.editDirection', { name: version.name })"
+            :title="t('versions.directionFrom', { name: version.name })"
+            :text="version.direction"
+            :save="(text) => setDirection(version.id, text)"
+          />
           <PrototypeVersionCompareButton :artifact="artifact" />
         </template>
       </PrototypeVersionCard>

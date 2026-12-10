@@ -13,10 +13,13 @@ export function useVersionWrites(prototype: () => string) {
     : ''
   const saving = ref(false)
 
-  async function write(action: string, body: Record<string, unknown>) {
+  async function write<T = unknown>(
+    action: string,
+    body: Record<string, unknown>,
+  ) {
     saving.value = true
     try {
-      await requestJson(url, {
+      return await requestJson<T>(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action, prototype: prototype(), ...body }),
@@ -30,5 +33,21 @@ export function useVersionWrites(prototype: () => string) {
     saving: readonly(saving),
     setStatus: (version: string, status: VersionStatus) =>
       write('status', { version, status }),
+    /** What the version after `version` should change; empty removes it. */
+    setDirection: (version: string, text: string) =>
+      write('direction', { version, text }),
+    /** The Next direction; `version` is any of the view's versions. */
+    setNext: (version: string, text: string) =>
+      write('next', { version, text }),
+    /**
+     * Makes the next version from the picked one (else the newest);
+     * `version` is any of the view's versions.
+     */
+    newVersion: async (version: string) =>
+      (
+        await write<{ created: { id: string; name: string } }>('new-version', {
+          version,
+        })
+      ).created,
   }
 }
