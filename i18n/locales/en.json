@@ -1237,6 +1237,10 @@
     "newer": "Newer version",
     "older": "Older version",
     "show": "Show versions",
-    "hide": "Hide versions"
+    "hide": "Hide versions",
+    "pick": "Pick",
+    "reject": "Reject",
+    "backToRunning": "Put back in the running",
+    "saveFailed": "The status wasn’t saved"
   }
 }

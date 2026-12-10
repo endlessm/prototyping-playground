@@ -324,3 +324,9 @@ A versioned view's page (a folder of `v01.vue`, `v02.vue`, … with `versions.js
 - The top bar's switch hides the strip, remembered by this browser (`design-studio:versions-strip`).
 
 The strip only reads; the open card's actions arrive through `PrototypeVersionCard`'s `#actions` slot.
+
+## Pick and Reject
+
+On the open version's card, **Pick** and **Reject** (`components/PrototypeVersionActions.vue`, in the card's `#actions` slot) set its status, for whoever may change the prototype (its owner and Admins) while the studio runs locally. Each is a toggle: pressing a pressed one puts the version back in the running ("Put back in the running"). A view has one pick: picking another version puts the previous pick back in the running. Everyone else, and the deployed site, sees the statuses without the controls. A failed save shows "The status wasn’t saved" with the reason.
+
+The change goes through this module's dev-server handler (`server/versions.ts`, `POST <base>_studio/modules/prototypes/versions` `{ action: "status", prototype, version, status }` → `{ versions }`, the file as written), called by `composables/useVersionWrites.ts`. It answers only same-origin requests (the module route checks), refuses whoever may not change the prototype (403), an unknown action or status, a plain view (400) and a `versions.json` it can't read (409), and writes the file with the pure writers of `tooling/manifest/versions.ts` (`running` is never written). The page follows the file through the manifest, which the dev server pushes after the change. Each action is one entry of `operations` in the handler; `version` (any version's permanent ID) names the view.

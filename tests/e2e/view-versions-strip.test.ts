@@ -118,12 +118,6 @@ function sharedScenarios(
         { timeout: 120_000 },
       )
       .toBe(true)
-    // Read-only for now: nothing on the open card changes a status.
-    expect(
-      await strip(page)
-        .getByRole('button', { name: /^(Pick|Reject)$/ })
-        .count(),
-    ).toBe(0)
   }, 180_000)
 
   test('[VER-11] a rejected version is folded to a tab that unfolds and folds again', async () => {

@@ -38,6 +38,8 @@ export default {
   ],
   content: 'src/prototypes',
   references: 'references.ts',
+  // Pick, Reject and back to the running on a versioned view's versions.
+  server: { versions: 'server/versions.ts' },
   fileTypes: [
     {
       id: 'view',
