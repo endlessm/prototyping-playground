@@ -1220,5 +1220,21 @@
       "change": "Change",
       "code": "Code"
     }
+  },
+  "versions": {
+    "heading": "Versions",
+    "running": "In the running",
+    "picked": "Picked",
+    "rejected": "Rejected",
+    "next": "Next",
+    "noDirection": "No direction yet",
+    "directionNote": "Direction from {name}: {direction}",
+    "filters": "Filter versions",
+    "unfold": "Unfold {name}",
+    "fold": "Fold {name}",
+    "newer": "Newer version",
+    "older": "Older version",
+    "show": "Show versions",
+    "hide": "Hide versions"
   }
 }

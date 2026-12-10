@@ -57,8 +57,9 @@ const address = (studio: RunningStudio, artifact = '') =>
   `${studio.url}prototypes/${PROTOTYPE}${artifact && `/artifacts/${artifact}`}`
 const navigation = (page: Page) =>
   page.getByRole('navigation', { name: 'Card Explorations' })
+// The stage's frame comes first; the Versions strip's pictures follow it.
 const view = (page: Page): FrameLocator =>
-  page.locator('iframe[data-preview-frame]').contentFrame()
+  page.locator('iframe[data-preview-frame]').first().contentFrame()
 
 async function sees(frame: FrameLocator, text: string, timeout = 120_000) {
   await expect
