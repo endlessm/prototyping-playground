@@ -85,8 +85,12 @@ const entries = computed(() => {
           artifact.states?.some(({ id }) => id === props.current)),
     )
     const shown = open ?? props.artifacts.find(({ id }) => id === view.opens)
+    // With all files shown, the version's own row is the current one.
+    const id = showingAll.value
+      ? `versions:${view.path}`
+      : (open?.id ?? view.opens)
     map.set(view.path, {
-      id: !showingAll.value && open ? open.id : view.opens,
+      id,
       title: view.title,
       to: address(view.opens),
       icon: types.view?.icon ?? 'i-lucide-file',
