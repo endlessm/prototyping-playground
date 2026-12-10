@@ -15,6 +15,9 @@
 //                                        order is saved in meta.json
 //                                        → { path, moved, relinked }
 //       delete   { path }                to the computer's trash → { trashedTo }
+//       version  { path }                a plain view becomes v01 of a
+//                                        versioned view, keeping its ID
+//                                        → { path, artifact, relinked }
 //       lofi     { artifact, lofi }      → { lofi }
 //       reveal   { path }                in the computer's file browser
 //       open     { path }                in a code editor → { opened, message }
@@ -70,13 +73,15 @@ export default defineEventHandler(async (event) => {
     // The studio's own moves repair their references as they happen; then
     // the watcher of outside moves takes things as they are, so it doesn't
     // repair them again, even when a reorder fails after its move.
-    if (['rename', 'move', 'reorder'].includes(body.op))
+    if (['rename', 'move', 'reorder', 'version'].includes(body.op))
       try {
         return await (body.op === 'rename'
           ? tree.rename(body)
           : body.op === 'move'
             ? tree.move(body)
-            : tree.reorder(body))
+            : body.op === 'version'
+              ? tree.version(body)
+              : tree.reorder(body))
       } finally {
         settleMoves()
       }

@@ -20,6 +20,7 @@ export type FileOperation =
   | { op: 'reorder'; path: string; to: string; before: string }
   | { op: 'delete'; path: string }
   | { op: 'lofi'; artifact: string; lofi: boolean }
+  | { op: 'version'; path: string }
   | { op: 'reveal'; path: string }
   | { op: 'open'; path: string }
 

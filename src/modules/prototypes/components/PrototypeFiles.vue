@@ -240,6 +240,13 @@ function actions(node: FileNode) {
           change({ op: 'lofi', artifact: artifact!.id, lofi: !artifact!.lofi }),
         ),
       },
+    editable.value &&
+      artifact?.type === 'view' &&
+      !artifact.versionOf && {
+        label: t('prototypes.makeVersioned'),
+        icon: 'i-lucide-layers',
+        onSelect: later(() => makeVersioned(node, artifact)),
+      },
   ]
   return {
     reach: reach.filter((item): item is ContextMenuItem => Boolean(item)),
@@ -297,6 +304,15 @@ async function arrange(node: FileNode, to: string, before?: string) {
       : { op: 'reorder', path: node.path, to, before },
   )
   if (reply?.moved && reply.relinked) toast.success(t('files.movedRelinked'))
+}
+
+// The view keeps its permanent ID as v01, so its address, comments and
+// named states stay; the open page needs no navigation.
+async function makeVersioned(node: FileNode, artifact: ManifestArtifact) {
+  const reply = await run<{ path: string }>({ op: 'version', path: node.path })
+  if (!reply) return
+  await refreshManifest()
+  toast.success(t('prototypes.madeVersioned', { title: artifact.title }))
 }
 
 async function remove(node: FileNode) {
