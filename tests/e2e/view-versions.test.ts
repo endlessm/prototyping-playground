@@ -10,6 +10,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from 'node:fs'
 import path from 'node:path'
@@ -26,6 +27,11 @@ import {
 mkdirSync('.e2e', { recursive: true })
 const content = mkdtempSync(path.join('.e2e', 'versions-'))
 cpSync('tests/fixtures/view-versions', content, { recursive: true })
+const broken = mkdtempSync(path.join('.e2e', 'versions-broken-'))
+afterAll(() => {
+  rmSync(content, { recursive: true, force: true })
+  rmSync(broken, { recursive: true, force: true })
+})
 const env = {
   STUDIO_PROTOTYPES: content.split(path.sep).join('/'),
   STUDIO_CONTRIBUTORS: 'tests/fixtures/contributors',
@@ -171,7 +177,6 @@ describe('view versions: format and addresses, in the static build', () => {
 
 describe('view versions: the strict build', () => {
   test('[VER-04] fails on versions.json naming a missing ID, two picks or an unknown status, naming the file', async () => {
-    const broken = mkdtempSync(path.join('.e2e', 'versions-broken-'))
     cpSync(content, broken, { recursive: true })
     const prototype = path.join(broken, 'ada', 'card-explorations')
     writeFileSync(
