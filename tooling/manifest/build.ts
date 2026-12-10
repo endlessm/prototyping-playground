@@ -21,6 +21,14 @@ import {
   type VersionMarker,
 } from '../systems/app-versions.ts'
 import { versionStageId } from '../systems/preview-ids.ts'
+import {
+  openedVersion,
+  parseVersionsFile,
+  resolveVersions,
+  versionNumber,
+  VERSIONS_FILE,
+  type ViewVersion,
+} from './versions.ts'
 
 export const PROTOTYPES_FOLDER = 'src/prototypes'
 
@@ -139,6 +147,11 @@ export interface ManifestArtifact {
   /** A view that is a version of an app component: what its marker names. */
   labVersion?: VersionMarker
   /**
+   * A version of a versioned view (a folder with `versions.json`): the
+   * view, shared by all its versions. The tree lists the view once.
+   */
+  versionOf?: ManifestVersionedView
+  /**
    * Set when the artifact can't open: its type belongs to a module that is
    * turned off. Its source can still be opened locally.
    */
@@ -149,6 +162,25 @@ export interface ManifestArtifact {
    * reads it.
    */
   text?: string
+}
+
+/**
+ * A view with versions: a folder holding `v01.vue`, `v02.vue`, … and
+ * `versions.json` (`./versions.ts`). It has no permanent ID of its own;
+ * each version keeps its own.
+ */
+export interface ManifestVersionedView {
+  /** The folder, inside the prototype: `flows/Card`. */
+  path: string
+  title: string
+  /** Its `versions.json`, repository-relative. */
+  file: string
+  /** The version the view opens: the picked one, else the newest. */
+  opens: string
+  /** The direction for the version not made yet. */
+  next?: string
+  /** In order, oldest first. */
+  versions: ViewVersion[]
 }
 
 /** A turned-off file type, by its label and its module's. */
@@ -306,6 +338,49 @@ function hasStates(source: string, type: FileTypeReader) {
   }
 }
 
+/**
+ * A versioned view from its `versions.json` and its version files, or none
+ * when the file has problems (then its versions list as plain views).
+ */
+function versionedView(
+  dir: string,
+  folder: string,
+  where: string,
+  found: { artifact: ManifestArtifact; number: number }[],
+  problems: string[],
+): ManifestVersionedView | undefined {
+  const before = problems.length
+  const report = (problem: string) => problems.push(`${where}: ${problem}`)
+  const numbers = new Map<number, string>()
+  for (const { artifact, number } of found) {
+    const other = numbers.get(number)
+    if (other)
+      report(
+        `${other} and ${artifact.file} are both version ${number}; give each version its own number.`,
+      )
+    numbers.set(number, artifact.file)
+  }
+  const { value, problems: read } = parseVersionsFile(
+    readFileSync(path.join(dir, folder, VERSIONS_FILE), 'utf8'),
+  )
+  read.forEach(report)
+  const { versions, problems: resolved } = resolveVersions(
+    value,
+    found.map(({ artifact, number }) => ({ id: artifact.id, number })),
+  )
+  resolved.forEach(report)
+  const opens = openedVersion(versions)
+  if (problems.length > before || !opens) return undefined
+  return {
+    path: folder,
+    title: artifactTitle(path.posix.basename(folder)),
+    file: where,
+    opens,
+    ...(value.next ? { next: value.next } : {}),
+    versions,
+  }
+}
+
 export function buildManifest(options: ManifestOptions): BuiltManifest {
   const { root, systems, fileTypes } = options
   const folder = options.prototypesFolder ?? PROTOTYPES_FOLDER
@@ -395,11 +470,39 @@ export function buildManifest(options: ManifestOptions): BuiltManifest {
         }),
       })
       artifacts[id] = []
-      for (const file of arrangedFiles(dir, parseOrder(meta.order) ?? [])) {
+      const files = arrangedFiles(dir, parseOrder(meta.order) ?? [])
+      // Versioned views, by folder, with their version files as found.
+      const versioned = new Map<
+        string,
+        { artifact: ManifestArtifact; number: number }[]
+      >(
+        files
+          .filter(
+            (file) =>
+              file.includes('/') && path.posix.basename(file) === VERSIONS_FILE,
+          )
+          .map((file) => [path.posix.dirname(file), []]),
+      )
+      const holderOf = (file: string) =>
+        [...versioned.keys()].find((folder) => file.startsWith(`${folder}/`))
+      for (const file of files) {
         const extension = path.extname(file).toLowerCase()
         const type = types.get(extension)
         if (!type) continue
         const where = `${relative}/${file}`
+        const holder = holderOf(file)
+        const number =
+          holder !== undefined &&
+          type.id === 'view' &&
+          path.posix.dirname(file) === holder
+            ? versionNumber(path.posix.basename(file))
+            : null
+        if (holder !== undefined && number === null) {
+          problems.push(
+            `${where}: a versioned view holds only its version files, v01.vue, v02.vue and so on, beside ${VERSIONS_FILE}.`,
+          )
+          continue
+        }
         let artifactId: string | null
         let source: string
         try {
@@ -479,6 +582,17 @@ export function buildManifest(options: ManifestOptions): BuiltManifest {
           })
         }
         artifacts[id].push(artifact)
+        if (holder !== undefined && number !== null)
+          versioned.get(holder)!.push({ artifact, number })
+      }
+      for (const [folder, found] of versioned) {
+        const where = `${relative}/${folder}/${VERSIONS_FILE}`
+        const view = versionedView(dir, folder, where, found, problems)
+        if (!view) continue
+        for (const { artifact, number } of found) {
+          artifact.versionOf = view
+          artifact.title = `${view.title} · ${view.versions.find((version) => version.number === number)!.name}`
+        }
       }
     }
 
