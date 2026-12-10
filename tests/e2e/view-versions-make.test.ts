@@ -125,6 +125,11 @@ describe('view versions: making a view versioned, on the dev server', () => {
     await row(page, 'Notes').click({ button: 'right' })
     await page.getByRole('menuitem', { name: 'Make versioned' }).click()
     await expect
+      .poll(() => existsSync(path.join(folder, 'Notes', 'versions.json')), {
+        timeout: 60_000,
+      })
+      .toBe(true)
+    await expect
       .poll(
         () =>
           page
