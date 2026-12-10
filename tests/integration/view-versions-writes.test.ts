@@ -6,6 +6,7 @@
 // change it). Who is working comes from Git, as on a real computer.
 import {
   cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -192,5 +193,75 @@ describe('view versions: the versions handler', () => {
     const answer = await post(status(CARD.v04, 'picked'))
     expect(answer.status).toBe(409)
     expect(readFileSync(versionsFile, 'utf8')).toBe('{ "order": [')
+  })
+})
+
+describe('view versions: directions and New version through the handler', () => {
+  const NEXT =
+    "Move the rule over the card's bottom edge, inset from its sides."
+  const request = (action: string, version: string, extra = {}) => ({
+    action,
+    prototype: PROTOTYPE,
+    version,
+    ...extra,
+  })
+
+  test('[VER-30] writes a version’s direction, and empty text removes it, keeping the rest', async () => {
+    const before = stored()
+    const answer = await post(
+      request('direction', CARD.v04, { text: 'Try a warmer rule.' }),
+    )
+    expect(answer.status).toBe(200)
+    expect(stored()).toEqual({
+      ...before,
+      direction: { ...before.direction, [CARD.v04]: 'Try a warmer rule.' },
+    })
+    expect(
+      (await post(request('direction', CARD.v01, { text: '  ' }))).status,
+    ).toBe(200)
+    expect(Object.keys(stored().direction)).toEqual([CARD.v03, CARD.v04])
+  })
+
+  test('[VER-31] writes the Next direction from any of the view’s versions, and clears it', async () => {
+    await post(request('next', CARD.v01, { text: 'Round the corners.' }))
+    expect(stored().next).toBe('Round the corners.')
+    await post(request('next', CARD.v03, { text: '' }))
+    expect(stored()).not.toHaveProperty('next')
+  })
+
+  test('[VER-32] New version copies the picked version and moves the Next direction onto it', async () => {
+    const answer = await post(request('new-version', CARD.v04))
+    expect(answer.status).toBe(200)
+    const created = answer.body?.created as { id: string; name: string }
+    expect(created.name).toBe('v05')
+    const after = stored()
+    expect(answer.body?.versions).toEqual(after)
+    expect(after.order.at(-1)).toBe(created.id)
+    expect(after.direction[CARD.v02]).toBe(NEXT)
+    expect(after).not.toHaveProperty('next')
+    const copy = readFileSync(
+      path.join(content, 'ada/card-explorations/Card/v05.vue'),
+      'utf8',
+    )
+    expect(copy).toContain(`@studio-id ${created.id}`)
+    expect(copy).toContain('<h1>Card v02</h1>')
+  })
+
+  test('[VER-34] refuses someone who may not change the prototype, and non-text directions', async () => {
+    const before = readFileSync(versionsFile, 'utf8')
+    expect(
+      (await post(request('direction', CARD.v04, { text: 3 }))).status,
+    ).toBe(400)
+    working('ben')
+    for (const body of [
+      request('direction', CARD.v04, { text: 'Mine.' }),
+      request('next', CARD.v04, { text: 'Mine.' }),
+      request('new-version', CARD.v04),
+    ])
+      expect((await post(body)).status).toBe(403)
+    expect(readFileSync(versionsFile, 'utf8')).toBe(before)
+    expect(
+      existsSync(path.join(content, 'ada/card-explorations/Card/v05.vue')),
+    ).toBe(false)
   })
 })

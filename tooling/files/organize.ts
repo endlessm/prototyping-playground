@@ -42,6 +42,7 @@ import {
   movesOf,
   repairReferences,
   snapshotFiles,
+  withFreshIds,
   type ReferenceAdapter,
 } from './references.ts'
 import {
@@ -136,36 +137,22 @@ function* everyFile(dir: string): Generator<string> {
   }
 }
 
-/**
- * Replaces each old permanent ID with its new one in every text file under
- * `dir`: identity comments, named states, metadata and permanent links.
- */
+/** Gives every text file under `dir` its fresh IDs (`withFreshIds`). */
 function replaceIds(
   dir: string,
   ids: Map<string, string>,
   adapters: ReferenceAdapter[],
 ) {
   if (!ids.size) return
-  // Kinds of source that record the change themselves go first.
-  for (const file of everyFile(dir)) {
-    const extension = path.extname(file).toLowerCase()
-    const adapter = adapters.find(
-      (each) => each.copy && each.extensions.includes(extension),
-    )
-    if (!adapter || lstatSync(file).size > MAX_SOURCE_BYTES) continue
-    const text = readFileSync(file, 'utf8')
-    const next = adapter.copy!(text, posix(path.relative(dir, file)), ids)
-    if (next !== text) writeFileSync(file, next)
-  }
-  const pattern = new RegExp(
-    `(?<![0-9a-z])(${[...ids.keys()].join('|')})(?![0-9a-z])`,
-    'g',
-  )
   for (const file of everyFile(dir)) {
     if (lstatSync(file).size > MAX_SOURCE_BYTES) continue
     const text = readFileSync(file, 'utf8')
-    if (text.includes(String.fromCharCode(0))) continue
-    const next = text.replace(pattern, (id) => ids.get(id)!)
+    const next = withFreshIds(
+      text,
+      posix(path.relative(dir, file)),
+      ids,
+      adapters,
+    )
     if (next !== text) writeFileSync(file, next)
   }
 }

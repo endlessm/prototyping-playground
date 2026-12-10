@@ -13,6 +13,7 @@ import { join, profile, whoami } from './contributors.ts'
 import { deletePrototype } from './delete-prototype.ts'
 import { dev } from './dev.ts'
 import { identify, identityAudit } from './identity.ts'
+import { versions } from './versions.ts'
 import {
   createModule,
   disableModule,
@@ -148,6 +149,14 @@ const COMMANDS: Record<string, Command> = {
       const { thumbnails } = await import('./thumbnails.ts')
       await thumbnails(root, args, flags)
     },
+    changesGuidance: false,
+  },
+  versions: {
+    usage:
+      'versions src/prototypes/<contributor>/<prototype>/<view> [next] [--yes] [--json]',
+    summary:
+      "a versioned view's versions, statuses and directions; next makes the next version from the picked one (else the newest)",
+    run: versions,
     changesGuidance: false,
   },
   'identity-audit': {

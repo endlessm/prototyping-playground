@@ -6,6 +6,14 @@
 //        sets the version's status: "running", "picked" (the view's
 //        previous pick goes back to the running) or "rejected"
 //        → { versions: <the file as written> }
+//   POST { action: "direction", prototype, version, text }
+//        sets what the version after it should change; empty text removes it
+//   POST { action: "next", prototype, version, text }
+//        sets the Next direction, for the version not made yet
+//   POST { action: "new-version", prototype, version }
+//        makes the next version from the picked one (else the newest), as
+//        `yarn studio versions <view> next` does
+//        → { versions, created: { id, name } }
 //
 // `version` is a version's permanent ID; it also names the view, so actions
 // about the whole view take any of its versions. Each action is a pure
@@ -17,13 +25,14 @@ import type { ModuleServerHandler } from '../../../../tooling/modules/contract.t
 import {
   fileAccess,
   FileServiceError,
-  type FileServiceOptions,
 } from '../../../../tooling/files/source.ts'
 import { identityFileTypes } from '../../../../tooling/identity/file-types.ts'
 import { PROTOTYPES_FOLDER } from '../../../../tooling/manifest/build.ts'
 import {
   formatVersionsFile,
   parseVersionsFile,
+  setDirection,
+  setNext,
   setStatus,
   VERSION_STATUSES,
   VERSIONS_FILE,
@@ -32,6 +41,11 @@ import {
   type VersionStatus,
 } from '../../../../tooling/manifest/versions.ts'
 import { loadRegistry } from '../../../../tooling/modules/registry.ts'
+import {
+  referenceAdapters,
+  viewVersions,
+  type ViewVersionsOptions,
+} from '../../../../tooling/files/view-versions.ts'
 
 const fail = (status: number, message: string) =>
   new FileServiceError(status, 'invalid', message)
@@ -51,20 +65,33 @@ function statusOf(value: unknown): VersionStatus {
   return value as VersionStatus
 }
 
+function textOf(value: unknown): string {
+  if (typeof value !== 'string') throw fail(400, 'Write the direction as text.')
+  return value
+}
+
 const operations: Record<string, Operation> = {
   status: (file, request, version) =>
     setStatus(file, version, statusOf(request.status)),
+  direction: (file, request, version) =>
+    setDirection(file, version, textOf(request.text)),
+  next: (file, request) => setNext(file, textOf(request.text)),
 }
 
+/** Makes a version rather than changing `versions.json` alone. */
+const NEW_VERSION = 'new-version'
+
 /** The versions handler's work, without the dev server around it. */
-export function createVersionWrites(options: FileServiceOptions) {
+export function createVersionWrites(options: ViewVersionsOptions) {
   const access = fileAccess(options)
   return {
     apply(request: Request) {
-      const operation = Object.hasOwn(operations, String(request.action))
-        ? operations[String(request.action)]!
+      const action = String(request.action)
+      const operation = Object.hasOwn(operations, action)
+        ? operations[action]!
         : undefined
-      if (!operation) throw fail(400, 'Unknown action.')
+      if (!operation && action !== NEW_VERSION)
+        throw fail(400, 'Unknown action.')
       const found = access.prototypeOf(String(request.prototype ?? ''))
       const refusal = access.refusalFor(found.contributor, found.meta)
       if (refusal)
@@ -78,6 +105,15 @@ export function createVersionWrites(options: FileServiceOptions) {
         !existsSync(listing)
       )
         throw fail(400, 'This view has no versions.')
+      if (!operation) {
+        const made = viewVersions(options).create(path.dirname(file))
+        return {
+          versions: JSON.parse(
+            readFileSync(listing, 'utf8'),
+          ) as Partial<VersionsFile>,
+          created: { id: made.id, name: made.name },
+        }
+      }
       const { value, problems } = parseVersionsFile(
         readFileSync(listing, 'utf8'),
       )
@@ -110,5 +146,6 @@ export default (async ({ root, contributorsFolder, method, body }) => {
     configFile,
     // Every file type, turned off or not, so a version is found by its ID.
     fileTypes: await identityFileTypes(registry.modules),
+    references: await referenceAdapters(registry.modules),
   }).apply((body ?? {}) as Request)
 }) satisfies ModuleServerHandler
