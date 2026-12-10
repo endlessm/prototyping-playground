@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "title": "Learner First Run",
+  "created": "2026-12-09",
+  "studioId": "y07pf0ptabaf9y55",
+  "ownerContributorId": "ajpsmg2v100zstt4",
+  "systemId": "8x5spen6xtvp96a9",
+  "order": [
+    "Overview.vue",
+    "Welcome.vue",
+    "Interests.vue",
+    "Teens only.vue",
+    "Dashboard.vue"
+  ]
+}

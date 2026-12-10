@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "title": "Sign-up Flow Problems",
+  "created": "2026-12-09",
+  "studioId": "tdhck9tr4v3z7gvr",
+  "ownerContributorId": "ajpsmg2v100zstt4",
+  "systemId": "8x5spen6xtvp96a9",
+  "order": [
+    "Overview.vue",
+    "No link to log in.vue",
+    "Date of birth.vue",
+    "Too young.vue",
+    "Dead ends.vue",
+    "Username.vue",
+    "Codes.vue",
+    "Email step.vue",
+    "Verification link.vue",
+    "Welcome email.vue",
+    "Terms.vue",
+    "Developer text.vue"
+  ]
+}

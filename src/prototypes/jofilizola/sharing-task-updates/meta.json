@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "title": "Sharing Task Updates",
+  "created": "2026-12-09",
+  "studioId": "g03q4f7bpzwtcgs9",
+  "ownerContributorId": "ajpsmg2v100zstt4",
+  "systemId": "8x5spen6xtvp96a9",
+  "order": [
+    "Overview.vue",
+    "Send an update.vue",
+    "Your updates.vue",
+    "Review an update.vue",
+    "Notification.vue",
+    "On the feed.vue"
+  ]
+}
