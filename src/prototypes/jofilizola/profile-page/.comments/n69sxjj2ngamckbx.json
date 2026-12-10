@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "id": "n69sxjj2ngamckbx",
+  "artifact": "9p0rjxzzyex8a45a",
+  "artifactTitle": "Indie7 (Contributor)",
+  "anchor": {
+    "kind": "section",
+    "label": "Section \"Your pathOnly you see thisNewcomerLearn…\"",
+    "at": {
+      "x": 0.2546,
+      "y": 0.2157
+    },
+    "selector": "section.flex.flex-col:nth-of-type(1)",
+    "tag": "section",
+    "path": ".mx-auto > .relative > .@container > .flex > .flex",
+    "text": "Your pathOnly you see thisNewcomerLearnerContributorMentor-in-TrainingMentorMaintainerNext: Mentor-in-Training. Reach 5…",
+    "box": {
+      "left": 584,
+      "top": 1119,
+      "width": 436,
+      "height": 263,
+      "viewport": 1068
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "z7kdb7ja6wvk0dn4",
+      "author": {
+        "contributor": "ajpsmg2v100zstt4"
+      },
+      "body": "Not linear at the end",
+      "createdAt": "2026-12-02T06:26:53.924Z"
+    }
+  ]
+}

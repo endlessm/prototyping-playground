@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "title": "Onboarding Flows",
+  "created": "2026-12-02",
+  "studioId": "jq32bkjjdvk9d89j",
+  "ownerContributorId": "ajpsmg2v100zstt4",
+  "systemId": "8x5spen6xtvp96a9",
+  "order": [
+    "Overview.vue",
+    "Home.vue",
+    "Programs.vue",
+    "Program.vue",
+    "Cohort.vue",
+    "Educator cohort.vue",
+    "Games.vue",
+    "Game.vue",
+    "Contribute.vue"
+  ]
+}

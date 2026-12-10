@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "id": "f9967ktye3yfd8pt",
+  "artifact": "xx865dr4h9f4zaa4",
+  "artifactTitle": "Task · Not started",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"The taskReplace the placeholder charact…\"",
+    "at": {
+      "x": 0.8933,
+      "y": 0.0236
+    },
+    "selector": "div.flex.flex-col:nth-of-type(2)",
+    "tag": "div",
+    "path": ".flex > .mx-auto > .grid > .flex > .flex",
+    "text": "The taskReplace the placeholder characters in your StoryQuest with your own. Design at least one character that fits yo…",
+    "box": {
+      "left": 750,
+      "top": 452,
+      "width": 300,
+      "height": 382,
+      "viewport": 1082
+    }
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ajpsmg2v100zstt4"
+    },
+    "at": "2026-12-02T05:42:07.577Z"
+  },
+  "messages": [
+    {
+      "id": "j4bq25r4gcqx92xd",
+      "author": {
+        "contributor": "ajpsmg2v100zstt4"
+      },
+      "body": "The task is shown Very subtly, this is the main thing the learner need to see! The timeline of states can be to the side, and it's actually not linear can be back and forth",
+      "createdAt": "2026-12-02T05:42:07.577Z"
+    }
+  ]
+}
