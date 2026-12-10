@@ -1237,6 +1237,10 @@
     "newer": "Newer version",
     "older": "Older version",
     "show": "Show versions",
-    "hide": "Hide versions"
+    "hide": "Hide versions",
+    "compare": "Compare",
+    "compareChoose": "Choose a version in the strip to compare with",
+    "compared": "Compared version {name}",
+    "stopComparing": "Stop comparing"
   }
 }

@@ -324,3 +324,11 @@ A versioned view's page (a folder of `v01.vue`, `v02.vue`, … with `versions.js
 - The top bar's switch hides the strip, remembered by this browser (`design-studio:versions-strip`).
 
 The strip only reads; the open card's actions arrive through `PrototypeVersionCard`'s `#actions` slot.
+
+## Comparing versions
+
+**Compare** on the open version's card (`components/PrototypeVersionCompareButton.vue`, a toggle) splits the stage into two live frames, the open version on the left and another one on the right (`components/PrototypeVersionCompare.vue`), each with its name and status over it, the same locally and on the deployed site:
+
+- The second version is the one chosen, else the picked one, else the next newer, else the next older (`utils/compare.ts`); never the open one. While comparing, a card in the strip puts its version on the right instead of opening it (a click with a modifier key still opens it).
+- Stepping the open version (Newer, Older, the arrow keys) keeps comparing; another view opens without it. Compare again, or **Stop comparing** over the right frame (there even when the strip is hidden), leaves it.
+- The state lives in `composables/useVersionCompare.ts`, provided by the artifact page. The right frame has its own surface, so the page's tools, such as comments, stay on the open version.

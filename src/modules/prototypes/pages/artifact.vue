@@ -4,10 +4,12 @@ import tools from '#studio/artifact-tools'
 import type { Component } from 'vue'
 import AppFileBoundary from '../../../../app/components/AppFileBoundary.vue'
 import ArtifactUnavailable from '../components/ArtifactUnavailable.vue'
+import PrototypeVersionCompare from '../components/PrototypeVersionCompare.vue'
 import PrototypeVersions from '../components/PrototypeVersions.vue'
 import PrototypeVersionSteps from '../components/PrototypeVersionSteps.vue'
 import PrototypeViewer from '../components/PrototypeViewer.vue'
 import { findArtifact, usePrototype } from '../composables/usePrototype'
+import { provideVersionCompare } from '../composables/useVersionCompare'
 import { useVersionsShown } from '../composables/useVersionSteps'
 import { provideArtifactSurface } from '../../../../app/composables/useArtifactSurface'
 
@@ -53,6 +55,7 @@ const toolbar = useTemplateRef<HTMLElement>('toolbar')
 const rendered = useTemplateRef<HTMLElement>('rendered')
 const { source, toggle } = useSourceMode(rendered)
 const versionsShown = useVersionsShown()
+const { on: comparing } = provideVersionCompare(() => artifact.value)
 
 useHead({
   title: () =>
@@ -93,6 +96,10 @@ useHead({
         tabindex="-1"
         :inert="source || undefined"
         class="relative min-h-0 flex-1 outline-none"
+        :class="{
+          'grid grid-cols-2 grid-rows-[auto_minmax(0,1fr)] [&>:first-child]:col-start-1 [&>:first-child]:row-start-2':
+            comparing,
+        }"
       >
         <ArtifactUnavailable
           v-if="artifact?.unavailable"
@@ -110,6 +117,11 @@ useHead({
             :artifact="artifact"
           />
         </AppFileBoundary>
+        <PrototypeVersionCompare
+          v-if="comparing && prototype && !artifact?.unavailable"
+          :prototype="prototype"
+          :artifacts="artifacts"
+        />
         <!-- Gone while the source is open, so their shortcuts rest too. -->
         <template
           v-if="!source && prototype && artifact && !artifact.unavailable"

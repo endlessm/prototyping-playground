@@ -13,6 +13,7 @@ import {
 import type { OpenArtifact } from '../composables/usePrototype'
 import { useVersionSteps, versionAddress } from '../composables/useVersionSteps'
 import PrototypeVersionCard from './PrototypeVersionCard.vue'
+import PrototypeVersionCompareButton from './PrototypeVersionCompareButton.vue'
 
 // A versioned view's versions under its stage, newest first after the Next
 // card (the version not made yet, with its direction), with a count and a
@@ -152,7 +153,9 @@ async function step(event: KeyboardEvent) {
         :folded="folded(version)"
         @fold="fold(version, $event)"
       >
-        <template #actions />
+        <template #actions>
+          <PrototypeVersionCompareButton :artifact="artifact" />
+        </template>
       </PrototypeVersionCard>
     </ol>
   </section>
