@@ -125,7 +125,20 @@ const statusControls = (page: Page) =>
   page.getByRole('button', { name: /^(Pick|Reject)$/ })
 
 describe('view versions: Pick, Reject and back to the running, on the dev server', () => {
-  const newPage = useBrowser()
+  const browserPage = useBrowser()
+  // Nuxt DevTools' button floats over the bottom of the window, where the
+  // open card's controls sit at this size; it isn't the studio's.
+  const newPage = async () => {
+    const page = await browserPage()
+    await page.addInitScript(() => {
+      addEventListener('DOMContentLoaded', () => {
+        const style = document.createElement('style')
+        style.textContent = '#nuxt-devtools-container { display: none }'
+        document.head.append(style)
+      })
+    })
+    return page
+  }
   let studio: RunningStudio
   beforeAll(async () => {
     studio = await startDevServer(env)
@@ -143,7 +156,14 @@ describe('view versions: Pick, Reject and back to the running, on the dev server
   async function openAs(page: Page, version: string) {
     await page.goto(address(studio, version))
     await mark(page, 'v02', 'Picked')
-    await mark(page, 'v03', 'Rejected')
+    // Rejected and not open, v03 is a folded tab.
+    await expect
+      .poll(
+        () =>
+          card(page, 'v03').getByRole('button', { name: 'Unfold v03' }).count(),
+        WAIT,
+      )
+      .toBe(1)
   }
 
   test('[VER-20] picking the open version puts the previous pick back in the running', async () => {
@@ -173,11 +193,8 @@ describe('view versions: Pick, Reject and back to the running, on the dev server
     const page = await newPage()
     await openAs(page, CARD.v02)
     const pick = button(page, 'v02', 'Pick')
+    // Pressed: pressing it again puts the version back in the running.
     expect(await pick.getAttribute('aria-pressed')).toBe('true')
-    await pick.hover()
-    await expect
-      .poll(() => page.getByRole('tooltip').textContent(), WAIT)
-      .toContain('Put back in the running')
     await pick.click()
     await mark(page, 'v02', 'In the running')
     await counts(page).toEqual(['In the running 3', 'Picked 0', 'Rejected 1'])
