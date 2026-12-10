@@ -89,6 +89,8 @@
     "openInTab": "Open in a new tab",
     "makeLofi": "Make lo-fi",
     "makeHifi": "Make hi-fi",
+    "makeVersioned": "Make versioned",
+    "madeVersioned": "{title} now has versions, starting with v01.",
     "actionsFor": "Actions for {title}",
     "gallery": {
       "title": "Prototypes",
