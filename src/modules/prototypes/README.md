@@ -308,3 +308,15 @@ What the person sees:
 - A document that sends nothing for 15 seconds while the studio waits gets "Preview has not responded."
 
 For agents and browser tools, the preview boundary in the studio carries `data-preview-session`, `data-preview-artifact`, `data-preview-state`, `data-preview-phase` and `data-preview-freshness` (`current` or `stale`), and dispatches bubbling `studio:preview-state` and `studio:artifact-lifecycle` events. The document itself, opened alone in a tab ("Open in a new tab" in the view's row menu, the address without a session), sets `data-preview-state`, `data-preview-artifact` and `data-preview-phase` on `<html>` and dispatches `studio:preview-state` on `window`.
+
+## The Versions strip
+
+A versioned view's page (a folder of `v01.vue`, `v02.vue`, … with `versions.json`, read by `tooling/manifest/versions.ts`) shows the open version on the stage and the **Versions** strip under it (`components/PrototypeVersions.vue`, one `components/PrototypeVersionCard.vue` per version), the same locally and on the deployed site:
+
+- The count, then the **Next** card (the number the next version takes, with its direction or "No direction yet"), then the versions newest first. Each card is a live picture of its version (the inert preview views in documents use) and opens it; the open one is marked current. Its status shows as an icon with a tooltip (In the running, Picked, Rejected) and its direction, when it has one, as a note icon ("Direction from v01: …").
+- A rejected version is folded to a narrow tab that unfolds, and folds again; the open version is never folded.
+- Toggles with counts show one status at a time; pressing the shown one again shows all.
+- The left and right arrow keys on a card open the newer and older version shown. **Newer version** and **Older version** in the top bar (`components/PrototypeVersionSteps.vue`) step through every version; a named state steps from its version.
+- The top bar's switch hides the strip, remembered by this browser (`design-studio:versions-strip`).
+
+The strip only reads; the open card's actions arrive through `PrototypeVersionCard`'s `#actions` slot.

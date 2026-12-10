@@ -4,8 +4,11 @@ import tools from '#studio/artifact-tools'
 import type { Component } from 'vue'
 import AppFileBoundary from '../../../../app/components/AppFileBoundary.vue'
 import ArtifactUnavailable from '../components/ArtifactUnavailable.vue'
+import PrototypeVersions from '../components/PrototypeVersions.vue'
+import PrototypeVersionSteps from '../components/PrototypeVersionSteps.vue'
 import PrototypeViewer from '../components/PrototypeViewer.vue'
 import { findArtifact, usePrototype } from '../composables/usePrototype'
+import { useVersionsShown } from '../composables/useVersionSteps'
 import { provideArtifactSurface } from '../../../../app/composables/useArtifactSurface'
 
 // The page stays while the person moves between artifacts of a prototype.
@@ -49,6 +52,7 @@ const toolbar = useTemplateRef<HTMLElement>('toolbar')
 
 const rendered = useTemplateRef<HTMLElement>('rendered')
 const { source, toggle } = useSourceMode(rendered)
+const versionsShown = useVersionsShown()
 
 useHead({
   title: () =>
@@ -73,6 +77,12 @@ useHead({
         <p class="min-w-0 flex-1 truncate text-sm font-medium text-highlighted">
           {{ artifact?.title }}
         </p>
+        <PrototypeVersionSteps
+          v-if="prototype && artifact?.versionOf"
+          v-model:shown="versionsShown"
+          :prototype-id="prototype.id"
+          :artifact="artifact"
+        />
         <div ref="toolbar" class="flex shrink-0 items-center" />
       </div>
       <!-- The rendered page stays alive, hidden and inert, while its source
@@ -122,6 +132,12 @@ useHead({
         :prototype="prototype"
         :artifact="artifact"
         @done="toggle"
+      />
+      <PrototypeVersions
+        v-if="prototype && artifact?.versionOf && versionsShown"
+        :prototype="prototype"
+        :artifacts="artifacts"
+        :artifact="artifact"
       />
     </div>
   </PrototypeViewer>
