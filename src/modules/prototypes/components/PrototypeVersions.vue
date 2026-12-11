@@ -12,37 +12,44 @@ import {
   type ViewVersion,
 } from '../../../../tooling/manifest/versions'
 import type { OpenArtifact } from '../composables/usePrototype'
-import { useMayChange } from '../composables/usePrototypeActions'
 import { useVersionCompare } from '../composables/useVersionCompare'
 import { useVersionSteps, versionAddress } from '../composables/useVersionSteps'
-import { useVersionWrites } from '../composables/useVersionWrites'
+import { useVersionStatuses } from '../composables/useVersionWrites'
 import PrototypeVersionActions from './PrototypeVersionActions.vue'
 import PrototypeVersionCard from './PrototypeVersionCard.vue'
 import PrototypeVersionCompareButton from './PrototypeVersionCompareButton.vue'
-import PrototypeVersionDirection from './PrototypeVersionDirection.vue'
+import PrototypeVersionMark from './PrototypeVersionMark.vue'
 import PrototypeVersionNext from './PrototypeVersionNext.vue'
 
 // A versioned view's versions under its stage, newest first after the Next
 // card (the version not made yet, with its direction), with a count and a
-// toggle per status that shows only that status, and the open version
-// always. Rejected versions fold to a tab. The left and right arrow keys
-// open the newer and older version shown, and the open card scrolls into
-// view whenever it changes. While comparing, a card chooses the version in
-// the second frame instead of opening it, and that card is outlined. The
-// open card's actions and the Next card's writing are for whoever may
-// change the prototype; everyone else reads.
+// toggle per status, marked like the cards, that shows only that status, and
+// the open version always. Rejected versions fold to a tab. The left and
+// right arrow keys open the newer and older version shown, and the open card
+// scrolls into view whenever it changes. While comparing, a card chooses the
+// version in the second frame instead of opening it, and that card is
+// outlined. The open card's Pick and Reject are for whoever may change the
+// prototype, and show their result at once, before the file is saved;
+// directions only read here.
 const props = defineProps<{
   prototype: ManifestPrototype
   artifacts: ManifestArtifact[]
   artifact: OpenArtifact
 }>()
 const { t } = useI18n()
+const toast = useStudioToast()
 const { view, current } = useVersionSteps(() => props.artifact)
-const editable = useMayChange(() => props.prototype)
-const { setDirection } = useVersionWrites(() => props.prototype.id)
+const {
+  versions: ownStatuses,
+  saving,
+  change,
+} = useVersionStatuses(
+  () => props.prototype.id,
+  () => view.value,
+)
 const compare = useVersionCompare()
 
-const versions = computed(() => [...(view.value?.versions ?? [])].reverse())
+const versions = computed(() => [...ownStatuses.value].reverse())
 const counts = computed(() =>
   Object.fromEntries(
     VERSION_STATUSES.map((status) => [
@@ -80,9 +87,9 @@ const artifactOf = (version: ViewVersion) =>
 const next = computed(() =>
   versionName(nextVersionNumber(view.value?.versions ?? [])),
 )
-// The version New version would copy: the picked one, else the newest.
+// The version the next one copies: the picked one, else the newest.
 const source = computed(() => {
-  const all = view.value?.versions ?? []
+  const all = ownStatuses.value
   const id = all.length ? openedVersion(all) : undefined
   return all.find((version) => version.id === id)
 })
@@ -120,13 +127,20 @@ function reveal() {
 onMounted(reveal)
 watch(openName, reveal, { flush: 'post' })
 
-// Status changes are said aloud, since the card itself barely changes.
+// Status changes are said aloud, since the card itself barely changes. A
+// failed save puts the file's statuses back and says why.
 const announcement = ref('')
-function announce(version: ViewVersion, status: VersionStatus) {
+async function changeStatus(version: ViewVersion, status: VersionStatus) {
+  const saved = change(version.id, status)
   announcement.value = t('versions.statusChanged', {
     name: version.name,
     status: t(`versions.${status}`),
   })
+  try {
+    await saved
+  } catch (error) {
+    toast.error(t('versions.saveFailed'), (error as Error).message)
+  }
 }
 </script>
 
@@ -165,6 +179,7 @@ function announce(version: ViewVersion, status: VersionStatus) {
           :disabled="counts[status] === 0 && filter !== status"
           @click="toggleFilter(status)"
         >
+          <PrototypeVersionMark :status="status" decorative />
           {{ t(`versions.${status}`) }}
           <span class="text-muted tabular-nums">{{ counts[status] }}</span>
         </UButton>
@@ -177,7 +192,6 @@ function announce(version: ViewVersion, status: VersionStatus) {
     >
       <PrototypeVersionNext
         v-if="view"
-        :prototype="prototype"
         :view="view"
         :name="next"
         :source="source"
@@ -199,14 +213,8 @@ function announce(version: ViewVersion, status: VersionStatus) {
           <PrototypeVersionActions
             :prototype="prototype"
             :version="version"
-            @changed="announce(version, $event)"
-          />
-          <PrototypeVersionDirection
-            v-if="editable"
-            :label="t('versions.editDirection', { name: version.name })"
-            :title="t('versions.directionFrom', { name: version.name })"
-            :text="version.direction"
-            :save="(text) => setDirection(version.id, text)"
+            :saving="saving"
+            @change="changeStatus(version, $event)"
           />
           <PrototypeVersionCompareButton />
         </template>

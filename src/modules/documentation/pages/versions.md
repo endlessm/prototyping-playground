@@ -29,27 +29,24 @@ Right-click the view in the file tree and choose **Make versioned**. The view be
 
 ## How do I read the Versions strip?
 
-The strip shows the count, then the **Next** card, then every version, newest first. Each card is a small live picture of its version: click it to open that version. Its status shows as an icon; point at it to read it. A filled check means picked. A note button means the version has a direction: choose it to read the direction.
+The strip shows the count, then the **Next** card, then every version, newest first. Each card is a small live picture of its version: click it to open that version. Its status shows as an icon; point at it to read it. An empty circle means in the running, a filled blue check means picked, and a struck circle means rejected. A note button means the version has a direction: choose it to read the direction.
 
-- **Unfold** a rejected version's tab to see its picture, and **Fold** it again. The version you have open never folds.
-- The filter buttons, one per status with its count, show one status at a time. Press the same button again to show every version.
+- A rejected version folds to a narrow tab with its struck circle. **Unfold** it to see its picture, and **Fold** it again. The version you have open never folds.
+- The filter buttons, one per status with its icon and count, show one status at a time. Press the same button again to show every version.
 - **Newer version** and **Older version** at the top of the page step through the versions. On a card, the **Left** and **Right** arrow keys do the same.
 - **Hide versions** at the top of the page hides the strip, for presenting the screen. **Show versions** brings it back. This browser remembers your choice.
 
 ## How do I pick or reject a version?
 
-Open the version, then use **Pick** or **Reject** on its card. Pressing the same button again puts the version back in the running. Picking another version puts the previous pick back in the running.
+Open the version, then use **Pick** or **Reject** on its card. The strip changes at once. Pressing the same button again puts the version back in the running. Picking another version puts the previous pick back in the running.
 
 Rejecting never deletes anything. To delete a version, ask your agent: it removes the file and takes the version off the view's list, so the strip stays correct.
 
 ## How do I brief the next version?
 
-Write a direction on the **Next** card: choose **Write the direction for v05** (**Edit direction for v05** once one is written), say what should change, and **Save**. Then either:
+Ask your agent, for example "make the next version of Card: round the corners". It writes your direction, copies the picked version (or the newest, when nothing is picked) to v05, and changes the new version to follow your direction. The version it came from keeps the direction, as "Direction from v02". It doesn't pick or reject anything unless you ask.
 
-- Choose **New version** on the Next card. The studio copies the picked version (or the newest, when nothing is picked) to v05 and opens it. Your direction moves onto the version it was copied from, as "Direction from v02", and the Next card is empty again.
-- Or ask your agent to "make the next version of Card". It reads the Next direction, makes the version the same way, and changes the new version to follow your direction. It doesn't pick or reject anything unless you ask.
-
-To change the direction a version already has, open it and choose **Edit direction from v04** on its card. Saving it empty removes it.
+The **Next** card shows the version that comes next, the version it will be copied from ("From v02") and the direction waiting for it. Directions only read in the strip. To give feedback on a version, leave a comment on it.
 
 ## How do I compare two versions?
 
@@ -59,9 +56,9 @@ To see every version side by side on one page, ask your agent for a review canva
 
 ## Who can change versions?
 
-Only the prototype's owner and Admins, and only while the studio runs on your computer. Everyone else, and the published site, sees the strip, the statuses and the directions without the buttons, and can still comment. See [Working as a team](team.md#who-can-change-what).
+Only the prototype's owner and Admins, and only while the studio runs on your computer. Everyone else, and the published site, sees the strip, the statuses and the directions without Pick and Reject, and can still comment. See [Working as a team](team.md#who-can-change-what).
 
 ## Something went wrong with versions. What should I do?
 
-- **"The status wasn’t saved"**, **"The direction wasn’t saved"** or **"The version wasn’t created"** come with the reason. Nothing changed. Check that the studio is still running and that the prototype is yours, then try again.
+- **"The status wasn’t saved"** comes with the reason. The strip goes back to how it was, and nothing changed. Check that the studio is still running and that the prototype is yours, then try again.
 - **The versions show as separate views, without the strip**: the view's list of versions has a mistake, such as a deleted version still listed or two picks. Ask your agent to run the studio's checks and fix it; the message names the file.

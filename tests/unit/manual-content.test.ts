@@ -103,11 +103,15 @@ describe('what each chapter answers', () => {
       'Picked',
       'Rejected',
       'Make versioned',
-      'New version',
+      'Next',
       'Compare',
       'Hide versions',
     ])
       expect(versions).toContain(label)
+    // Agents make versions and write directions; the strip has no button for it.
+    expect(versions).not.toMatch(
+      /New version|Edit direction|Write the direction/,
+    )
   })
 
   test('[PR-152] Working as a team: who can change what, joining, working safely, branches and pull requests, reviewers', () => {

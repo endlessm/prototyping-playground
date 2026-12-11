@@ -1248,20 +1248,7 @@
     "compareChoose": "Choose a version",
     "compared": "Compared version {name}",
     "stopComparing": "Stop comparing",
-    "editDirection": "Edit direction from {name}",
-    "writeNext": "Write the direction for {name}",
-    "editNext": "Edit direction for {name}",
     "from": "From {name}",
-    "directionFrom": "Direction from {name}",
-    "directionFor": "Direction for {name}",
-    "directionPlaceholder": "What should the next version change?",
-    "save": "Save",
-    "saving": "Saving",
-    "cancel": "Cancel",
-    "directionFailed": "The direction wasn’t saved",
-    "newVersion": "New version",
-    "creating": "Creating",
-    "created": "{name} created",
-    "createFailed": "The version wasn’t created"
+    "directionFrom": "Direction from {name}"
   }
 }
