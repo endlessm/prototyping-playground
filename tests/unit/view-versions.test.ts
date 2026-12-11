@@ -7,12 +7,14 @@ import type { InstalledSystem } from '../../tooling/systems/registry'
 import { identity as viewIdentity } from '../../src/modules/prototypes/types/view/identity'
 import { check as viewCheck } from '../../src/modules/prototypes/types/view/states'
 import { auditIdentities } from '../../tooling/identity/audit'
+import { editVersionsText } from '../../tooling/files/view-versions'
 import {
   addVersion,
   formatVersionsFile,
   nextVersionNumber,
   openedVersion,
   parseVersionsFile,
+  removeVersion,
   resolveVersions,
   setDirection,
   setNext,
@@ -170,7 +172,7 @@ describe('changing versions.json', () => {
   })
 
   test('[VER-00] a new version takes next as the direction of the one it came from', () => {
-    const added = addVersion(base(), D, A)
+    const added = addVersion(base(), D, A, [A, B, C])
     expect(added.order).toEqual([A, B, C, D])
     expect(added.direction).toEqual({ [A]: 'Darker card.' })
     expect(added.next).toBeUndefined()
@@ -179,6 +181,7 @@ describe('changing versions.json', () => {
       { ...setDirection(base(), A, 'Bigger.'), next: 'Darker.' },
       D,
       A,
+      [A, B, C],
     )
     expect(again.direction[A]).toBe('Bigger.\n\nDarker.')
   })
@@ -410,5 +413,99 @@ describe('the Card Explorations fixture', () => {
       'ada/card-explorations/Card/v04.vue vvc4000000000001',
       'ada/card-explorations/Notes.vue vv0n000000000001',
     ])
+  })
+})
+
+describe('versions.json: writing it (fix round)', () => {
+  test('[VER-74] a new version goes after every version, the ones the file doesn’t list included', () => {
+    // `{}`, or an order missing versions: they resolve by number first.
+    for (const partial of [{}, { order: [B] }]) {
+      const file = parseVersionsFile(JSON.stringify(partial)).value
+      const current = resolveVersions(file, files.slice(0, 3)).versions.map(
+        ({ id }) => id,
+      )
+      const added = addVersion(file, D, current.at(-1), current)
+      const versions = resolveVersions(added, files).versions
+      expect(versions.at(-1)?.id).toBe(D)
+      expect(openedVersion(versions)).toBe(D)
+    }
+  })
+
+  test('[VER-70] a deleted version leaves order, status and direction; next and the others stay', () => {
+    const file = {
+      order: [A, B, C],
+      status: { [B]: 'picked' as const, [C]: 'rejected' as const },
+      direction: { [B]: 'Bigger.', [C]: 'Smaller.' },
+      next: 'Darker.',
+    }
+    expect(removeVersion(file, B)).toEqual({
+      order: [A, C],
+      status: { [C]: 'rejected' },
+      direction: { [C]: 'Smaller.' },
+      next: 'Darker.',
+    })
+  })
+
+  test('[VER-73] a change rewrites only its own field, keeping other fields, lines and indentation', () => {
+    const source = [
+      '{',
+      '    "reviewerNote": "Keep v02 for the meeting.",',
+      `    "order": ["${A}", "${B}"],`,
+      `    "status": { "${A}": "rejected" },`,
+      '    "next": "Darker."',
+      '}',
+      '',
+    ].join('\n')
+    const before = parseVersionsFile(source).value
+    const picked = editVersionsText(
+      source,
+      before,
+      setStatus(before, B, 'picked'),
+      'versions.json',
+    )
+    expect(picked).toBe(
+      [
+        '{',
+        '    "reviewerNote": "Keep v02 for the meeting.",',
+        `    "order": ["${A}", "${B}"],`,
+        '    "status": {',
+        `        "${A}": "rejected",`,
+        `        "${B}": "picked"`,
+        '    },',
+        '    "next": "Darker."',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    // Emptied fields go; a new one comes last, in the file's indentation.
+    const cleared = editVersionsText(
+      source,
+      before,
+      setDirection(setNext(setStatus(before, A, 'running'), ''), A, 'Bigger.'),
+      'versions.json',
+    )
+    expect(cleared).toBe(
+      [
+        '{',
+        '    "reviewerNote": "Keep v02 for the meeting.",',
+        `    "order": ["${A}", "${B}"],`,
+        '    "direction": {',
+        `        "${A}": "Bigger."`,
+        '    }',
+        '}',
+        '',
+      ].join('\n'),
+    )
+    expect(JSON.parse(cleared).reviewerNote).toBe('Keep v02 for the meeting.')
+    // A file holding the canonical text stays canonical.
+    const canonical = formatVersionsFile(before)
+    expect(
+      editVersionsText(
+        canonical,
+        before,
+        setStatus(before, B, 'picked'),
+        'versions.json',
+      ),
+    ).toBe(formatVersionsFile(setStatus(before, B, 'picked')))
   })
 })

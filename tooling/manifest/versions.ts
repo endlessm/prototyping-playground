@@ -224,15 +224,18 @@ export function setNext(file: VersionsFile, text: string): VersionsFile {
 }
 
 /**
- * Records a new version, made from `from`: it goes last, and `next` becomes
- * `from`'s direction (after any it already had), then clears.
+ * Records a new version, made from `from`: it goes last, after `current`,
+ * the versions' order as resolved (`resolveVersions`), so versions the file
+ * didn't list keep their place before it; `next` becomes `from`'s
+ * direction (after any it already had), then clears.
  */
 export function addVersion(
   file: VersionsFile,
   id: string,
   from: string | undefined,
+  current: readonly string[],
 ): VersionsFile {
-  const order = [...file.order.filter((other) => other !== id), id]
+  const order = [...current.filter((other) => other !== id), id]
   let result: VersionsFile = setNext({ ...file, order }, '')
   if (file.next && from) {
     const before = file.direction[from]
@@ -245,24 +248,40 @@ export function addVersion(
   return result
 }
 
+/** Forgets a deleted version: its place, status and direction; `next` stays. */
+export function removeVersion(file: VersionsFile, id: string): VersionsFile {
+  const without = <T>(record: Record<string, T>) =>
+    Object.fromEntries(Object.entries(record).filter(([other]) => other !== id))
+  return {
+    ...file,
+    order: file.order.filter((other) => other !== id),
+    status: without(file.status),
+    direction: without(file.direction),
+  }
+}
+
 /** `versions.json`'s text: empty maps left out, `running` never written. */
 export function formatVersionsFile(file: VersionsFile): string {
+  return `${JSON.stringify(versionsFields(file), null, 2)}\n`
+}
+
+/**
+ * The fields `versions.json` holds for `file`, as written: empty maps and
+ * `next` left out, `running` never written.
+ */
+export function versionsFields(file: VersionsFile): Record<string, unknown> {
   // A status set by hand to "running" never reaches the file.
   const status = Object.fromEntries(
     Object.entries(file.status as Record<string, string>).filter(
       ([, value]) => value !== 'running',
     ),
   )
-  return `${JSON.stringify(
-    {
-      order: file.order,
-      ...(Object.keys(status).length ? { status } : {}),
-      ...(Object.keys(file.direction).length
-        ? { direction: file.direction }
-        : {}),
-      ...(file.next ? { next: file.next } : {}),
-    },
-    null,
-    2,
-  )}\n`
+  return {
+    order: file.order,
+    ...(Object.keys(status).length ? { status } : {}),
+    ...(Object.keys(file.direction).length
+      ? { direction: file.direction }
+      : {}),
+    ...(file.next ? { next: file.next } : {}),
+  }
 }

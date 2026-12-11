@@ -1,10 +1,12 @@
-// `yarn studio versions <view> [next]`: a versioned view's versions with
-// their statuses and directions and the Next direction, and, with `next`,
-// the next version made from the picked one (else the newest). Making one
-// previews first and needs --yes, and whoever may change the prototype.
-// The dev server's New version does the same through the same function
-// (`tooling/files/view-versions.ts`).
-import { readFileSync } from 'node:fs'
+// `yarn studio versions <view> [next|make]`: a versioned view's versions
+// with their statuses and directions and the Next direction, and, with
+// `next`, the next version made from the picked one (else the newest).
+// `make` turns a plain view into a versioned one, as Make versioned in the
+// file tree does, through the same service (`tooling/files/tree.ts`'s
+// `version`). Changing anything previews first and needs --yes, and
+// whoever may change the prototype. The dev server's New version makes a
+// version through the same function (`tooling/files/view-versions.ts`).
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { identityHint } from '../contributors/identity.ts'
 import { fileAccess, FileServiceError, ordinaryFile } from '../files/source.ts'
@@ -13,10 +15,12 @@ import {
   viewVersions,
   type VersionFile,
 } from '../files/view-versions.ts'
+import { versionableView } from '../files/versions.ts'
 import { identityFileTypes } from '../identity/file-types.ts'
 import {
   nextVersionNumber,
   openedVersion,
+  versionFileName,
   versionName,
   VERSIONS_FILE,
   type VersionStatus,
@@ -27,7 +31,10 @@ import { session } from './permissions.ts'
 import { realFolder } from './status.ts'
 
 const USAGE =
-  'Usage: yarn studio versions src/prototypes/<contributor>/<prototype>/<view> [next] [--yes] [--json]'
+  'Usage: yarn studio versions src/prototypes/<contributor>/<prototype>/<view> [next|make] [--yes] [--json]'
+
+const PROTOTYPE_PATH =
+  /^src\/prototypes\/([a-z0-9][a-z0-9-]*)\/([^/]+)\/(?:[^/]+\/)*[^/]+$/
 
 const LABELS: Record<VersionStatus, string> = {
   running: 'In the running',
@@ -48,10 +55,7 @@ function viewFolder(root: string, target: string) {
     .join('/')
   if (ordinaryFile(path.join(root, relative)))
     relative = path.posix.dirname(relative)
-  const match =
-    /^src\/prototypes\/([a-z0-9][a-z0-9-]*)\/([^/]+)\/(?:[^/]+\/)*[^/]+$/.exec(
-      relative,
-    )
+  const match = PROTOTYPE_PATH.exec(relative)
   const absolute = match && realFolder(root, relative)
   const prototype =
     match && path.join(root, 'src/prototypes', match[1]!, match[2]!)
@@ -74,10 +78,43 @@ function viewFolder(root: string, target: string) {
   }
 }
 
+/** The plain view file a path names, for `make`. */
+function plainView(root: string, target: string) {
+  const relative = path
+    .relative(root, path.resolve(root, target))
+    .split(path.sep)
+    .join('/')
+  const match = PROTOTYPE_PATH.exec(relative)
+  const prototype =
+    match && path.join(root, 'src/prototypes', match[1]!, match[2]!)
+  if (
+    !match ||
+    !prototype ||
+    !realFolder(root, path.relative(root, prototype)) ||
+    !realFolder(root, path.posix.dirname(relative)) ||
+    !ordinaryFile(path.join(prototype, 'meta.json')) ||
+    !ordinaryFile(path.join(root, relative))
+  )
+    throw new Refusal(
+      `Give a view's file to make it versioned, without symbolic links. ${USAGE}`,
+    )
+  return {
+    relative,
+    file: path.join(root, relative),
+    contributor: match[1]!,
+    prototype,
+  }
+}
+
 export async function versions(root: string, args: string[], flags: Flags) {
   const [target, action, ...rest] = args
-  if (!target || rest.length || (action !== undefined && action !== 'next'))
+  if (
+    !target ||
+    rest.length ||
+    (action !== undefined && action !== 'next' && action !== 'make')
+  )
     throw new Refusal(USAGE)
+  if (action === 'make') return makeVersioned(root, target, flags)
   const { relative, folder, contributor, prototype } = viewFolder(root, target)
   const meta = JSON.parse(
     readFileSync(path.join(prototype, 'meta.json'), 'utf8'),
@@ -202,6 +239,93 @@ export async function versions(root: string, args: string[], flags: Flags) {
     if (made.direction)
       say(`Direction from ${made.from.name}: ${indented(made.direction, 2)}`)
     say(`Open it at ${address(made.id)}. A running studio updates by itself.`)
+  } catch (error) {
+    if (error instanceof FileServiceError) throw new Refusal(error.message)
+    throw error
+  }
+}
+
+/**
+ * `make`: the plain view becomes `<view>/v01.vue` beside a `versions.json`,
+ * keeping its permanent ID, through the file tree's own conversion, which
+ * repairs the links to it and in it.
+ */
+async function makeVersioned(root: string, target: string, flags: Flags) {
+  const { relative, file, contributor, prototype } = plainView(root, target)
+  const meta = JSON.parse(
+    readFileSync(path.join(prototype, 'meta.json'), 'utf8'),
+  ) as Record<string, unknown>
+  const { modules } = await loadRegistry(root)
+  const { key, identity } = session(root, flags)
+  const options = {
+    root,
+    fileTypes: await identityFileTypes(modules),
+    // Loaded only to convert: they bring the Vue compiler.
+    references: flags.yes ? await referenceAdapters(modules) : [],
+    identify: () => ({
+      key,
+      email: identity.email,
+      hint: identity.email ? identityHint(identity) : undefined,
+    }),
+  }
+  const access = fileAccess(options)
+  const name = path.basename(file, path.extname(file))
+  const folder = path.posix.join(path.posix.dirname(relative), name)
+  const first = `${folder}/${versionFileName(1)}`
+  try {
+    const refusal = access.refusalFor(contributor, meta)
+    if (refusal) throw new Refusal(refusal.message)
+    const id = versionableView(
+      prototype,
+      realpathSync(file),
+      access.typeOf(file),
+    )
+    if (existsSync(path.join(root, folder)))
+      throw new Refusal(
+        `Something named “${name}” already exists beside ${relative}, so it can’t become ${first}.`,
+      )
+    if (!flags.yes) {
+      if (flags.json) {
+        say(
+          JSON.stringify(
+            { path: relative, id, folder, version: first },
+            null,
+            2,
+          ),
+        )
+        return
+      }
+      say(
+        `Make ${name} versioned: ${relative} becomes ${first} beside ${folder}/${VERSIONS_FILE}, keeping its permanent ID ${id}, so its address, comments and named states stay. Links to it and in it are repaired.`,
+      )
+      say(NOTHING_CHANGED)
+      return
+    }
+    const { createFileTree } = await import('../files/tree.ts')
+    const made = await createFileTree(options).version({
+      prototype: meta.studioId,
+      path: path.posix.relative(
+        path.relative(root, prototype).split(path.sep).join('/'),
+        relative,
+      ),
+    })
+    const address = `/prototypes/${meta.studioId}/artifacts/${id}`
+    if (flags.json) {
+      say(
+        JSON.stringify(
+          { folder, id, version: first, relinked: made.relinked, address },
+          null,
+          2,
+        ),
+      )
+      return
+    }
+    say(
+      `Made ${name} versioned: ${first} (${id}) beside ${folder}/${VERSIONS_FILE}${made.relinked ? `, with ${made.relinked} ${made.relinked === 1 ? 'link' : 'links'} repaired` : ''}.`,
+    )
+    say(
+      `Its address stays ${address}. Make the next version with yarn studio versions ${folder} next.`,
+    )
   } catch (error) {
     if (error instanceof FileServiceError) throw new Refusal(error.message)
     throw error

@@ -8,7 +8,7 @@
 import { cpSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import { BEN, tempStudio, type TempStudio } from './setup/temp-studio'
+import { ADA, BEN, tempStudio, type TempStudio } from './setup/temp-studio'
 
 const PROTOTYPE = 'vv00000000000001'
 const FOLDER = 'src/prototypes/ada/card-explorations'
@@ -248,5 +248,91 @@ describe('yarn studio versions', () => {
       expect(refused.stderr).toContain(`${CARD}/versions.json can’t be read`)
     }
     expect(studio.exists(`${CARD}/v05.vue`)).toBe(false)
+  })
+})
+
+describe('yarn studio versions <view> make (fix round)', () => {
+  const NOTES = `${FOLDER}/Notes.vue`
+  const NOTES_ID = 'vv0n000000000001'
+
+  test('[VER-75] make previews turning a plain view into v01 and changes nothing', () => {
+    const result = versions(NOTES, 'make')
+    expect(result.stderr).toBe('')
+    expect(result.status).toBe(0)
+    expect(result.stdout).toBe(
+      [
+        `Make Notes versioned: ${NOTES} becomes ${FOLDER}/Notes/v01.vue beside ${FOLDER}/Notes/versions.json, keeping its permanent ID ${NOTES_ID}, so its address, comments and named states stay. Links to it and in it are repaired.`,
+        'Nothing was changed. To apply it, run the same command with --yes.',
+        '',
+      ].join('\n'),
+    )
+    expect(JSON.parse(versions(NOTES, 'make', '--json').stdout)).toEqual({
+      path: NOTES,
+      id: NOTES_ID,
+      folder: `${FOLDER}/Notes`,
+      version: `${FOLDER}/Notes/v01.vue`,
+    })
+    expect(studio.exists(NOTES)).toBe(true)
+    expect(studio.exists(`${FOLDER}/Notes`)).toBe(false)
+  })
+
+  test('[VER-75] make --yes moves the view into its folder as v01, keeping its ID, its place and the links to it', () => {
+    const source = studio.read(NOTES)
+    // A view that links it by its path, repaired by the move.
+    studio.write(
+      `${FOLDER}/Links.vue`,
+      '<!-- @studio-id vvk0000000000001 -->\n<template>\n  <PrototypeLink to="Notes.vue">Notes</PrototypeLink>\n</template>\n',
+    )
+    const result = versions(NOTES, 'make', '--yes', '--json')
+    expect(result.stderr).toBe('')
+    expect(result.status).toBe(0)
+    expect(JSON.parse(result.stdout)).toEqual({
+      folder: `${FOLDER}/Notes`,
+      id: NOTES_ID,
+      version: `${FOLDER}/Notes/v01.vue`,
+      relinked: 1,
+      address: `/prototypes/${PROTOTYPE}/artifacts/${NOTES_ID}`,
+    })
+    expect(studio.exists(NOTES)).toBe(false)
+    expect(studio.read(`${FOLDER}/Notes/v01.vue`)).toBe(source)
+    expect(studio.read(`${FOLDER}/Notes/versions.json`)).toBe(
+      `{\n  "order": [\n    "${NOTES_ID}"\n  ]\n}\n`,
+    )
+    expect(studio.read(`${FOLDER}/Links.vue`)).toContain('to="Notes/v01.vue"')
+    expect(studio.json(`${FOLDER}/meta.json`).order).toEqual([
+      'Card',
+      'Badge',
+      'Notes',
+    ])
+    expect(studio.studio('identity-audit').status).toBe(0)
+    // Now a versioned view: it lists, and the next version comes from it.
+    expect(versions(`${FOLDER}/Notes`).stdout).toContain(
+      `  v01  In the running  ${NOTES_ID}  (its address opens this one)`,
+    )
+  })
+
+  test('[VER-76] make refuses someone who may not change the prototype, a version and what isn’t a view’s file', () => {
+    studio.identify(BEN)
+    for (const args of [['make'], ['make', '--yes']]) {
+      const refused = versions(NOTES, ...args)
+      expect(refused.status).toBe(1)
+      expect(refused.stderr).toMatch(/\S/)
+    }
+    expect(studio.exists(NOTES)).toBe(true)
+    studio.identify(ADA)
+    const version = versions(`${CARD}/v02.vue`, 'make', '--yes')
+    expect(version.status).toBe(1)
+    expect(version.stderr).toContain('This view is already a version.')
+    for (const target of [CARD, `${FOLDER}/missing.vue`]) {
+      const refused = versions(target, 'make')
+      expect(refused.status).toBe(1)
+      expect(refused.stderr).toContain('Usage: yarn studio versions')
+    }
+    // Something already named after the view.
+    studio.write(`${FOLDER}/Notes/readme.txt`, 'Mine.\n')
+    const clash = versions(NOTES, 'make', '--yes')
+    expect(clash.status).toBe(1)
+    expect(clash.stderr).toContain('Something named “Notes” already exists')
+    expect(studio.exists(NOTES)).toBe(true)
   })
 })
