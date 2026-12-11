@@ -29,7 +29,7 @@ Right-click the view in the file tree and choose **Make versioned**. The view be
 
 ## How do I read the Versions strip?
 
-The strip shows the count, then the **Next** card, then every version, newest first. Each card is a small live picture of its version: click it to open that version. Its status shows as an icon; point at it to read it. A note icon means the version has a direction.
+The strip shows the count, then the **Next** card, then every version, newest first. Each card is a small live picture of its version: click it to open that version. Its status shows as an icon; point at it to read it. A filled check means picked. A note button means the version has a direction: choose it to read the direction.
 
 - **Unfold** a rejected version's tab to see its picture, and **Fold** it again. The version you have open never folds.
 - The filter buttons, one per status with its count, show one status at a time. Press the same button again to show every version.
@@ -44,7 +44,7 @@ Rejecting never deletes anything. To delete a version, ask your agent: it remove
 
 ## How do I brief the next version?
 
-Write a direction on the **Next** card: choose **Write the direction for v05**, say what should change, and **Save**. Then either:
+Write a direction on the **Next** card: choose **Write the direction for v05** (**Edit direction for v05** once one is written), say what should change, and **Save**. Then either:
 
 - Choose **New version** on the Next card. The studio copies the picked version (or the newest, when nothing is picked) to v05 and opens it. Your direction moves onto the version it was copied from, as "Direction from v02", and the Next card is empty again.
 - Or ask your agent to "make the next version of Card". It reads the Next direction, makes the version the same way, and changes the new version to follow your direction. It doesn't pick or reject anything unless you ask.
@@ -53,7 +53,7 @@ To change the direction a version already has, open it and choose **Edit directi
 
 ## How do I compare two versions?
 
-Choose **Compare** on the open version's card. The page splits in two: the open version on the left and another one on the right, both working. The right side starts with the picked version, or the next newer one. While comparing, click a card in the strip to put that version on the right. Choose **Compare** again, or **Stop comparing**, to go back.
+Choose **Compare** on the open version's card. The page splits in two: the open version on the left and another one on the right, both working. The right side starts with the picked version, or the next newer one that isn't rejected. Its card in the strip has a dashed outline. While comparing, click a card in the strip to put that version on the right. Choose **Compare** again, or **Stop comparing**, to go back.
 
 To see every version side by side on one page, ask your agent for a review canvas of the view's versions.
 

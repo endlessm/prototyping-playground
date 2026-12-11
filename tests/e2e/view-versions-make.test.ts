@@ -135,7 +135,7 @@ describe('view versions: making a view versioned, on the dev server', () => {
         () =>
           // Not the toast's hidden screen-reader copy, which holds it too.
           page
-            .getByText('Notes now has versions, starting with v01.', {
+            .getByText('Notes is versioned', {
               exact: true,
             })
             .filter({ visible: true })

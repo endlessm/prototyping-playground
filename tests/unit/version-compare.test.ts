@@ -28,9 +28,21 @@ describe('the version Compare shows beside the open one', () => {
     expect(comparedVersion(card, card[0]!.id)?.name).toBe('v02')
   })
 
-  test('is the next newer one when the picked version is open, or none is picked', () => {
-    expect(comparedVersion(card, card[1]!.id)?.name).toBe('v03')
+  test('[VER-77] is the nearest newer one that isn’t rejected when the picked version is open, or none is picked', () => {
+    expect(comparedVersion(card, card[1]!.id)?.name).toBe('v04')
     expect(comparedVersion(badge, badge[0]!.id)?.name).toBe('v02')
+  })
+
+  test('[VER-77] is the nearest older one that isn’t rejected when every newer one is, and a rejected one only when nothing else is left', () => {
+    const late = [
+      version(1),
+      version(2, 'rejected'),
+      version(3),
+      version(4, 'rejected'),
+    ]
+    expect(comparedVersion(late, late[2]!.id)?.name).toBe('v01')
+    const dropped = [version(1, 'rejected'), version(2)]
+    expect(comparedVersion(dropped, dropped[1]!.id)?.name).toBe('v01')
   })
 
   test('is the next older one when the open version is the newest and none is picked', () => {
