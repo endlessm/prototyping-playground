@@ -17,20 +17,23 @@
 //
 // `version` is a version's permanent ID; it also names the view, so actions
 // about the whole view take any of its versions. Each action is a pure
-// writer from `tooling/manifest/versions.ts` (see `operations`). Refusals
-// answer with a status and a sentence; the deployed site has no handler.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+// writer from `tooling/manifest/versions.ts` (see `operations`), applied by
+// `viewVersions(options).change` inside the studio's versions lock, so a
+// command making a version at the same time never undoes it, and keeping
+// the file's other fields and lines. A `versions.json` that is a link, or
+// isn't an ordinary file inside the prototype, is refused. Refusals answer
+// with a status and a sentence; the deployed site has no handler.
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import type { ModuleServerHandler } from '../../../../tooling/modules/contract.ts'
 import {
   fileAccess,
   FileServiceError,
+  ordinaryFile,
 } from '../../../../tooling/files/source.ts'
 import { identityFileTypes } from '../../../../tooling/identity/file-types.ts'
 import { PROTOTYPES_FOLDER } from '../../../../tooling/manifest/build.ts'
 import {
-  formatVersionsFile,
-  parseVersionsFile,
   setDirection,
   setNext,
   setStatus,
@@ -102,11 +105,12 @@ export function createVersionWrites(options: ViewVersionsOptions) {
       if (
         type.id !== 'view' ||
         versionNumber(path.basename(file)) === null ||
-        !existsSync(listing)
+        !ordinaryFile(listing)
       )
         throw fail(400, 'This view has no versions.')
+      const service = viewVersions(options)
       if (!operation) {
-        const made = viewVersions(options).create(path.dirname(file))
+        const made = service.create(path.dirname(file))
         return {
           versions: JSON.parse(
             readFileSync(listing, 'utf8'),
@@ -114,19 +118,10 @@ export function createVersionWrites(options: ViewVersionsOptions) {
           created: { id: made.id, name: made.name },
         }
       }
-      const { value, problems } = parseVersionsFile(
-        readFileSync(listing, 'utf8'),
+      // Checked again, and read, inside the lock.
+      const text = service.change(listing, found.dir, (value) =>
+        operation(value, request, version),
       )
-      if (problems.length)
-        throw new FileServiceError(
-          409,
-          'invalid',
-          `${access.display(listing)} can’t be read: ${problems.join(' ')}`,
-        )
-      // Read and written in one synchronous step, so two requests can't
-      // interleave on the dev server.
-      const text = formatVersionsFile(operation(value, request, version))
-      writeFileSync(listing, text)
       return { versions: JSON.parse(text) as Partial<VersionsFile> }
     },
   }

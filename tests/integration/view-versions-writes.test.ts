@@ -4,18 +4,21 @@
 // the dev server mounts it, on a disposable copy of
 // tests/fixtures/view-versions (Ada owns Card Explorations; Ben may not
 // change it). Who is working comes from Git, as on a real computer.
+import { spawn } from 'node:child_process'
 import {
   cpSync,
   existsSync,
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
+import { pathToFileURL } from 'node:url'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import prototypes from '../../src/modules/prototypes/module'
 import { serverPlugin } from '../../tooling/modules/nuxt-module'
@@ -263,5 +266,148 @@ describe('view versions: directions and New version through the handler', () => 
     expect(
       existsSync(path.join(content, 'ada/card-explorations/Card/v05.vue')),
     ).toBe(false)
+  })
+})
+
+describe('view versions: one writer at a time, inside the prototype, keeping the file (fix round)', () => {
+  const request = (action: string, version: string, extra = {}) => ({
+    action,
+    prototype: PROTOTYPE,
+    version,
+    ...extra,
+  })
+
+  /**
+   * Another process (a `yarn studio versions` run) holds the versions lock,
+   * read the file before us and writes its own change from that read after
+   * a pause. Resolves once it holds the lock; `done` when it has released.
+   */
+  async function anotherWriter() {
+    const lock = pathToFileURL(path.join(root, 'tooling/identity/assign.ts'))
+    const script = `
+      import { readFileSync, writeFileSync } from 'node:fs'
+      import { versionsLock } from ${JSON.stringify(lock.href)}
+      const release = versionsLock(${JSON.stringify(root)})
+      const file = ${JSON.stringify(versionsFile)}
+      const data = JSON.parse(readFileSync(file, 'utf8'))
+      console.log('locked')
+      await new Promise((resolve) => setTimeout(resolve, 1500))
+      data.status = { ${JSON.stringify(CARD.v03)}: 'rejected', ${JSON.stringify(CARD.v04)}: 'picked' }
+      writeFileSync(file, JSON.stringify(data, null, 2) + '\\n')
+      release()
+    `
+    const child = spawn(process.execPath, ['--input-type=module', '-e', script])
+    let errors = ''
+    child.stderr.on('data', (chunk) => (errors += chunk))
+    const done = new Promise<number | null>((resolve) =>
+      child.on('exit', resolve),
+    )
+    await new Promise<void>((resolve, reject) => {
+      child.stdout.on('data', (chunk) => {
+        if (String(chunk).includes('locked')) resolve()
+      })
+      child.on('exit', () => reject(new Error(errors)))
+    })
+    return { done: done.then((code) => ({ code, errors })) }
+  }
+
+  test('[VER-71] a change waits for another process’s write and keeps it, Next and New version included', async () => {
+    // The first request loads the modules; the race below needs a warm handler.
+    expect((await post(status(CARD.v04, 'exploring'))).status).toBe(400)
+    for (const body of [
+      request('next', CARD.v01, { text: 'Round the corners.' }),
+      request('direction', CARD.v01, { text: 'Bigger art.' }),
+      request('new-version', CARD.v01),
+    ]) {
+      cpSync(
+        'tests/fixtures/view-versions/ada/card-explorations/Card/versions.json',
+        versionsFile,
+      )
+      rmSync(path.join(content, 'ada/card-explorations/Card/v05.vue'), {
+        force: true,
+      })
+      const other = await anotherWriter()
+      const answer = await post(body)
+      expect(await other.done).toEqual({ code: 0, errors: '' })
+      expect(answer.status).toBe(200)
+      const after = stored()
+      // The other process's pick survived our write…
+      expect(after.status[CARD.v04]).toBe('picked')
+      expect(after.status[CARD.v02]).toBeUndefined()
+      // …and ours survived theirs.
+      if (body.action === 'next') expect(after.next).toBe('Round the corners.')
+      if (body.action === 'direction')
+        expect(after.direction[CARD.v01]).toBe('Bigger art.')
+      if (body.action === 'new-version') {
+        const created = answer.body?.created as { id: string; name: string }
+        // Made from the other process's pick, and listed.
+        expect(after.order.at(-1)).toBe(created.id)
+        expect(
+          readFileSync(
+            path.join(content, 'ada/card-explorations/Card/v05.vue'),
+            'utf8',
+          ),
+        ).toContain('<h1>Card v04</h1>')
+      }
+    }
+  }, 20_000)
+
+  test('[VER-72] refuses a versions.json that links outside the prototype, leaving its target alone', async (context) => {
+    const outside = path.join(scratch, 'outside.json')
+    const text = readFileSync(versionsFile, 'utf8')
+    writeFileSync(outside, text)
+    rmSync(versionsFile)
+    try {
+      symlinkSync(outside, versionsFile, 'file')
+    } catch {
+      // Windows without Developer Mode can't make links; nothing to test.
+      context.skip()
+    }
+    for (const body of [
+      status(CARD.v04, 'picked'),
+      request('direction', CARD.v04, { text: 'Mine.' }),
+      request('next', CARD.v04, { text: 'Mine.' }),
+      request('new-version', CARD.v04),
+    ]) {
+      const answer = await post(body)
+      expect(answer.status).toBe(400)
+      expect(answer.body?.error).toBe('This view has no versions.')
+    }
+    expect(readFileSync(outside, 'utf8')).toBe(text)
+  })
+
+  test('[VER-73] a status change keeps the file’s other fields, lines and indentation', async () => {
+    const fixture = stored()
+    writeFileSync(
+      versionsFile,
+      `${JSON.stringify({ reviewerNote: 'Ask Ada.', ...fixture }, null, 4)}\n`,
+    )
+    expect((await post(status(CARD.v04, 'picked'))).status).toBe(200)
+    expect(readFileSync(versionsFile, 'utf8')).toBe(
+      `${JSON.stringify(
+        {
+          reviewerNote: 'Ask Ada.',
+          ...fixture,
+          status: { [CARD.v03]: 'rejected', [CARD.v04]: 'picked' },
+        },
+        null,
+        4,
+      )}\n`,
+    )
+  })
+
+  test('[VER-74] New version on a versions.json that lists no order goes last, after every version', async () => {
+    writeFileSync(versionsFile, '{}\n')
+    const answer = await post(request('new-version', CARD.v02))
+    expect(answer.status).toBe(200)
+    const created = answer.body?.created as { id: string; name: string }
+    expect(created.name).toBe('v05')
+    expect(stored().order).toEqual([
+      CARD.v01,
+      CARD.v02,
+      CARD.v03,
+      CARD.v04,
+      created.id,
+    ])
   })
 })

@@ -153,9 +153,9 @@ const COMMANDS: Record<string, Command> = {
   },
   versions: {
     usage:
-      'versions src/prototypes/<contributor>/<prototype>/<view> [next] [--yes] [--json]',
+      'versions src/prototypes/<contributor>/<prototype>/<view> [next|make] [--yes] [--json]',
     summary:
-      "a versioned view's versions, statuses and directions; next makes the next version from the picked one (else the newest)",
+      "a versioned view's versions, statuses and directions; next makes the next version from the picked one (else the newest); make turns a plain view into a versioned one",
     run: versions,
     changesGuidance: false,
   },
