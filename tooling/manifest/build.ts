@@ -142,6 +142,11 @@ export interface ManifestArtifact {
   type: string
   /** A view's named states, in declaration order. */
   states?: ManifestState[]
+  /**
+   * While named states are turned off: the permanent IDs of the states the
+   * view still declares, so their old addresses open the view itself.
+   */
+  hiddenStates?: string[]
   /** Drawn in grayscale with a handwritten font. */
   lofi?: true
   /** A view that is a version of an app component: what its marker names. */
@@ -222,6 +227,11 @@ export interface ManifestOptions {
    * and the picture's version. Left out, no pictures are listed.
    */
   thumbnailUrl?: (prototypeId: string, version: string) => string
+  /**
+   * Lists views' named states (`namedStatesOn`). Left out, they are off:
+   * views list none and their declarations are neither read nor checked.
+   */
+  namedStates?: boolean
 }
 
 export interface BuiltManifest {
@@ -327,6 +337,21 @@ function readMeta(file: string, where: string, problems: string[]) {
     found.push(`${where}: "title" must be plain text.`)
   problems.push(...found)
   return meta
+}
+
+/**
+ * Whether views' named states are on: `"namedStates": true` in the studio's
+ * configuration turns them on, and they are off without it. The browser
+ * scenarios set STUDIO_NAMED_STATES to `on` or `off` to choose for
+ * themselves.
+ */
+export function namedStatesOn(
+  config: { namedStates?: unknown },
+  override = process.env.STUDIO_NAMED_STATES,
+) {
+  if (override === 'on') return true
+  if (override === 'off') return false
+  return config.namedStates === true
 }
 
 // A file that declares children, even broken ones, keeps its list.
@@ -538,9 +563,24 @@ export function buildManifest(options: ManifestOptions): BuiltManifest {
           type: type.id,
           ...(type.off ? { unavailable: type.off } : {}),
         }
-        for (const problem of type.check?.(source, { prototypeId: id }) ?? [])
+        for (const problem of type.check?.(source, {
+          prototypeId: id,
+          namedStates: !!options.namedStates,
+        }) ?? [])
           problems.push(`${where}: ${problem}`)
-        if (type.identity.children) {
+        if (type.identity.children && !options.namedStates) {
+          // Turned off, a declaration is left as it is: only its IDs are
+          // kept, so links to a state still reach the view.
+          let hidden: string[]
+          try {
+            hidden = type.identity.children
+              .read(source)
+              .flatMap(({ studioId }) => (studioId ? [studioId] : []))
+          } catch {
+            hidden = []
+          }
+          if (hidden.length) artifact.hiddenStates = hidden
+        } else if (type.identity.children) {
           artifact.states = []
           try {
             for (const { key, studioId } of type.identity.children.read(

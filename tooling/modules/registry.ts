@@ -34,6 +34,8 @@ export interface StudioConfig {
   modules?: Record<string, boolean>
   systems?: string[]
   defaultSystem?: string
+  /** Views' named states are listed; off when left out. */
+  namedStates?: boolean
   [key: string]: unknown
 }
 

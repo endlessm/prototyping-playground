@@ -145,11 +145,12 @@ export interface ModuleFileType {
 /**
  * Problems with one file's source, each completing "<file>: …" and saying
  * how to fix it. `prototypeId` is the permanent ID of the prototype the file
- * is in, when it is known.
+ * is in, when it is known. `namedStates` is false while views' named states
+ * are turned off (`namedStatesOn` in tooling/manifest/build.ts).
  */
 export type FileCheck = (
   source: string,
-  context?: { prototypeId?: string },
+  context?: { prototypeId?: string; namedStates?: boolean },
 ) => string[]
 
 export interface BuildDataContext {

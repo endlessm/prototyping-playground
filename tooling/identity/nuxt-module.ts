@@ -5,7 +5,7 @@ import path from 'node:path'
 import { addVitePlugin, defineNuxtModule } from 'nuxt/kit'
 import { resolveIdentity } from '../contributors/identity.ts'
 import { readContributors } from '../contributors/profiles.ts'
-import { PROTOTYPES_FOLDER } from '../manifest/build.ts'
+import { namedStatesOn, PROTOTYPES_FOLDER } from '../manifest/build.ts'
 import { loadRegistry } from '../modules/registry.ts'
 import { auditIdentities, missingNames, type AuditOptions } from './audit.ts'
 import { identityFileTypes } from './file-types.ts'
@@ -39,6 +39,7 @@ export default defineNuxtModule({
       configFile: process.env.STUDIO_CONFIG || undefined,
     })
     const types = await identityFileTypes(registry.modules)
+    options.namedStates = namedStatesOn(registry.config)
 
     if (!nuxt.options.dev) {
       nuxt.hook('build:before', () => {

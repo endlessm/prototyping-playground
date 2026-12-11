@@ -289,6 +289,8 @@ export const states = [
   <p>{{ name }}</p>
 </template>
 `
+  // Named states are off unless the configuration turns them on.
+  beforeEach(() => studio.setConfig({ namedStates: true }))
 
   test('[PR-89] [PR-70] identify gives a view and each of its states an ID comment, once', () => {
     prototype()

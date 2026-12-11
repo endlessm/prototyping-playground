@@ -369,6 +369,8 @@ describe('yarn canvas', () => {
   })
 
   test('[CV-129] states places every state of a view, titled and linked by identity, and the links survive a rename', () => {
+    // Named states are off unless the configuration turns them on.
+    studio.setConfig({ namedStates: true })
     expect(
       ok('artifacts').artifacts.find(
         (item: { artifact: string }) => item.artifact === 'Home.vue',

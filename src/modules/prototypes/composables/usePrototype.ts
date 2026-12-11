@@ -12,7 +12,10 @@ export type OpenArtifact = ManifestArtifact & {
   state?: ManifestState & { view: string }
 }
 
-/** The artifact or named state with this permanent ID. */
+/**
+ * The artifact or named state with this permanent ID. A turned-off state's
+ * ID finds its view, under the view's own ID.
+ */
 export function findArtifact(
   artifacts: ManifestArtifact[],
   id: string,
@@ -27,6 +30,8 @@ export function findArtifact(
         title: `${artifact.title} · ${state.title}`,
         state: { ...state, view: artifact.id },
       }
+    // With named states turned off, a state's address opens its view.
+    if (artifact.hiddenStates?.includes(id)) return artifact
   }
   return undefined
 }

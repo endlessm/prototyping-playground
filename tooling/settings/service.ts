@@ -24,6 +24,7 @@ const KEYS = new Set([
   'systemMaintainers',
   'defaultSystem',
   'admins',
+  'namedStates',
 ])
 const EDITABLE = new Set([
   'name',
@@ -81,6 +82,11 @@ export function validateSettings(
     (typeof config.tagline !== 'string' || config.tagline.length > 140)
   )
     problems.push('Tagline must be at most 140 characters.')
+  if (
+    config.namedStates !== undefined &&
+    typeof config.namedStates !== 'boolean'
+  )
+    problems.push('namedStates must be true or false.')
   problems.push(...adminProblems(config, snapshot.contributors))
   if (
     !Array.isArray(config.systems) ||

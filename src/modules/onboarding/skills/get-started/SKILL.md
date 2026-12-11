@@ -16,7 +16,7 @@ Read the module [README](../../README.md). The person is usually an Endless desi
 ## Make a first prototype on Endless Studios
 
 4. Ask about the idea in a few questions, not a form: what they want to explore, who it's for (the system's [user types](../../../../systems/endless-studios/context/user-types.md) help name them), which Endless Studios screen it starts from, and what they want to learn. Start with what they know; assume the rest out loud.
-5. Follow [build-prototype](../../../prototypes/skills/build-prototype/SKILL.md) and the Endless Studios system's `AGENTS.md`. Create the prototype with `yarn new "<their title>"` as them; the default system is Endless Studios. Build one view from the closest existing screen, with sample data and the signed-in user that fit the idea. Add named states only for the variations they asked about.
+5. Follow [build-prototype](../../../prototypes/skills/build-prototype/SKILL.md) and the Endless Studios system's `AGENTS.md`. Create the prototype with `yarn new "<their title>"` as them; the default system is Endless Studios. Build one view from the closest existing screen, with sample data and the signed-in user that fit the idea. Make a separate view for each variation they asked about (named states are off unless `studio.config.json` turns them on).
 6. Give them the address `yarn new` printed and ask them to try it. Then ask what should change and what should stay.
 7. When there is more than one view or option, offer a canvas to lay them out side by side ([use-canvas](../../../canvas/skills/use-canvas/SKILL.md), only while Canvases is on) or a short document of what they learned ([write-document](../../../document/skills/write-document/SKILL.md), only while Documents is on). Offer, don't impose.
 

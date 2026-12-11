@@ -51,6 +51,7 @@ import { draftsDir } from '../files/drafts-folder.ts'
 import {
   buildManifest,
   forDeploy,
+  namedStatesOn,
   PROTOTYPES_FOLDER,
   THUMBNAILS_ROUTE,
   type BuiltManifest,
@@ -97,29 +98,32 @@ export default defineNuxtModule({
           },
         })
     // The configuration is read again, so a new default system shows.
-    const defaultSystem = () => {
+    const config = () => {
       try {
-        const config = JSON.parse(readFileSync(registry.configFile, 'utf8'))
-        return typeof config.defaultSystem === 'string'
-          ? config.defaultSystem
-          : null
+        return JSON.parse(readFileSync(registry.configFile, 'utf8'))
       } catch {
-        return registry.config.defaultSystem ?? null
+        return registry.config
       }
     }
-    const readAll = (): BuiltManifest =>
-      buildManifest({
+    const readAll = (): BuiltManifest => {
+      const current = config()
+      return buildManifest({
         root,
         prototypesFolder,
         systems,
         fileTypes: readers,
-        defaultSystem: defaultSystem(),
+        defaultSystem:
+          typeof current.defaultSystem === 'string'
+            ? current.defaultSystem
+            : null,
+        namedStates: namedStatesOn(current),
         contributors: readContributors(root, contributorsFolder).contributors,
         // Locally from the prototype's folder; the build copies each picture
         // beside the site. The version makes a new picture a new address.
         thumbnailUrl: (id, version) =>
           `${base}${nuxt.options.dev ? THUMBNAILS_DEV_ROUTE : THUMBNAILS_ROUTE}${id}.jpg?v=${version}`,
       })
+    }
     // The deployed site leaves archived prototypes and systems out
     // entirely: they aren't listed, built or bundled.
     const read = (): BuiltManifest =>

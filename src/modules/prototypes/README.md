@@ -140,6 +140,8 @@ In development each preview document has its own Vite server, started on its fir
 
 ## Named states
 
+Named states are off unless `studio.config.json` holds `"namedStates": true` (an Admin's change; the dev server restarts by itself). While off, a variation is its own view. Every part of the feature stays and declarations are kept as they are, but `buildManifest` (`namedStates` option, decided by `namedStatesOn`) lists no `states`: the file tree, the palette, canvas and document pickers and Compare show none, a view renders its default, and the view's check skips them, so they never stop the build. The view's record keeps its declared state IDs in `hiddenStates`, so a state's old address opens its view (`findArtifact`; the artifact page replaces the address with the view's) and an embedded state shows its view. Identity assignment and the audit still count state IDs, so turning states back on finds them intact. The browser scenarios run with `STUDIO_NAMED_STATES=on` (`tests/e2e/setup/studio.ts`); `on` or `off` overrides the configuration, and an empty value uses it.
+
 A view may declare named states (ADR 0001): variations of one screen, each with its own title and permanent ID, listed under the view in the navigation and opening at their own addresses `/prototypes/<prototype-id>/artifacts/<state-id>`. The regular `<script>` block, next to `<script setup>`, exports a plain list; each state renders the view with its `props`:
 
 ```vue

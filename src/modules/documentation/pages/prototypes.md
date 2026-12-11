@@ -11,7 +11,7 @@ A prototype holds one exploration. Its files are called **artifacts**; use the o
 
 | Artifact | File          | Purpose                                                                |
 | -------- | ------------- | ---------------------------------------------------------------------- |
-| View     | `.vue`        | A working screen you can interact with, with named states.             |
+| View     | `.vue`        | A working screen you can interact with.                                |
 | Document | `.md`         | A brief, notes, decisions or a handoff, with links and embedded views. |
 | Diagram  | `.mermaid`    | A flow or relationship, written as text.                               |
 | Canvas   | `.excalidraw` | Views, notes and sketches arranged together.                           |
@@ -20,7 +20,9 @@ Views are always available. Documents, diagrams and canvases need their modules 
 
 ## What are named states?
 
-A view can declare **named states**: the same screen signed out, empty, failing to save. Each state has its own title and its own link, and navigation lists the states under their view. Use states instead of copying a view to show a variation.
+Named states are turned off: show each variation (empty, full, signed out) as its own view. Links to an old state open its view. An Admin can turn them back on in the studio's configuration.
+
+When they are on, a view can declare **named states**: the same screen signed out, empty, failing to save. Each state has its own title and its own link, and navigation lists the states under their view.
 
 Endless Studios views also choose, per view and per state, the language, who is signed in (a learner, a mentor, an admin, someone else or nobody), the sample data, and whether the app's own sidebar, top bar and footer show.
 

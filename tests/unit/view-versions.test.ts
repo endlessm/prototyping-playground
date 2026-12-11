@@ -362,6 +362,7 @@ describe('the Card Explorations fixture', () => {
       prototypesFolder: FOLDER,
       systems: [],
       fileTypes: types,
+      namedStates: true,
     })
     expect(problems).toEqual([])
     const [prototype] = manifest.prototypes

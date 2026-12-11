@@ -31,6 +31,7 @@ import { auditIdentities } from '../../../tooling/identity/audit.ts'
 import { identityFileTypes } from '../../../tooling/identity/file-types.ts'
 import {
   buildManifest,
+  namedStatesOn,
   PROTOTYPES_FOLDER,
 } from '../../../tooling/manifest/build.ts'
 import { loadRegistry } from '../../../tooling/modules/registry.ts'
@@ -245,7 +246,12 @@ async function main(argv: string[]) {
   } catch {
     // A system that can't load is left out; a prototype using it says so below.
   }
-  const built = buildManifest({ root: ROOT, systems, fileTypes: types })
+  const built = buildManifest({
+    root: ROOT,
+    systems,
+    fileTypes: types,
+    namedStates: namedStatesOn(registry.config),
+  })
   const prototype = built.manifest.prototypes.find(
     (each) => each.folder === folder,
   )

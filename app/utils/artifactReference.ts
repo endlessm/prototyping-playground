@@ -117,6 +117,9 @@ export function resolveReference(
           id: state.id,
           title: `${artifact.title} · ${state.title}`,
         })
+      // With named states turned off, a state shows as its view.
+      if (artifact.hiddenStates?.some((hidden) => hidden === id))
+        return found(artifact)
     }
     return problem('not_found')
   }

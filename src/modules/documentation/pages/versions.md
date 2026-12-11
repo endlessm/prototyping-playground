@@ -21,7 +21,7 @@ A version can also carry a **direction**: what the version after it should chang
 
 Each version is a view with its own link, named states and comments. Comments stay on the version they were written on. Opening the view from the file tree opens the picked version, or the newest when nothing is picked.
 
-Only views have versions. To show variations of one attempt (signed out, empty, failing), use [named states](prototypes.md#what-are-named-states) instead.
+Only views have versions. To show variations of one attempt (signed out, empty, failing), make separate views instead (see [named states](prototypes.md#what-are-named-states)).
 
 ## How do I start versions of a view?
 
