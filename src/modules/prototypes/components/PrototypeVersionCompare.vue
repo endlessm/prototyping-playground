@@ -3,13 +3,11 @@ import type {
   ManifestArtifact,
   ManifestPrototype,
 } from '../../../../app/composables/useManifest'
-import type {
-  VersionStatus,
-  ViewVersion,
-} from '../../../../tooling/manifest/versions'
+import type { ViewVersion } from '../../../../tooling/manifest/versions'
 import { provideArtifactSurface } from '../../../../app/composables/useArtifactSurface'
 import { useVersionCompare } from '../composables/useVersionCompare'
 import ViewPage from '../types/view/ViewPage.vue'
+import PrototypeVersionMark from './PrototypeVersionMark.vue'
 
 // The stage's second frame while comparing: the other version, live, with
 // its name and status over it and a way out of Compare that stays when the
@@ -30,20 +28,9 @@ const version = computed(() => compare?.other.value)
 const artifact = computed(() =>
   props.artifacts.find(({ id }) => id === version.value?.id),
 )
-const MARKS: Record<VersionStatus, { icon: string; class: string }> = {
-  running: { icon: 'i-lucide-circle', class: 'text-muted' },
-  picked: { icon: 'i-lucide-circle-check', class: 'text-primary' },
-  rejected: { icon: 'i-lucide-circle-slash', class: 'text-muted' },
-}
-const caption = (entry: ViewVersion | undefined) =>
-  entry && {
-    name: entry.name,
-    mark: MARKS[entry.status],
-    status: t(`versions.${entry.status}`),
-  }
-const captions = computed(() => [
-  caption(compare?.open.value),
-  caption(version.value),
+const captions = computed<(ViewVersion | undefined)[]>(() => [
+  compare?.open.value,
+  version.value,
 ])
 </script>
 
@@ -53,19 +40,7 @@ const captions = computed(() => [
       class="col-start-1 row-start-1 flex h-8 items-center gap-1.5 border-b border-default px-3 text-xs"
     >
       <template v-if="captions[0]">
-        <UTooltip :text="captions[0].status">
-          <span
-            role="img"
-            :aria-label="captions[0].status"
-            class="flex shrink-0"
-          >
-            <UIcon
-              :name="captions[0].mark.icon"
-              class="size-3.5"
-              :class="captions[0].mark.class"
-            />
-          </span>
-        </UTooltip>
+        <PrototypeVersionMark :status="captions[0].status" />
         <span class="font-medium text-highlighted">{{ captions[0].name }}</span>
       </template>
     </div>
@@ -77,19 +52,7 @@ const captions = computed(() => [
         class="flex h-8 shrink-0 items-center gap-1.5 border-b border-default px-3 text-xs"
       >
         <template v-if="captions[1]">
-          <UTooltip :text="captions[1].status">
-            <span
-              role="img"
-              :aria-label="captions[1].status"
-              class="flex shrink-0"
-            >
-              <UIcon
-                :name="captions[1].mark.icon"
-                class="size-3.5"
-                :class="captions[1].mark.class"
-              />
-            </span>
-          </UTooltip>
+          <PrototypeVersionMark :status="captions[1].status" />
           <span class="font-medium text-highlighted">{{
             captions[1].name
           }}</span>

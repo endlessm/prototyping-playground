@@ -104,15 +104,15 @@ function sharedScenarios(
     expect(Math.abs((left?.y ?? 0) - (right?.y ?? 0))).toBeLessThan(60)
   }, 240_000)
 
-  test('[VER-51] with the picked version open, Compare shows the next newer one; with the newest open and none picked, the next older', async () => {
+  test('[VER-51] with the picked version open, Compare shows the nearest newer one that isn’t rejected; with the newest open and none picked, the next older', async () => {
     const page = await newPage()
     await page.goto(address(studio(), CARD.v02))
     await expect.poll(() => compare(page).isVisible(), WAIT).toBe(true)
     await compare(page).click()
     await expect
       .poll(() => compared(page).getAttribute('aria-label'), WAIT)
-      .toBe('Compared version v03')
-    await shows(page, 1, 'Card v03')
+      .toBe('Compared version v04')
+    await shows(page, 1, 'Card v04')
 
     // Another view starts without Compare.
     await page.goto(address(studio(), BADGE_V02))

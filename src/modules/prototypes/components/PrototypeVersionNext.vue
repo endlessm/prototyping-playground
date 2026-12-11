@@ -4,21 +4,24 @@ import {
   type ManifestPrototype,
 } from '../../../../app/composables/useManifest'
 import type { ManifestVersionedView } from '../../../../tooling/manifest/build'
+import type { ViewVersion } from '../../../../tooling/manifest/versions'
 import { useMayChange } from '../composables/usePrototypeActions'
 import { versionAddress } from '../composables/useVersionSteps'
 import { useVersionWrites } from '../composables/useVersionWrites'
 import PrototypeVersionDirection from './PrototypeVersionDirection.vue'
 
 // The Next card at the start of the Versions strip: the version not made
-// yet, with the direction that briefs it. Whoever may change the prototype
-// writes that direction here and makes the version with New version, which
-// copies the picked version (else the newest) and opens the copy. Everyone
-// else reads it.
+// yet, the version it will copy (the picked one, else the newest) and the
+// direction that briefs it. Whoever may change the prototype writes that
+// direction here and makes the version with New version, which opens the
+// copy. Everyone else reads it.
 const props = defineProps<{
   prototype: ManifestPrototype
   view: ManifestVersionedView
   /** The next version's name, such as `v05`. */
   name: string
+  /** The version New version copies. */
+  source?: ViewVersion
 }>()
 const { t } = useI18n()
 const toast = useStudioToast()
@@ -51,6 +54,9 @@ async function make() {
     <p class="font-medium text-highlighted">
       {{ name }} <span class="text-muted">· {{ t('versions.next') }}</span>
     </p>
+    <p v-if="source" class="text-muted">
+      {{ t('versions.from', { name: source.name }) }}
+    </p>
     <p
       v-if="view.next"
       class="line-clamp-5 whitespace-pre-line text-default"
@@ -61,7 +67,11 @@ async function make() {
     <p v-else class="text-muted">{{ t('versions.noDirection') }}</p>
     <div v-if="editable" class="mt-auto flex items-center gap-1 pt-1">
       <PrototypeVersionDirection
-        :label="t('versions.writeNext', { name })"
+        :label="
+          view.next
+            ? t('versions.editNext', { name })
+            : t('versions.writeNext', { name })
+        "
         :title="t('versions.directionFor', { name })"
         :text="view.next"
         :save="(text) => setNext(anyVersion, text)"

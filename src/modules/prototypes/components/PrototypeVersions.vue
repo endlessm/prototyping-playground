@@ -5,6 +5,7 @@ import type {
 } from '../../../../app/composables/useManifest'
 import {
   nextVersionNumber,
+  openedVersion,
   versionName,
   VERSION_STATUSES,
   type VersionStatus,
@@ -12,6 +13,7 @@ import {
 } from '../../../../tooling/manifest/versions'
 import type { OpenArtifact } from '../composables/usePrototype'
 import { useMayChange } from '../composables/usePrototypeActions'
+import { useVersionCompare } from '../composables/useVersionCompare'
 import { useVersionSteps, versionAddress } from '../composables/useVersionSteps'
 import { useVersionWrites } from '../composables/useVersionWrites'
 import PrototypeVersionActions from './PrototypeVersionActions.vue'
@@ -22,10 +24,13 @@ import PrototypeVersionNext from './PrototypeVersionNext.vue'
 
 // A versioned view's versions under its stage, newest first after the Next
 // card (the version not made yet, with its direction), with a count and a
-// toggle per status that shows only that status. Rejected versions fold to
-// a tab. The left and right arrow keys open the newer and older version
-// shown. The open card's actions and the Next card's writing are for
-// whoever may change the prototype; everyone else reads.
+// toggle per status that shows only that status, and the open version
+// always. Rejected versions fold to a tab. The left and right arrow keys
+// open the newer and older version shown, and the open card scrolls into
+// view whenever it changes. While comparing, a card chooses the version in
+// the second frame instead of opening it, and that card is outlined. The
+// open card's actions and the Next card's writing are for whoever may
+// change the prototype; everyone else reads.
 const props = defineProps<{
   prototype: ManifestPrototype
   artifacts: ManifestArtifact[]
@@ -35,6 +40,7 @@ const { t } = useI18n()
 const { view, current } = useVersionSteps(() => props.artifact)
 const editable = useMayChange(() => props.prototype)
 const { setDirection } = useVersionWrites(() => props.prototype.id)
+const compare = useVersionCompare()
 
 const versions = computed(() => [...(view.value?.versions ?? [])].reverse())
 const counts = computed(() =>
@@ -48,7 +54,9 @@ const counts = computed(() =>
 const filter = ref<VersionStatus>()
 const shown = computed(() =>
   filter.value
-    ? versions.value.filter(({ status }) => status === filter.value)
+    ? versions.value.filter(
+        ({ id, status }) => status === filter.value || id === current.value,
+      )
     : versions.value,
 )
 function toggleFilter(status: VersionStatus) {
@@ -72,8 +80,16 @@ const artifactOf = (version: ViewVersion) =>
 const next = computed(() =>
   versionName(nextVersionNumber(view.value?.versions ?? [])),
 )
+// The version New version would copy: the picked one, else the newest.
+const source = computed(() => {
+  const all = view.value?.versions ?? []
+  const id = all.length ? openedVersion(all) : undefined
+  return all.find((version) => version.id === id)
+})
 
 const list = useTemplateRef<HTMLElement>('list')
+const cardOf = (name: string) =>
+  list.value?.querySelector<HTMLElement>(`[data-version="${name}"]`)
 async function step(event: KeyboardEvent) {
   const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
   if (!offset || event.altKey || event.metaKey || event.ctrlKey) return
@@ -86,9 +102,31 @@ async function step(event: KeyboardEvent) {
   event.preventDefault()
   await navigateTo(versionAddress(props.prototype.id, target.id))
   await nextTick()
-  list.value
-    ?.querySelector<HTMLElement>(`[data-version="${target.name}"] a`)
-    ?.focus()
+  cardOf(target.name)?.querySelector<HTMLElement>('a')?.focus()
+}
+
+// Once the strip overflows, the open card could sit out of sight with its
+// actions; `nearest` scrolls only as far as it needs.
+const openName = computed(
+  () => view.value?.versions.find(({ id }) => id === current.value)?.name,
+)
+function reveal() {
+  if (openName.value)
+    cardOf(openName.value)?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    })
+}
+onMounted(reveal)
+watch(openName, reveal, { flush: 'post' })
+
+// Status changes are said aloud, since the card itself barely changes.
+const announcement = ref('')
+function announce(version: ViewVersion, status: VersionStatus) {
+  announcement.value = t('versions.statusChanged', {
+    name: version.name,
+    status: t(`versions.${status}`),
+  })
 }
 </script>
 
@@ -110,6 +148,7 @@ async function step(event: KeyboardEvent) {
           :label="String(versions.length)"
         />
       </h2>
+      <p role="status" class="sr-only">{{ announcement }}</p>
       <span class="flex-1" />
       <div
         role="group"
@@ -123,6 +162,7 @@ async function step(event: KeyboardEvent) {
           color="neutral"
           :variant="filter === status ? 'soft' : 'ghost'"
           :aria-pressed="filter === status"
+          :disabled="counts[status] === 0 && filter !== status"
           @click="toggleFilter(status)"
         >
           {{ t(`versions.${status}`) }}
@@ -140,6 +180,7 @@ async function step(event: KeyboardEvent) {
         :prototype="prototype"
         :view="view"
         :name="next"
+        :source="source"
       />
       <PrototypeVersionCard
         v-for="version in shown"
@@ -149,10 +190,17 @@ async function step(event: KeyboardEvent) {
         :artifact="artifactOf(version)"
         :open="version.id === current"
         :folded="folded(version)"
+        :compared="version.id === compare?.other.value?.id"
+        :choosing="!!compare?.on.value && version.id !== current"
         @fold="fold(version, $event)"
+        @choose="compare?.choose(version.id)"
       >
         <template #actions>
-          <PrototypeVersionActions :prototype="prototype" :version="version" />
+          <PrototypeVersionActions
+            :prototype="prototype"
+            :version="version"
+            @changed="announce(version, $event)"
+          />
           <PrototypeVersionDirection
             v-if="editable"
             :label="t('versions.editDirection', { name: version.name })"
@@ -160,7 +208,7 @@ async function step(event: KeyboardEvent) {
             :text="version.direction"
             :save="(text) => setDirection(version.id, text)"
           />
-          <PrototypeVersionCompareButton :artifact="artifact" />
+          <PrototypeVersionCompareButton />
         </template>
       </PrototypeVersionCard>
     </ol>

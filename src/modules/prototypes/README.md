@@ -239,9 +239,9 @@ A versioned view is a folder named after the view, holding one view file per ver
 
 A versioned view's page (a folder of `v01.vue`, `v02.vue`, … with `versions.json`, read by `tooling/manifest/versions.ts`) shows the open version on the stage and the **Versions** strip under it (`components/PrototypeVersions.vue`, one `components/PrototypeVersionCard.vue` per version), the same locally and on the deployed site:
 
-- The count, then the **Next** card (the number the next version takes, with its direction or "No direction yet"), then the versions newest first. Each card is a live picture of its version (the inert preview views in documents use) and opens it; the open one is marked current. Its status shows as an icon with a tooltip (In the running, Picked, Rejected) and its direction, when it has one, as a note icon ("Direction from v01: …").
-- A rejected version is folded to a narrow tab that unfolds, and folds again; the open version is never folded.
-- Toggles with counts show one status at a time; pressing the shown one again shows all.
+- The count, then the **Next** card (the number the next version takes, the version New version would copy, "From v02": the picked one, else the newest, and its direction or "No direction yet"), then the versions newest first. Each card is a live picture of its version (the inert preview views in documents use) and opens it; the open one is marked current and scrolls into sight on load and whenever the open version changes. Its status shows as a mark with a tooltip (In the running, Picked as a filled disc, Rejected, `components/PrototypeVersionMark.vue`) and its direction, when it has one, as a note button that opens the text read-only, by pointer, keyboard or touch ("Direction from v01: …", `components/PrototypeVersionNote.vue`). The card's link is named by its number and described by its status, Compare and its direction.
+- A rejected version is folded to a narrow tab ("Unfold v03, Rejected") that unfolds, and folds again; the open version is never folded.
+- Toggles with counts show one status at a time, and the open version always; pressing the shown one again shows all. A status with no versions can't be chosen.
 - The left and right arrow keys on a card open the newer and older version shown. **Newer version** and **Older version** in the top bar (`components/PrototypeVersionSteps.vue`) step through every version; a named state steps from its version.
 - The top bar's switch hides the strip, remembered by this browser (`design-studio:versions-strip`).
 
@@ -249,14 +249,14 @@ The strip only reads; the open card's actions arrive through `PrototypeVersionCa
 
 ### Pick and Reject
 
-On the open version's card, **Pick** and **Reject** (`components/PrototypeVersionActions.vue`, in the card's `#actions` slot) set its status, for whoever may change the prototype (its owner and Admins) while the studio runs locally. Each is a toggle: pressing a pressed one puts the version back in the running ("Put back in the running"). A view has one pick: picking another version puts the previous pick back in the running. Everyone else, and the deployed site, sees the statuses without the controls. A failed save shows "The status wasn’t saved" with the reason.
+On the open version's card, **Pick** and **Reject** (`components/PrototypeVersionActions.vue`, in the card's `#actions` slot) set its status, for whoever may change the prototype (its owner and Admins) while the studio runs locally. Each is a toggle: pressing a pressed one puts the version back in the running ("Put back in the running"). The keyboard stays on the pressed button, and the strip announces the change politely ("v04: Picked"). A view has one pick: picking another version puts the previous pick back in the running. Everyone else, and the deployed site, sees the statuses without the controls. A failed save shows "The status wasn’t saved" with the reason.
 
 ### Directions and the next version
 
 A direction says what the version after one should change, so the reason for each step stays with the work.
 
-- **On the open version's card**, for whoever may change the prototype while the studio runs locally, a button ("Edit direction from v04", `components/PrototypeVersionDirection.vue`) opens a small form ("Direction from v04", Save, Cancel). Saving empty text removes the direction. A failed save shows "The direction wasn’t saved" with the reason.
-- **The Next card** (`components/PrototypeVersionNext.vue`) shows the direction for the version not made yet, or "No direction yet". The same people get "Write the direction for v05" and **New version**.
+- **On the open version's card**, for whoever may change the prototype while the studio runs locally, a button ("Edit direction from v04", `components/PrototypeVersionDirection.vue`) opens a small form ("Direction from v04", Save or Ctrl+Enter / ⌘Enter, Cancel). Saving empty text removes the direction. A failed save shows "The direction wasn’t saved" with the reason.
+- **The Next card** (`components/PrototypeVersionNext.vue`) shows the direction for the version not made yet, or "No direction yet". The same people get "Write the direction for v05" ("Edit direction for v05" once there is one) and **New version**.
 - **New version** copies the picked version, else the newest, to the next number ("v05 created") and opens it. The copy gets new permanent IDs for the view and each named state, keeping their titles; the Next direction becomes the copied version's direction ("Direction from v02") and Next clears. A failed copy shows "The version wasn’t created" and leaves nothing behind.
 - Everyone else, and the deployed site, reads the directions without the controls.
 
@@ -268,7 +268,7 @@ New version and the command share one function, `viewVersions(options).create(fo
 
 **Compare** on the open version's card (`components/PrototypeVersionCompareButton.vue`, a toggle) splits the stage into two live frames, the open version on the left and another one on the right (`components/PrototypeVersionCompare.vue`), each with its name and status over it, the same locally and on the deployed site:
 
-- The second version is the one chosen, else the picked one, else the next newer, else the next older (`utils/compare.ts`); never the open one. While comparing, a card in the strip puts its version on the right instead of opening it (a click with a modifier key still opens it).
+- The second version is the one chosen, else the picked one, else the nearest newer one that isn't rejected, else the nearest older one that isn't, else any other (`utils/compare.ts`); never the open one. While comparing, a card in the strip puts its version on the right instead of opening it (a click with a modifier key still opens it): the card tells the strip (`choose`), which keeps working under any filter. The compared card has a dashed outline, folded or not.
 - Stepping the open version (Newer, Older, the arrow keys) keeps comparing; another view opens without it. Compare again, or **Stop comparing** over the right frame (there even when the strip is hidden), leaves it.
 - The state lives in `composables/useVersionCompare.ts`, provided by the artifact page. The right frame has its own surface, so the page's tools, such as comments, stay on the open version.
 

@@ -23,6 +23,7 @@ function toggle(next: boolean) {
 }
 
 async function submit() {
+  if (saving.value) return
   saving.value = true
   try {
     await props.save(state.text)
@@ -66,6 +67,8 @@ async function submit() {
             autofocus
             :placeholder="t('versions.directionPlaceholder')"
             class="w-full"
+            @keydown.enter.ctrl.prevent="submit"
+            @keydown.enter.meta.prevent="submit"
           />
         </UFormField>
         <div class="flex items-center justify-end gap-2">

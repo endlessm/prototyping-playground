@@ -98,7 +98,7 @@ const card = (page: Page, name: string): Locator =>
   strip(page).locator(`[data-version="${name}"]`)
 const nextCard = (page: Page) => card(page, 'next')
 const note = (page: Page, name: string) =>
-  card(page, name).getByRole('img', { name: /^Direction from / })
+  card(page, name).getByRole('button', { name: /^Direction from / })
 const noteOf = (page: Page, name: string) =>
   expect.poll(async () => {
     const found = note(page, name)
@@ -111,7 +111,7 @@ const nextText = (page: Page) =>
   )
 const writing = (page: Page) =>
   page.getByRole('button', {
-    name: /^(Edit direction from|Write the direction for|New version)/,
+    name: /^(Edit direction|Write the direction for|New version)/,
   })
 const stored = () =>
   JSON.parse(
@@ -201,17 +201,19 @@ describe('view versions: directions and New version, on the dev server', () => {
   test('[VER-31] the Next card’s direction is written in place', async () => {
     const page = await newPage()
     await open(page, V04)
-    await nextText(page).toBe(`v05 · Next ${NEXT}`)
-    await writeDirection(
-      page,
-      'Write the direction for v05',
-      'Round the corners.',
-    )
-    await nextText(page).toContain('v05 · Next Round the corners.')
+    await nextText(page).toBe(`v05 · Next From v02 ${NEXT} New version`)
+    // With a direction written, the button edits it.
+    await writeDirection(page, 'Edit direction for v05', 'Round the corners.')
+    await nextText(page).toContain('v05 · Next From v02 Round the corners.')
     expect(stored().next).toBe('Round the corners.')
-    await writeDirection(page, 'Write the direction for v05', '')
+    await writeDirection(page, 'Edit direction for v05', '')
     await nextText(page).toContain('No direction yet')
     expect(stored()).not.toHaveProperty('next')
+    expect(
+      await page
+        .getByRole('button', { name: 'Write the direction for v05' })
+        .count(),
+    ).toBe(1)
   }, 180_000)
 
   test('[VER-32] New version copies the picked version, opens it and carries the Next direction', async () => {
@@ -244,7 +246,9 @@ describe('view versions: directions and New version, on the dev server', () => {
       )
       .toBe(1)
     await noteOf(page, 'v02').toBe(`Direction from v02: ${NEXT}`)
-    await nextText(page).toBe('v06 · Next No direction yet New version')
+    await nextText(page).toBe(
+      'v06 · Next From v02 No direction yet New version',
+    )
     expect(stored()).not.toHaveProperty('next')
     expect(
       readFileSync(path.join(content, CARD_FOLDER, 'v05.vue'), 'utf8'),
@@ -276,7 +280,7 @@ describe('view versions: directions and New version, on the dev server', () => {
       )
       .toBe(true)
     await page
-      .getByRole('button', { name: 'Write the direction for v05', exact: true })
+      .getByRole('button', { name: 'Edit direction for v05', exact: true })
       .click()
     await page.getByRole('dialog').getByRole('textbox').fill('Lost.')
     await page.getByRole('button', { name: 'Save', exact: true }).click()
@@ -302,7 +306,7 @@ describe('view versions: directions and New version, on the dev server', () => {
   test('[VER-34] someone who may not change the prototype reads the directions without the controls', async () => {
     const page = await newPage()
     await page.goto(address(studio, 'wdc4000000000001', BENS))
-    await nextText(page).toBe(`v05 · Next ${NEXT}`)
+    await nextText(page).toBe(`v05 · Next From v02 ${NEXT}`)
     await noteOf(page, 'v01').toBe('Direction from v01: Make the art bigger.')
     expect(await writing(page).count()).toBe(0)
   }, 180_000)
@@ -321,7 +325,7 @@ describe('view versions: directions in the static build', () => {
   test('[VER-35] the built site shows the directions and the Next card read-only', async () => {
     const page = await newPage()
     await page.goto(address(site, V04))
-    await nextText(page).toBe(`v05 · Next ${NEXT}`)
+    await nextText(page).toBe(`v05 · Next From v02 ${NEXT}`)
     await noteOf(page, 'v01').toBe('Direction from v01: Make the art bigger.')
     expect(await writing(page).count()).toBe(0)
   }, 180_000)

@@ -103,7 +103,9 @@ function sharedScenarios(
     ).toBe(1)
     expect(
       await card(page, 'v01')
-        .getByRole('img', { name: 'Direction from v01: Make the art bigger.' })
+        .getByRole('button', {
+          name: 'Direction from v01: Make the art bigger.',
+        })
         .count(),
     ).toBe(1)
     // Each card is a live picture of its version.
@@ -138,7 +140,7 @@ function sharedScenarios(
       .toBe(true)
     expect(
       await card(page, 'v03')
-        .getByRole('img', { name: /^Direction from v03: Too dark/ })
+        .getByRole('button', { name: /^Direction from v03: Too dark/ })
         .count(),
     ).toBe(1)
     await card(page, 'v03').getByRole('button', { name: 'Fold v03' }).click()
@@ -165,14 +167,15 @@ function sharedScenarios(
     const picked = filter(page, /^Picked\s*1$/)
     const rejected = filter(page, /^Rejected\s*1$/)
     await expect.poll(() => running.isVisible(), WAIT).toBe(true)
+    // The open version, v02, stays in sight whatever the filter.
     await running.click()
     expect(await running.getAttribute('aria-pressed')).toBe('true')
-    await order(page).toEqual(['next', 'v04', 'v01'])
+    await order(page).toEqual(['next', 'v04', 'v02', 'v01'])
     await picked.click()
     expect(await running.getAttribute('aria-pressed')).toBe('false')
     await order(page).toEqual(['next', 'v02'])
     await rejected.click()
-    await order(page).toEqual(['next', 'v03'])
+    await order(page).toEqual(['next', 'v03', 'v02'])
     await rejected.click()
     await order(page).toEqual(['next', 'v04', 'v03', 'v02', 'v01'])
   }, 180_000)
