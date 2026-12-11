@@ -325,11 +325,18 @@ describe('view versions: polish, on the dev server', () => {
   test('[VER-78] the Next direction’s button says Edit once one exists, and Ctrl+Enter saves a direction', async () => {
     const page = await newPage()
     await open(page, CARD.v04)
-    expect(
-      await card(page, 'next')
-        .getByRole('button', { name: 'Edit direction for v05', exact: true })
-        .count(),
-    ).toBe(1)
+    await expect
+      .poll(
+        () =>
+          card(page, 'next')
+            .getByRole('button', {
+              name: 'Edit direction for v05',
+              exact: true,
+            })
+            .count(),
+        WAIT,
+      )
+      .toBe(1)
     await card(page, 'v04')
       .getByRole('button', { name: 'Edit direction from v04', exact: true })
       .click()
