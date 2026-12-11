@@ -3,7 +3,7 @@ import type { ViewVersion } from '../../../../tooling/manifest/versions'
 
 // A version's direction on its card: a small button that opens the text in
 // a popover, so it reads by keyboard and touch as well as by hovering.
-// Read-only; whoever may change the prototype edits it from the open card.
+// Read-only: agents write directions in `versions.json`.
 const props = defineProps<{ version: ViewVersion }>()
 const { t } = useI18n()
 const title = computed(() =>

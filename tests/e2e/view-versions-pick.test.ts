@@ -183,10 +183,13 @@ describe('view versions: Pick, Reject and back to the running, on the dev server
       .poll(() => pick.getAttribute('aria-pressed'), WAIT)
       .toBe('true')
     await counts(page).toEqual(['In the running 2', 'Picked 1', 'Rejected 1'])
-    expect(stored().status).toEqual({
-      [CARD.v03]: 'rejected',
-      [CARD.v04]: 'picked',
-    })
+    // The strip changes before the file does.
+    await expect
+      .poll(() => stored().status, WAIT)
+      .toEqual({
+        [CARD.v03]: 'rejected',
+        [CARD.v04]: 'picked',
+      })
   }, 180_000)
 
   test('[VER-21] a picked version goes back to the running, and so does a rejected one', async () => {
@@ -207,7 +210,7 @@ describe('view versions: Pick, Reject and back to the running, on the dev server
     await reject.click()
     await mark(page, 'v03', 'In the running')
     await counts(page).toEqual(['In the running 4', 'Picked 0', 'Rejected 0'])
-    expect(stored().status).toBeUndefined()
+    await expect.poll(() => stored().status, WAIT).toBeUndefined()
   }, 180_000)
 
   test('[VER-22] rejecting a version folds it once another version is open', async () => {
@@ -230,11 +233,14 @@ describe('view versions: Pick, Reject and back to the running, on the dev server
         WAIT,
       )
       .toBe(1)
-    expect(stored().status).toEqual({
-      [CARD.v01]: 'rejected',
-      [CARD.v02]: 'picked',
-      [CARD.v03]: 'rejected',
-    })
+    // The strip changes before the file does.
+    await expect
+      .poll(() => stored().status, WAIT)
+      .toEqual({
+        [CARD.v01]: 'rejected',
+        [CARD.v02]: 'picked',
+        [CARD.v03]: 'rejected',
+      })
   }, 180_000)
 
   test('[VER-23] a status that fails to save says why and changes nothing', async () => {

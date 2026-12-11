@@ -11,8 +11,9 @@ import PrototypeVersionNote from './PrototypeVersionNote.vue'
 
 // One version in the Versions strip: a live picture of it that opens it, its
 // number, its status as a mark and its direction as a note that opens. A
-// rejected version that isn't open is folded to a narrow tab that unfolds;
-// once unfolded it can fold again. The open card is marked current and holds
+// rejected version that isn't open is folded to a narrow tab, with its mark,
+// that unfolds; once unfolded it can fold again. The open card is marked
+// current and holds
 // the open version's actions (`#actions`); the version in Compare's second
 // frame has a dashed outline. While choosing one for Compare, the picture
 // chooses its version (`choose`) instead of opening it; with a modifier key
@@ -72,12 +73,13 @@ function pictureClick(event: MouseEvent) {
       variant="soft"
       :aria-label="t('versions.unfold', { name: version.name, status })"
       aria-expanded="false"
-      class="h-full w-8 justify-center px-0 text-xs"
+      class="h-full w-8 flex-col items-center justify-center gap-1.5 px-0 text-xs"
       :class="{
         'outline-2 outline-offset-2 outline-primary outline-dashed': compared,
       }"
       @click="emit('fold', false)"
     >
+      <PrototypeVersionMark :status="version.status" decorative />
       <span class="[writing-mode:vertical-rl]">{{ version.name }}</span>
     </UButton>
     <div

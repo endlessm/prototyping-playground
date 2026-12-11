@@ -1,8 +1,8 @@
 // View versions, polish after the UX and code reviews: keyboard focus and
 // announcements for Pick and Reject, the open card kept in sight, directions
 // that open by keyboard and touch, a filled Picked mark, where the next
-// version comes from, card names and descriptions, Compare chosen from the
-// strip under a filter, and the copy. The studio runs as Ada on a disposable
+// version comes from, card names and descriptions, and Compare chosen from
+// the strip under a filter. The studio runs as Ada on a disposable
 // copy of tests/fixtures/view-versions: Card Explorations, whose Card has
 // four versions (v02 picked, v03 rejected, directions on v01 and v03, a next
 // direction) and whose Badge has two, none picked.
@@ -168,7 +168,7 @@ describe('view versions: polish, on the dev server', () => {
       .toBe('v04: In the running')
     await press('Reject', 'true')
     await expect.poll(() => status.textContent(), WAIT).toBe('v04: Rejected')
-    expect(stored().status?.[CARD.v04]).toBe('rejected')
+    await expect.poll(() => stored().status?.[CARD.v04], WAIT).toBe('rejected')
   }, 180_000)
 
   test('[VER-71] the open card scrolls into sight on load and whenever the open version changes', async () => {
@@ -203,7 +203,7 @@ describe('view versions: polish, on the dev server', () => {
     await expect
       .poll(() => dialog.innerText(), WAIT)
       .toMatch(/Direction from v01\s+Make the art bigger\./)
-    // It reads; the open card is where the owner writes.
+    // It only reads, for the owner too.
     expect(await dialog.getByRole('textbox').count()).toBe(0)
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'detached', ...WAIT })
@@ -235,7 +235,7 @@ describe('view versions: polish, on the dev server', () => {
     ).toBe(false)
   }, 180_000)
 
-  test('[VER-74] the Next card says which version New version copies: the picked one, else the newest', async () => {
+  test('[VER-74] the Next card says which version the next one copies: the picked one, else the newest', async () => {
     const page = await newPage()
     await open(page, CARD.v04)
     await expect
@@ -320,34 +320,6 @@ describe('view versions: polish, on the dev server', () => {
       .click()
     // v03, the next newer, is rejected: v04 instead.
     await comparedName(page).toBe('Compared version v04')
-  }, 180_000)
-
-  test('[VER-78] the Next direction’s button says Edit once one exists, and Ctrl+Enter saves a direction', async () => {
-    const page = await newPage()
-    await open(page, CARD.v04)
-    await expect
-      .poll(
-        () =>
-          card(page, 'next')
-            .getByRole('button', {
-              name: 'Edit direction for v05',
-              exact: true,
-            })
-            .count(),
-        WAIT,
-      )
-      .toBe(1)
-    await card(page, 'v04')
-      .getByRole('button', { name: 'Edit direction from v04', exact: true })
-      .click()
-    const field = page.getByRole('dialog').getByRole('textbox')
-    await field.waitFor(WAIT)
-    await field.fill('Thinner rule.')
-    await field.press('Control+Enter')
-    await page.getByRole('dialog').waitFor({ state: 'detached', ...WAIT })
-    await expect
-      .poll(() => stored().direction?.[CARD.v04], WAIT)
-      .toBe('Thinner rule.')
   }, 180_000)
 
   test('[VER-79] the compared version’s card has a dashed outline, folded or not', async () => {
