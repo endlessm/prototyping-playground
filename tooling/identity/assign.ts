@@ -34,10 +34,32 @@ const STALE_MS = 10_000
  * assigns at a time. It sits outside the studio, where no watcher sees it.
  * Returns the release; throws when another holder keeps it past `timeout`.
  */
-export function identityLock(root: string, timeout = 2000) {
+export const identityLock = (root: string, timeout = 2000) =>
+  studioLock(
+    'identity',
+    root,
+    timeout,
+    'another dev server is assigning identities.',
+  )
+
+/**
+ * Takes the studio's lock on view versions' `versions.json` files, so a dev
+ * server and a command never write one from a stale read. Whoever needs
+ * both takes the identity lock first, and nobody takes the identity lock
+ * while holding this one, so the two never wait on each other.
+ */
+export const versionsLock = (root: string, timeout = 5000) =>
+  studioLock(
+    'versions',
+    root,
+    timeout,
+    'another change to view versions is being saved.',
+  )
+
+function studioLock(name: string, root: string, timeout: number, busy: string) {
   const lock = path.join(
     os.tmpdir(),
-    `studio-identity-${createHash('sha1').update(path.resolve(root)).digest('hex')}.lock`,
+    `studio-${name}-${createHash('sha1').update(path.resolve(root)).digest('hex')}.lock`,
   )
   const deadline = Date.now() + timeout
   for (;;) {
@@ -53,7 +75,7 @@ export function identityLock(root: string, timeout = 2000) {
         // Released meanwhile.
       }
       if (Date.now() > deadline)
-        throw new Error('another dev server is assigning identities.', {
+        throw new Error(busy, {
           cause: error,
         })
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20)

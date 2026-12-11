@@ -46,6 +46,8 @@ import {
   FileServiceError,
   type FileServiceOptions,
 } from './source.ts'
+import { viewVersions, withVersionsLock } from './view-versions.ts'
+import { convertToVersions, versionableView } from './versions.ts'
 
 /** A file or folder in a prototype, by its path inside the prototype. */
 export interface FileNode {
@@ -449,11 +451,37 @@ export function createFileTree(options: TreeOptions) {
       return { path: current, moved, relinked }
     },
 
-    /** Moves a file or folder to the computer's trash. */
+    /**
+     * Makes a plain view versioned (`./versions.ts`): `Home.vue` becomes
+     * `Home/v01.vue` beside a `versions.json`, keeping its permanent ID and
+     * its place in the saved order.
+     */
+    async version(request: { prototype: unknown; path: unknown }) {
+      const { dir } = changeable(request.prototype)
+      const file = movable(dir, request.path)
+      const id = versionableView(dir, file, access.typeOf(file))
+      const from = relativeTo(dir, file)
+      const { folder, relinked } = withVersionsLock(root, () =>
+        convertToVersions(file, id, (source, target) =>
+          relocate(dir, source, target),
+        ),
+      )
+      const to = relativeTo(dir, folder)
+      keepOrder(dir, from, to)
+      return { path: to, artifact: id, relinked }
+    },
+
+    /**
+     * Moves a file or folder to the computer's trash. A version leaves its
+     * view's `versions.json` too; a view's only version stays (`deletion`).
+     */
     async remove(request: { prototype: unknown; path: unknown }) {
       const { dir } = changeable(request.prototype)
       const file = movable(dir, request.path)
+      const versions = viewVersions(options)
+      const version = versions.deletion(file)
       await trash(file)
+      if (version) versions.forget(version)
       followDrafts(root, realpathSync(access.prototypesDir), file, null)
       keepOrder(dir, relativeTo(dir, file), null)
       const trashedTo: TrashPlace =

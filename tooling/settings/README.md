@@ -2,6 +2,8 @@
 
 `service.ts` owns the validation shared by the local Settings page and `yarn studio configure`. `settingsSnapshot(root, options)` reads fresh configuration, profiles, roles, installed modules and system declarations. It exposes an exact-source SHA256 revision. `planSettings(snapshot, changes)` validates without writing; `saveSettings(snapshot, changes, revision, recovery)` refuses non-Admins and conflicting revisions before changing the file. The optional recovery flag is for explicitly authorised CLI repository recovery only. The browser never accepts it.
 
+`namedStates` (true or false, off when left out) turns views' named states on; only the file and the schema hold it, not the Settings page. See the prototypes README, "Named states".
+
 Role arrays hold permanent contributor IDs, not folder keys. `admins` must contain at least one registered contributor. `systemMaintainers` patches should retain all other systems' entries. Required modules cannot be disabled. Default-system changes never change prototype metadata: existing prototypes already have explicit assignments.
 
 `config-file.ts` parses strict JSON, rejecting comments and repeated keys with the filename, and edits changed source ranges while preserving unrelated text and key order. `studio.config.schema.json` provides editor completion; runtime checks also verify references to registered profiles, systems and installed modules.

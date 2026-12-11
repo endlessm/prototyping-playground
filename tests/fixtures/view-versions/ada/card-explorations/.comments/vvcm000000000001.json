@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "vvcm000000000001",
+  "artifact": "vvc3000000000001",
+  "artifactTitle": "Card \u00b7 v03",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "vvmg000000000001",
+      "author": {
+        "contributor": "ada0000000000001"
+      },
+      "body": "Too dark for the program page.",
+      "createdAt": "2026-12-10T12:00:00.000Z"
+    }
+  ]
+}

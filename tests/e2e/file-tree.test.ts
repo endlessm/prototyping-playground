@@ -440,6 +440,7 @@ describe('in the studio running locally', { timeout: 120_000 }, () => {
       'Copy link',
       'Copy path',
       'Make lo-fi',
+      'Make versioned',
       'Rename',
       'Delete',
     ])

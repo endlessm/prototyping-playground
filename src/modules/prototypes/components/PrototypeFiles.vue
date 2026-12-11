@@ -28,6 +28,7 @@ import { afterMenuCloses } from '../../../../app/utils/menus'
 import { onApple, shortcutLabel } from '../../../../app/utils/shortcuts'
 import { artifactTitle } from '../../../../tooling/manifest/titles'
 import { previewAddress } from '../../../../tooling/preview/protocol'
+import { collapseVersions, versionedViews } from '../utils/versions'
 
 // A prototype's files in its navigation. Locally, the real files and
 // folders, live from the dev server's file service; artifacts open here,
@@ -39,7 +40,9 @@ import { previewAddress } from '../../../../tooling/preview/protocol'
 // menus to copy their links and paths. Anywhere, a view's menu opens its
 // preview document alone in a new tab (a fresh runtime, for people and
 // browser tools), and an artifact's row dragged out carries its web address,
-// as for a canvas.
+// as for a canvas. A versioned view is one row, opening its picked version
+// (else the newest) and current while any of its versions is open; "Show
+// all files" shows its folder's files.
 const props = defineProps<{
   prototype: ManifestPrototype
   artifacts: ManifestArtifact[]
@@ -69,25 +72,52 @@ const address = (id: string) =>
 const webAddress = (to: string) =>
   new URL(`${base}${to.slice(1)}`, location.href).href
 
-const entries = computed(
-  () =>
-    new Map<string, FileTreeEntry>(
-      props.artifacts.map((artifact) => [
-        pathOf(artifact),
-        {
-          id: artifact.id,
-          title: artifact.title,
-          to: address(artifact.id),
-          icon: types[artifact.type]?.icon ?? 'i-lucide-file',
-          children: artifact.states?.map((state) => ({
+const views = computed(() => versionedViews(props.artifacts))
+const versionFolders = computed(() => new Set(views.value.keys()))
+const entries = computed(() => {
+  const map = new Map<string, FileTreeEntry>()
+  // Before the versions' own rows, so the folder is the current row.
+  for (const view of views.value.values()) {
+    const open = props.artifacts.find(
+      (artifact) =>
+        artifact.versionOf?.path === view.path &&
+        (artifact.id === props.current ||
+          artifact.states?.some(({ id }) => id === props.current)),
+    )
+    const shown = open ?? props.artifacts.find(({ id }) => id === view.opens)
+    // With all files shown, the version's own row is the current one.
+    const id = showingAll.value
+      ? `versions:${view.path}`
+      : (open?.id ?? view.opens)
+    map.set(view.path, {
+      id,
+      title: view.title,
+      to: address(view.opens),
+      icon: types.view?.icon ?? 'i-lucide-file',
+      // The named states of the version open now, else the one it opens.
+      children: showingAll.value
+        ? undefined
+        : shown?.states?.map((state) => ({
             id: state.id,
             title: state.title,
             to: address(state.id),
           })),
-        },
-      ]),
-    ),
-)
+    })
+  }
+  for (const artifact of props.artifacts)
+    map.set(pathOf(artifact), {
+      id: artifact.id,
+      title: artifact.title,
+      to: address(artifact.id),
+      icon: types[artifact.type]?.icon ?? 'i-lucide-file',
+      children: artifact.states?.map((state) => ({
+        id: state.id,
+        title: state.title,
+        to: address(state.id),
+      })),
+    })
+  return map
+})
 const byPath = computed(
   () =>
     new Map(props.artifacts.map((artifact) => [pathOf(artifact), artifact])),
@@ -96,10 +126,13 @@ const artifactPaths = computed(() => new Set(byPath.value.keys()))
 
 const all = computed(() => listing.value?.nodes ?? [])
 const nodes = computed(() => {
-  if (!local.value) return nodesFromPaths([...artifactPaths.value])
-  return showAll.value
-    ? all.value
-    : visibleNodes(all.value, artifactPaths.value)
+  if (showingAll.value) return all.value
+  return collapseVersions(
+    local.value
+      ? visibleNodes(all.value, artifactPaths.value)
+      : nodesFromPaths([...artifactPaths.value]),
+    versionFolders.value,
+  )
 })
 const showingAll = computed(() => local.value && showAll.value)
 
@@ -207,6 +240,13 @@ function actions(node: FileNode) {
           change({ op: 'lofi', artifact: artifact!.id, lofi: !artifact!.lofi }),
         ),
       },
+    editable.value &&
+      artifact?.type === 'view' &&
+      !artifact.versionOf && {
+        label: t('prototypes.makeVersioned'),
+        icon: 'i-lucide-layers',
+        onSelect: later(() => makeVersioned(node, artifact)),
+      },
   ]
   return {
     reach: reach.filter((item): item is ContextMenuItem => Boolean(item)),
@@ -266,6 +306,15 @@ async function arrange(node: FileNode, to: string, before?: string) {
   if (reply?.moved && reply.relinked) toast.success(t('files.movedRelinked'))
 }
 
+// The view keeps its permanent ID as v01, so its address, comments and
+// named states stay; the open page needs no navigation.
+async function makeVersioned(node: FileNode, artifact: ManifestArtifact) {
+  const reply = await run<{ path: string }>({ op: 'version', path: node.path })
+  if (!reply) return
+  await refreshManifest()
+  toast.success(t('prototypes.madeVersioned', { title: artifact.title }))
+}
+
 async function remove(node: FileNode) {
   const name =
     byPath.value.get(node.path)?.title ??
@@ -306,13 +355,23 @@ const trash = /Win/.test(navigator.userAgent) ? 'recycle-bin' : 'trash'
       :current="current"
       :memory="prototype.id"
       :editable="editable"
-      :new-options="newOptions"
+      :new-options="
+        (folder: string) => (versionFolders.has(folder) ? [] : newOptions)
+      "
+      :can-move-to="
+        (_node: FileNode, folder: string) => !versionFolders.has(folder)
+      "
       :fixed="(node: FileNode) => node.path === 'meta.json'"
       :actions="actions"
       :hidden-in="
         (node: FileNode) => {
           const full = findNode(all, node.path)
-          return showingAll || !full ? [] : hiddenInside(full, artifactPaths)
+          if (showingAll || !full) return []
+          // A versioned view's delete takes every version with it.
+          return hiddenInside(
+            full,
+            versionFolders.has(node.path) ? new Set() : artifactPaths,
+          )
         }
       "
       :trash="trash"

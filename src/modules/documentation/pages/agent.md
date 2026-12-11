@@ -70,6 +70,6 @@ What you can change depends on your permissions and the modules that are on. See
 
 Try the views and their states, then say what should change and what should stay: in comments, or by pointing at a view or a state by its link. Links survive renames and moves, and so do comments.
 
-Ask the agent to keep the current version when you want to try an alternative. A duplicate is useful for comparing side by side; a commit records a version you can return to.
+Ask the agent to keep the current version when you want to try an alternative. For another attempt at one screen, give the view [versions](versions.md): write what should change on the **Next** card and ask the agent to make the next version. A duplicate is useful for trying a whole prototype another way; a commit records a version you can return to.
 
 Before sharing, ask the agent to run the studio's checks and explain any gaps. If something about the studio is unclear, ask the agent; it reads the same guidance you find in **Context & Skills**.

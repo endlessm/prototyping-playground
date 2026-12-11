@@ -56,6 +56,10 @@
         "items": { "type": "string", "pattern": "^[0-9a-hjkmnp-tv-z]{16}$" }
       },
       "description": "System permanent IDs mapped to registered contributor IDs; [] means unassigned."
+    },
+    "namedStates": {
+      "type": "boolean",
+      "description": "Lists views' named states (Card → Empty, Full). Off when left out: views show their default, and a state's old address opens its view."
     }
   }
 }

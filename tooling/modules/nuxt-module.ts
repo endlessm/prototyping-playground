@@ -290,7 +290,7 @@ const SERVER_ROUTE = '_studio/modules/'
  * `<base>_studio/modules/<id>/<name>`: same-origin only, with who is working
  * resolved afresh for every request.
  */
-function serverPlugin(
+export function serverPlugin(
   enabled: InstalledModule[],
   root: string,
   base: string,

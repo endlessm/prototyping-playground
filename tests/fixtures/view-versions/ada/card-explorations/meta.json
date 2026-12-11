@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "title": "Card Explorations",
+  "created": "2026-12-10",
+  "studioId": "vv00000000000001",
+  "ownerContributorId": "ada0000000000001",
+  "systemId": null,
+  "order": ["Card", "Badge", "Notes.vue"]
+}

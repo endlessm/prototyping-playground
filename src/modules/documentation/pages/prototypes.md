@@ -11,7 +11,7 @@ A prototype holds one exploration. Its files are called **artifacts**; use the o
 
 | Artifact | File          | Purpose                                                                |
 | -------- | ------------- | ---------------------------------------------------------------------- |
-| View     | `.vue`        | A working screen you can interact with, with named states.             |
+| View     | `.vue`        | A working screen you can interact with.                                |
 | Document | `.md`         | A brief, notes, decisions or a handoff, with links and embedded views. |
 | Diagram  | `.mermaid`    | A flow or relationship, written as text.                               |
 | Canvas   | `.excalidraw` | Views, notes and sketches arranged together.                           |
@@ -20,7 +20,9 @@ Views are always available. Documents, diagrams and canvases need their modules 
 
 ## What are named states?
 
-A view can declare **named states**: the same screen signed out, empty, failing to save. Each state has its own title and its own link, and navigation lists the states under their view. Use states instead of copying a view to show a variation.
+Named states are turned off: show each variation (empty, full, signed out) as its own view. Links to an old state open its view. An Admin can turn them back on in the studio's configuration.
+
+When they are on, a view can declare **named states**: the same screen signed out, empty, failing to save. Each state has its own title and its own link, and navigation lists the states under their view.
 
 Endless Studios views also choose, per view and per state, the language, who is signed in (a learner, a mentor, an admin, someone else or nobody), the sample data, and whether the app's own sidebar, top bar and footer show.
 
@@ -76,6 +78,8 @@ Changing the default system in Settings affects new prototypes only. Changes to 
 Use **New** in the file tree to add views, documents, diagrams, canvases or folders. Drag files to reorder them or move them into folders. Press **F2** to rename the selected file. The first artifact is where the prototype opens.
 
 Right-click a file for its actions: **Edit source**, **Open in a new tab** (a view on its own, without the studio around it), **Open in editor**, **Show in Explorer** (**Reveal in Finder** on a Mac), **Copy link**, **Copy path**, **Rename** and **Delete**.
+
+A view's menu also has **Make versioned**, which keeps each new attempt at the screen as a version beside the others. See [Versions of a view](versions.md).
 
 Links use permanent IDs kept in each file, so a link to a prototype, view, state, document or canvas keeps working when you rename or move it within its prototype. The tree always shows the real file names. When a file moves, the studio repairs the links, embeds and imports that point at it; moves made while the studio isn't running may need the agent's help.
 

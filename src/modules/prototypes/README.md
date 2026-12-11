@@ -140,6 +140,8 @@ In development each preview document has its own Vite server, started on its fir
 
 ## Named states
 
+Named states are off unless `studio.config.json` holds `"namedStates": true` (an Admin's change; the dev server restarts by itself). While off, a variation is its own view. Every part of the feature stays and declarations are kept as they are, but `buildManifest` (`namedStates` option, decided by `namedStatesOn`) lists no `states`: the file tree, the palette, canvas and document pickers and Compare show none, a view renders its default, and the view's check skips them, so they never stop the build. The view's record keeps its declared state IDs in `hiddenStates`, so a state's old address opens its view (`findArtifact`; the artifact page replaces the address with the view's) and an embedded state shows its view. Identity assignment and the audit still count state IDs, so turning states back on finds them intact. The browser scenarios run with `STUDIO_NAMED_STATES=on` (`tests/e2e/setup/studio.ts`); `on` or `off` overrides the configuration, and an empty value uses it.
+
 A view may declare named states (ADR 0001): variations of one screen, each with its own title and permanent ID, listed under the view in the navigation and opening at their own addresses `/prototypes/<prototype-id>/artifacts/<state-id>`. The regular `<script>` block, next to `<script setup>`, exports a plain list; each state renders the view with its `props`:
 
 ```vue
@@ -205,6 +207,76 @@ A path may keep its extension, `?query` and `#anchor`. An unknown or ambiguous p
 
 A view whose leading comments hold `<!-- @lofi -->` is lo-fi: its components and behavior stay, drawn in grayscale with the bundled handwritten font Comic Neue (`tooling/preview/runtime/lofi.css`, from `@fontsource/comic-neue`), so nothing is fetched from another site. "Make lo-fi" and "Make hi-fi" in a view's context menu add and remove the comment through the file service (`POST <base>_studio/files/tree` `{ op: "lofi" }`), only where you may change the prototype (your own, or any as an Admin, and not archived). An open preview switches in place, without reloading its document. A file type offers this by declaring `fidelity` (`FidelityAdapter`: `isLofi`, `setLofi`).
 
+## Versions
+
+A view can have versions: attempts at one screen kept side by side instead of overwritten or copied loose. The file tree lists the view once; its page opens one version on the stage, with the others in the Versions strip under it. Views only: documents, canvases and diagrams have no versions. The Lab's versions (per-person copies of an app component) are a different thing; see the Lab's README.
+
+### On disk
+
+A versioned view is a folder named after the view, holding one view file per version, `v01.vue`, `v02.vue` and so on, beside a `versions.json`:
+
+```json
+{
+  "order": ["<ID of v01>", "<ID of v02>", "<ID of v03>"],
+  "status": { "<ID of v02>": "picked", "<ID of v03>": "rejected" },
+  "direction": { "<ID of v01>": "What the version after it should change." },
+  "next": "The direction for the version not made yet."
+}
+```
+
+- **Versions** are ordinary views: each keeps its own `@studio-id` and named states, so its address, comments, links and the identity audit work as for any view. The folder has no permanent ID. Helpers (`_parts/`) may sit in it; other artifact files may not.
+- **`order`** is oldest first and lists permanent IDs; version files it doesn't list follow by number.
+- **`status`**: `picked` or `rejected`. In the running is the default and is never written: putting a version back in the running removes its key. A view has at most one pick.
+- **`direction`**: what the version after it should change, kept on the version it was written from. **`next`**: the direction for the version not made yet. Empty text is left out.
+- **What opens.** The view's row in the file tree, and the prototype's address when the view comes first, open the picked version, else the newest. Every version also has its own address.
+- **The manifest** (`tooling/manifest/build.ts`, with the pure reading, numbering and writing in `tooling/manifest/versions.ts`) lists each version as an artifact (`path: "Card/v02"`, title "Card · v02") with `versionOf`: the view's folder, its title, its `versions.json`, the version that opens, `next` and every version (ID, number, name, status, direction). The client's helpers are `utils/versions.ts`.
+- **Problems** stop the build, naming the file: JSON that can't be read or has wrong types, an ID no version file holds, an ID listed twice, two picks, an unknown status, two files with one number, other artifact files in the folder. Until it is fixed, the versions list as plain views.
+- **Deleting a version** is the file tree's Delete, like any file; statuses never delete anything. The tree also takes the version's ID out of `versions.json`'s `order`, `status` and `direction`, keeping `next` and the rest of the file (`viewVersions(options).deletion` and `forget` in `tooling/files/view-versions.ts`). A view's only version can't be deleted on its own ("v01 is this view’s only version…"): delete the view's folder instead. A version deleted outside the studio leaves its ID behind, which stops the build until it is removed by hand.
+- **Writing it.** Every change to a `versions.json` (a status, a direction, Next, a new version, a conversion, a deleted version) reads it inside one lock shared by every dev server and command (`withVersionsLock` in `tooling/files/view-versions.ts`, over `versionsLock` in `tooling/identity/assign.ts`; making a version takes the identity lock first), so none writes from a stale read. A change rewrites only the fields it changes, in the file's own indentation, keeping other fields and lines (`editVersionsText`); a new file gets the format above. A new version goes after every version, the ones `order` didn't list included. A `versions.json` that is a link, or not an ordinary file inside the prototype, is never read or written.
+
+### Making a view versioned
+
+"Make versioned" in a plain view's menu turns `Home.vue` into a versioned view: `Home/v01.vue` beside a `versions.json` listing it (`{ "order": ["<its ID>"] }`). It goes through the file service (`POST <base>_studio/files/tree` `{ op: "version", path }` → `{ path, artifact, relinked }`), only where you may change the prototype, and only for a view with a permanent ID that isn't a helper or already a version (400 otherwise; 409 when something named `Home` is already there). The file moves with the tree's own move, so the references to it (other views' links, documents' and canvases' links by file) and in it (its imports) are repaired, and the saved order keeps its place under the folder's name. The view keeps its permanent ID as v01, so its address, comments and named states stay. If a reference can't be repaired, nothing moves and no folder is left. The rules and the writing live in `tooling/files/versions.ts`. From the terminal, `yarn studio versions <view file> make` previews the same conversion and `--yes` applies it (see below).
+
+### The Versions strip
+
+A versioned view's page (a folder of `v01.vue`, `v02.vue`, … with `versions.json`, read by `tooling/manifest/versions.ts`) shows the open version on the stage and the **Versions** strip under it (`components/PrototypeVersions.vue`, one `components/PrototypeVersionCard.vue` per version), the same locally and on the deployed site:
+
+- The count, then the **Next** card (the number the next version takes, the version it will copy, "From v02": the picked one, else the newest, and its direction or "No direction yet"; it only reads), then the versions newest first. Each card is a live picture of its version (the inert preview views in documents use) and opens it; the open one is marked current and scrolls into sight on load and whenever the open version changes. Its status shows as a mark with a tooltip (In the running as an empty circle, Picked as a filled disc with a check in the accent, Rejected as a muted struck circle, `components/PrototypeVersionMark.vue`) and its direction, when it has one, as a note button that opens the text read-only, by pointer, keyboard or touch ("Direction from v01: …", `components/PrototypeVersionNote.vue`). The card's link is named by its number and described by its status, Compare and its direction.
+- A rejected version is folded to a narrow tab with its mark ("Unfold v03, Rejected") that unfolds, and folds again; the open version is never folded.
+- Toggles with counts, each with its status's mark, show one status at a time, and the open version always; pressing the shown one again shows all. A status with no versions can't be chosen.
+- The left and right arrow keys on a card open the newer and older version shown. **Newer version** and **Older version** in the top bar (`components/PrototypeVersionSteps.vue`) step through every version; a named state steps from its version.
+- The top bar's switch hides the strip, remembered by this browser (`design-studio:versions-strip`).
+
+The strip only reads, apart from Pick and Reject; the open card's actions arrive through `PrototypeVersionCard`'s `#actions` slot.
+
+### Pick and Reject
+
+On the open version's card, **Pick** and **Reject** (`components/PrototypeVersionActions.vue`, in the card's `#actions` slot) set its status, for whoever may change the prototype (its owner and Admins) while the studio runs locally. Each is a toggle: pressing a pressed one puts the version back in the running ("Put back in the running"). The change shows at once, before the file is saved: the marks, the counts, the filters and the one pick (`useVersionStatuses` in `composables/useVersionWrites.ts` keeps the statuses shown until the manifest follows the file; presses save one after another). The keyboard stays on the pressed button, and the strip announces the change politely ("v04: Picked"). A view has one pick: picking another version puts the previous pick back in the running. Everyone else, and the deployed site, sees the statuses without the controls. A failed save puts the file's statuses back and shows "The status wasn’t saved" with the reason.
+
+### Directions and the next version
+
+A direction says what the version after one should change, so the reason for each step stays with the work.
+
+- The page only reads them: a version's direction on its card's note, the Next direction on the Next card (`components/PrototypeVersionNext.vue`), or "No direction yet". Feedback on a version goes in comments.
+- Agents and people write directions in `versions.json` and make the next version with `yarn studio versions <view> next` (below), which copies the picked version, else the newest, to the next number. The copy gets new permanent IDs for the view and each named state, keeping their titles; the Next direction becomes the copied version's direction ("Direction from v02") and Next clears. A running studio shows the new version by itself.
+
+From the terminal, `yarn studio versions src/prototypes/<contributor>/<prototype>/<view> [next|make] [--yes] [--json]` (`tooling/studio/versions.ts`; `<view>` is the folder or any file in it) lists the versions oldest first, each with its status, permanent ID and direction, which one the view opens, and the Next direction; anyone may list. `next` previews the next version (its number, the version it copies and the direction it carries) and changes nothing; `next --yes` makes it, for the owner or an Admin (`--as <key>` works), never in an archived prototype, and prints its file and address. `--json` gives tools `{ view, folder, prototype, opens, versions, next }` for the list, and the plan (plus `id` and `address` once made) for `next`. `make`, given a plain view's file (`…/Home.vue`), previews making it versioned and changes nothing; `make --yes` converts it through the file tree's own conversion (Make versioned), with the same people and refusals, and prints its folder and address; `--json` gives `{ path, id, folder, version }` for the preview and `{ folder, id, version, relinked, address }` once made. There is no command for statuses or directions: edit `versions.json`, or use Pick and Reject in the studio.
+
+The command and the handler's `new-version` share one function, `viewVersions(options).create(folder)` in `tooling/files/view-versions.ts`, which renews the IDs with Duplicate's own rewrite (`withFreshIds` in `tooling/files/references.ts`) and writes the copy whole before `versions.json` lists it, so nothing ever sees two files with one ID.
+
+### Comparing versions
+
+**Compare** on the open version's card (`components/PrototypeVersionCompareButton.vue`, a toggle) splits the stage into two live frames, the open version on the left and another one on the right (`components/PrototypeVersionCompare.vue`), each with its name and status over it, the same locally and on the deployed site:
+
+- The second version is the one chosen, else the picked one, else the nearest newer one that isn't rejected, else the nearest older one that isn't, else any other (`utils/compare.ts`); never the open one. While comparing, a card in the strip puts its version on the right instead of opening it (a click with a modifier key still opens it): the card tells the strip (`choose`), which keeps working under any filter. The compared card has a dashed outline, folded or not.
+- Stepping the open version (Newer, Older, the arrow keys) keeps comparing; another view opens without it. Compare again, or **Stop comparing** over the right frame (there even when the strip is hidden), leaves it.
+- The state lives in `composables/useVersionCompare.ts`, provided by the artifact page. The right frame has its own surface, so the page's tools, such as comments, stay on the open version.
+
+### The handler
+
+Statuses, directions and new versions go through this module's dev-server handler (`server/versions.ts`, `POST <base>_studio/modules/prototypes/versions` `{ action, prototype, version, … }`; the page calls only `status`, from `composables/useVersionWrites.ts`); `version` is any version's permanent ID and names the view. Actions: `status` `{ status }`, `direction` `{ text }` (on that version), `next` `{ text }`, each answering `{ versions }`, the file as written; and `new-version`, answering `{ versions, created: { id, name } }`. It answers only same-origin requests (the module route checks), refuses whoever may not change the prototype or an archived one (403), an unknown action or status, text that isn't text and a plain view (400), an unknown ID (404) and a `versions.json` it can't read (409, file untouched), and writes with the pure writers of `tooling/manifest/versions.ts` through `viewVersions(options).change`, which takes the versions lock, reads the file inside it, refuses a `versions.json` that is a link or lies outside the prototype (400) and keeps the file's other fields and lines. The page follows the file through the manifest, which the dev server pushes after the change; the only state it holds is the statuses shown while a change saves. A pure change is one entry of `operations` in the handler; `new-version` copies files, so it has its own branch.
+
 ## Live updates
 
 In development the studio keeps up with files changing on disk, by an agent, an editor or the studio, without reloading the page:
@@ -255,7 +327,7 @@ Changed content files reach open pages as `studio:source` with their paths, whic
 - **Changing files** (only where you may change the prototype). "+" offers "New <type>" for each installed file type (views first) and "New folder"; a folder's menu offers the same inside it. An inline name field opens ("untitled", "new-folder", selected); Enter or leaving it confirms, Escape cancels, and a new artifact opens right away. F2 or "Rename" renames in place (the name selected without its extension); the open artifact keeps its page, since its address is its permanent ID. Delete (or ⌘⌫), or "Delete", asks first ("Delete “X”?", saying it moves to the Recycle Bin or the Trash and, for a folder, naming the files inside the tree isn't showing), then says where it went; a deleted open artifact leaves for the prototype's first one. Refusals show as error messages, with "It's hidden: choose Show all files in the … menu." when the name clashes with a hidden file. `meta.json` can't be renamed or deleted.
 - **Arranging** (only where you may change the prototype). Drag a row to the top or bottom edge of another to put it before or after (a line shows where it lands), onto a folder to move it inside (the folder highlights), or onto the empty space below the rows to move it to the top level, last. An open folder's lower edge is inside it, and a folder can't go into itself. Alt+↑ / Alt+↓ (Option on a Mac) moves the focused row among its siblings and keeps it focused. While filtering, only moving into a folder works: the rows shown aren't a folder's own. The order is saved in `meta.json` and decides only what opens next: the page on screen stays. A rename or move that repaired references says "Renamed. References updated." or "Moved. References updated."
 - **Dragging out.** An artifact's row, or a named state's, carries its full permanent address (`text/uri-list` and `text/plain`), ready to drop onto a canvas or anywhere that takes links, on the deployed site too.
-- **Row menus.** Grouped: New (folders); Edit source (View source when you can't change it, with ⌘' or Ctrl+'), Open in a new tab (views: the preview document alone), Open in editor, Show in Explorer (Reveal in Finder on macOS, Show in folder elsewhere), Copy link (the full address) and Copy path (repository-relative), Edit source, Open in editor and Show in Explorer local only; Make lo-fi / Make hi-fi for types with `fidelity`; Rename; Delete. The deployed site's menus have only Open in a new tab (views), Copy link and Copy path.
+- **Row menus.** Grouped: New (folders); Edit source (View source when you can't change it, with ⌘' or Ctrl+'), Open in a new tab (views: the preview document alone), Open in editor, Show in Explorer (Reveal in Finder on macOS, Show in folder elsewhere), Copy link (the full address) and Copy path (repository-relative), Edit source, Open in editor and Show in Explorer local only; Make lo-fi / Make hi-fi for types with `fidelity`; Make versioned for plain views (see "Making a view versioned"); Rename; Delete. The deployed site's menus have only Open in a new tab (views), Copy link and Copy path.
 - File types give the tree an `icon` (an Iconify name) and may give a `template` file whose `template(title)` export is a new file's source (`tooling/modules/contract.ts`). A new view is empty: just its ID comment.
 
 ## References follow renames and moves

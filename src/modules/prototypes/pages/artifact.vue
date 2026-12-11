@@ -4,8 +4,13 @@ import tools from '#studio/artifact-tools'
 import type { Component } from 'vue'
 import AppFileBoundary from '../../../../app/components/AppFileBoundary.vue'
 import ArtifactUnavailable from '../components/ArtifactUnavailable.vue'
+import PrototypeVersionCompare from '../components/PrototypeVersionCompare.vue'
+import PrototypeVersions from '../components/PrototypeVersions.vue'
+import PrototypeVersionSteps from '../components/PrototypeVersionSteps.vue'
 import PrototypeViewer from '../components/PrototypeViewer.vue'
 import { findArtifact, usePrototype } from '../composables/usePrototype'
+import { provideVersionCompare } from '../composables/useVersionCompare'
+import { useVersionsShown } from '../composables/useVersionSteps'
 import { provideArtifactSurface } from '../../../../app/composables/useArtifactSurface'
 
 // The page stays while the person moves between artifacts of a prototype.
@@ -26,6 +31,20 @@ const { prototype, artifacts } = await usePrototype(
 const artifact = computed(() =>
   findArtifact(artifacts.value, route.params.artifactId as string),
 )
+// With named states turned off, an old state address moves to its view's.
+watchEffect(() => {
+  const view = artifact.value
+  const address = route.params.artifactId as string
+  if (view?.hiddenStates?.includes(address))
+    navigateTo(
+      {
+        path: `/prototypes/${route.params.prototypeId}/artifacts/${view.id}`,
+        query: route.query,
+        hash: route.hash,
+      },
+      { replace: true },
+    )
+})
 // One page component per file type, so moving between artifacts of the
 // same type keeps the page (and a view's preview document) in place.
 const pages = new Map<string, Component>()
@@ -49,6 +68,8 @@ const toolbar = useTemplateRef<HTMLElement>('toolbar')
 
 const rendered = useTemplateRef<HTMLElement>('rendered')
 const { source, toggle } = useSourceMode(rendered)
+const versionsShown = useVersionsShown()
+const { on: comparing } = provideVersionCompare(() => artifact.value)
 
 useHead({
   title: () =>
@@ -73,6 +94,12 @@ useHead({
         <p class="min-w-0 flex-1 truncate text-sm font-medium text-highlighted">
           {{ artifact?.title }}
         </p>
+        <PrototypeVersionSteps
+          v-if="prototype && artifact?.versionOf"
+          v-model:shown="versionsShown"
+          :prototype-id="prototype.id"
+          :artifact="artifact"
+        />
         <div ref="toolbar" class="flex shrink-0 items-center" />
       </div>
       <!-- The rendered page stays alive, hidden and inert, while its source
@@ -83,6 +110,10 @@ useHead({
         tabindex="-1"
         :inert="source || undefined"
         class="relative min-h-0 flex-1 outline-none"
+        :class="{
+          'grid grid-cols-2 grid-rows-[auto_minmax(0,1fr)] [&>:first-child]:col-start-1 [&>:first-child]:row-start-2':
+            comparing,
+        }"
       >
         <ArtifactUnavailable
           v-if="artifact?.unavailable"
@@ -100,6 +131,11 @@ useHead({
             :artifact="artifact"
           />
         </AppFileBoundary>
+        <PrototypeVersionCompare
+          v-if="comparing && prototype && !artifact?.unavailable"
+          :prototype="prototype"
+          :artifacts="artifacts"
+        />
         <!-- Gone while the source is open, so their shortcuts rest too. -->
         <template
           v-if="!source && prototype && artifact && !artifact.unavailable"
@@ -122,6 +158,12 @@ useHead({
         :prototype="prototype"
         :artifact="artifact"
         @done="toggle"
+      />
+      <PrototypeVersions
+        v-if="prototype && artifact?.versionOf && versionsShown"
+        :prototype="prototype"
+        :artifacts="artifacts"
+        :artifact="artifact"
       />
     </div>
   </PrototypeViewer>

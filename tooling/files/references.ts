@@ -253,3 +253,29 @@ export function repairReferences(
     path.relative(dir, file).split(path.sep).join('/'),
   )
 }
+
+/**
+ * A copied file's text with each old permanent ID replaced by its new one
+ * (`ids`, old to new): identity comments, named states, metadata and
+ * permanent links. `file` is its path inside the copy, for adapters. Kinds
+ * of source that record the change themselves go first; binary text stays.
+ */
+export function withFreshIds(
+  text: string,
+  file: string,
+  ids: Map<string, string>,
+  adapters: ReferenceAdapter[],
+) {
+  if (!ids.size) return text
+  const extension = path.extname(file).toLowerCase()
+  const adapter = adapters.find(
+    (each) => each.copy && each.extensions.includes(extension),
+  )
+  const adapted = adapter ? adapter.copy!(text, file, ids) : text
+  if (adapted.includes(String.fromCharCode(0))) return adapted
+  const pattern = new RegExp(
+    `(?<![0-9a-z])(${[...ids.keys()].join('|')})(?![0-9a-z])`,
+    'g',
+  )
+  return adapted.replace(pattern, (id) => ids.get(id)!)
+}

@@ -23,6 +23,7 @@ test('[PR-147] [PR-148] [PR-149] [PR-150] [PR-152] [PR-153] [PR-154] [PR-156] ev
     ['environment', 'Working environment'],
     ['agent', 'Working with your agent'],
     ['prototypes', 'Prototypes & systems'],
+    ['versions', 'Versions of a view'],
     ['lab', 'The Lab'],
     ['team', 'Working as a team'],
     ['share', 'Publishing & Home'],
@@ -83,6 +84,34 @@ describe('what each chapter answers', () => {
     ])
     expect(read('prototypes')).toMatch(/Make lo-fi/)
     expect(read('prototypes')).toMatch(/rebuild copy/)
+  })
+
+  test('[VER-60] Versions of a view: statuses, starting, the strip, pick and reject, the next version, compare, who can change, troubleshooting', () => {
+    expect(questions('versions')).toEqual([
+      'What are versions?',
+      'How do I start versions of a view?',
+      'How do I read the Versions strip?',
+      'How do I pick or reject a version?',
+      'How do I brief the next version?',
+      'How do I compare two versions?',
+      'Who can change versions?',
+      'Something went wrong with versions. What should I do?',
+    ])
+    const versions = read('versions')
+    for (const label of [
+      'In the running',
+      'Picked',
+      'Rejected',
+      'Make versioned',
+      'Next',
+      'Compare',
+      'Hide versions',
+    ])
+      expect(versions).toContain(label)
+    // Agents make versions and write directions; the strip has no button for it.
+    expect(versions).not.toMatch(
+      /New version|Edit direction|Write the direction/,
+    )
   })
 
   test('[PR-152] Working as a team: who can change what, joining, working safely, branches and pull requests, reviewers', () => {

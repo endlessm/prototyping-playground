@@ -191,13 +191,16 @@ function toggleAll() {
 function rowsOf(nodes: FileNode[], parent: string): Row[] {
   const rows: Row[] = nodes.map((node) => {
     const entry = props.entries.get(node.path)
-    const children = node.dir
-      ? rowsOf(node.children ?? [], node.path)
-      : entry?.children?.map((child) => ({
-          key: `child:${child.id}`,
-          label: child.title,
-          child,
-        }))
+    // A folder shown as one artifact, with nothing in it, lists the
+    // artifact's own rows instead (a versioned view's states).
+    const children =
+      node.dir && (node.children?.length || !entry?.children?.length)
+        ? rowsOf(node.children ?? [], node.path)
+        : entry?.children?.map((child) => ({
+            key: `child:${child.id}`,
+            label: child.title,
+            child,
+          }))
     return {
       key: node.path,
       label: titleOf(node),

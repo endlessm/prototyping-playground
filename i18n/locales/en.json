@@ -89,6 +89,8 @@
     "openInTab": "Open in a new tab",
     "makeLofi": "Make lo-fi",
     "makeHifi": "Make hi-fi",
+    "makeVersioned": "Make versioned",
+    "madeVersioned": "{title} is versioned",
     "actionsFor": "Actions for {title}",
     "gallery": {
       "title": "Prototypes",
@@ -1220,5 +1222,33 @@
       "change": "Change",
       "code": "Code"
     }
+  },
+  "versions": {
+    "heading": "Versions",
+    "running": "In the running",
+    "picked": "Picked",
+    "rejected": "Rejected",
+    "next": "Next",
+    "noDirection": "No direction yet",
+    "directionNote": "Direction from {name}: {direction}",
+    "filters": "Filter versions",
+    "unfold": "Unfold {name}, {status}",
+    "fold": "Fold {name}",
+    "newer": "Newer version",
+    "older": "Older version",
+    "show": "Show versions",
+    "hide": "Hide versions",
+    "pick": "Pick",
+    "reject": "Reject",
+    "backToRunning": "Put back in the running",
+    "statusChanged": "{name}: {status}",
+    "inCompare": "Shown in Compare",
+    "saveFailed": "The status wasn’t saved",
+    "compare": "Compare",
+    "compareChoose": "Choose a version",
+    "compared": "Compared version {name}",
+    "stopComparing": "Stop comparing",
+    "from": "From {name}",
+    "directionFrom": "Direction from {name}"
   }
 }

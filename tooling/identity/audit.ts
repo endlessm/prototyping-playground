@@ -53,6 +53,12 @@ export interface IdentityAudit {
 export interface AuditOptions {
   prototypesFolder?: string
   contributorsFolder?: string
+  /**
+   * False while views' named states are turned off (`namedStatesOn`): their
+   * IDs still count, but a missing one or a broken declaration isn't
+   * reported. Left out, states are checked.
+   */
+  namedStates?: boolean
 }
 
 const MALFORMED =
@@ -171,21 +177,25 @@ export function auditIdentities(
         record({ kind: 'artifact', ...resource }, () =>
           type.identity.read(text(artifact)),
         )
-        for (const problem of type.check?.(text(artifact), { prototypeId }) ??
-          [])
+        const statesOn = options.namedStates !== false
+        for (const problem of type.check?.(text(artifact), {
+          prototypeId,
+          namedStates: statesOn,
+        }) ?? [])
           checks.push(`${artifact}: ${problem}`)
         if (!type.identity.children) continue
         let children: { key: string; studioId: string | null }[]
         try {
           children = type.identity.children.read(text(artifact))
         } catch (error) {
-          problems.push(`${artifact}: ${sentence((error as Error).message)}`)
+          if (statesOn)
+            problems.push(`${artifact}: ${sentence((error as Error).message)}`)
           continue
         }
         for (const { key, studioId } of children)
           if (studioId)
             claim({ kind: 'state', ...resource, title: key }, studioId)
-          else missingStates.push({ path: artifact, title: key })
+          else if (statesOn) missingStates.push({ path: artifact, title: key })
       }
     }
 
