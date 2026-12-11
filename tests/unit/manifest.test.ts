@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import { buildManifest } from '../../tooling/manifest/build'
+import { auditIdentities } from '../../tooling/identity/audit'
+import { buildManifest, namedStatesOn } from '../../tooling/manifest/build'
 import { identity as viewIdentity } from '../../src/modules/prototypes/types/view/identity'
 import { fidelity as viewFidelity } from '../../src/modules/prototypes/types/view/fidelity'
 import { check as viewCheck } from '../../src/modules/prototypes/types/view/states'
@@ -53,13 +54,14 @@ function prototype(folder: string, meta: Record<string, unknown>) {
 const view = (id: string, body = '<template><p /></template>') =>
   `<!-- @studio-id ${id} -->\n${body}\n`
 
-const build = () =>
+const build = (namedStates = true) =>
   buildManifest({
     root,
     prototypesFolder: 'src/prototypes',
     systems,
     fileTypes,
     defaultSystem: SYSTEM,
+    namedStates,
   })
 
 beforeEach(() => {
@@ -341,6 +343,85 @@ ${STATES.replace("{ title: 'New user', props: { name: '' } },", '')}`,
       [{ id: 'stmb000000000001', title: 'Member' }],
       [],
     ])
+  })
+
+  test('[NS-OFF-1] turned off, a view lists no states, only their IDs, and its declarations are not checked', () => {
+    prototype('bernardo/tracer', { studioId: 'tracer0000000001' })
+    write(
+      'bernardo/tracer/Home.vue',
+      `<!-- @studio-id vhme000000000001 -->
+<!-- @studio-state stmb000000000001 Member -->
+<!-- @studio-state stgn000000000001 Gone -->
+${STATES}`,
+    )
+    write(
+      'bernardo/tracer/Broken.vue',
+      `<!-- @studio-id vbrk000000000001 -->
+<script lang="ts">
+export const states = makeStates()
+</script>
+<template><p /></template>`,
+    )
+    write('bernardo/tracer/Plain.vue', view('vp1n000000000001'))
+    const { artifacts, problems } = build(false)
+    expect(problems).toEqual([])
+    const [broken, home, plain] = artifacts.tracer0000000001!
+    for (const artifact of [broken, home, plain])
+      expect(artifact).not.toHaveProperty('states')
+    // "New user" has no ID yet, so only Member's address can lead here.
+    expect(home!.hiddenStates).toEqual(['stmb000000000001'])
+    expect(broken).not.toHaveProperty('hiddenStates')
+    expect(plain).not.toHaveProperty('hiddenStates')
+  })
+
+  test('[NS-OFF-5] turned off, the identity audit still counts state IDs but reports no state problems', () => {
+    prototype('bernardo/tracer', { studioId: 'tracer0000000001' })
+    write(
+      'bernardo/tracer/Home.vue',
+      `<!-- @studio-id vhme000000000001 -->
+<!-- @studio-state stmb000000000001 Member -->
+<!-- @studio-state stgn000000000001 Gone -->
+${STATES}`,
+    )
+    const on = auditIdentities(root, fileTypes)
+    expect(on.missingStates).toEqual([
+      { path: 'src/prototypes/bernardo/tracer/Home.vue', title: 'New user' },
+    ])
+    expect(on.checks).toHaveLength(1)
+    const off = auditIdentities(root, fileTypes, { namedStates: false })
+    expect(off.missingStates).toEqual([])
+    expect(off.checks).toEqual([])
+    expect(off.problems).toEqual([])
+    expect(
+      off.resources
+        .filter(({ kind }) => kind === 'state')
+        .map(({ studioId }) => studioId),
+    ).toEqual(['stmb000000000001'])
+  })
+
+  test('[NS-OFF-2] named states are off unless the configuration turns them on; the scenarios choose with STUDIO_NAMED_STATES', () => {
+    expect(namedStatesOn({}, undefined)).toBe(false)
+    expect(namedStatesOn({ namedStates: false }, undefined)).toBe(false)
+    expect(namedStatesOn({ namedStates: 'yes' }, undefined)).toBe(false)
+    expect(namedStatesOn({ namedStates: true }, undefined)).toBe(true)
+    expect(namedStatesOn({ namedStates: true }, '')).toBe(true)
+    expect(namedStatesOn({}, 'on')).toBe(true)
+    expect(namedStatesOn({ namedStates: true }, 'off')).toBe(false)
+    prototype('bernardo/tracer', { studioId: 'tracer0000000001' })
+    write(
+      'bernardo/tracer/Home.vue',
+      `<!-- @studio-id vhme000000000001 -->
+<!-- @studio-state stmb000000000001 Member -->
+${STATES}`,
+    )
+    const { artifacts } = buildManifest({
+      root,
+      prototypesFolder: 'src/prototypes',
+      systems,
+      fileTypes,
+      defaultSystem: SYSTEM,
+    })
+    expect(artifacts.tracer0000000001![0]).not.toHaveProperty('states')
   })
 
   test('[PR-91] a lo-fi view says so', () => {

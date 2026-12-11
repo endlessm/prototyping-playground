@@ -82,6 +82,9 @@ export async function startDevServer(
   const child = run(['dev', '--port', String(port), '--host', host], {
     STUDIO_RUNTIME_DIR: mkdtempSync(path.join(os.tmpdir(), 'studio-runtime-')),
     STUDIO_THUMBNAILS: 'off',
+    // Named states are off by default; the scenarios written for them keep
+    // them on, and named-states-off.test.ts passes '' to use the config.
+    STUDIO_NAMED_STATES: 'on',
     ...env,
     STUDIO_BUILD_DIR: '.nuxt-e2e',
   })
@@ -116,6 +119,7 @@ export async function buildStaticSite(
   onLog?: (log: string) => void,
 ) {
   const child = run(['generate'], {
+    STUDIO_NAMED_STATES: 'on',
     ...env,
     STUDIO_BASE_PATH: basePath,
     STUDIO_OUTPUT_DIR: STATIC_OUTPUT,

@@ -31,6 +31,20 @@ const { prototype, artifacts } = await usePrototype(
 const artifact = computed(() =>
   findArtifact(artifacts.value, route.params.artifactId as string),
 )
+// With named states turned off, an old state address moves to its view's.
+watchEffect(() => {
+  const view = artifact.value
+  const address = route.params.artifactId as string
+  if (view?.hiddenStates?.includes(address))
+    navigateTo(
+      {
+        path: `/prototypes/${route.params.prototypeId}/artifacts/${view.id}`,
+        query: route.query,
+        hash: route.hash,
+      },
+      { replace: true },
+    )
+})
 // One page component per file type, so moving between artifacts of the
 // same type keeps the page (and a view's preview document) in place.
 const pages = new Map<string, Component>()

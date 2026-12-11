@@ -105,6 +105,23 @@ describe('a named state', () => {
   })
 })
 
+describe('a named state while named states are turned off', () => {
+  const card = artifact('v000000000000003', 'Card', '.vue', 'view', {
+    hiddenStates: ['s000000000000002'],
+  })
+  const address = `/prototypes/${prototype.id}/artifacts/s000000000000002`
+
+  test('[NS-OFF-6] an embedded state shows as its view, in its default', () => {
+    expect(
+      resolveReference(address, origin, [...artifacts, card], {
+        extension: 'required',
+        presentation: embeds,
+        extensions: ['.md', '.vue', '.canvas'],
+      }),
+    ).toEqual({ state: 'resolved', artifact: card, presentation: 'preview' })
+  })
+})
+
 describe('a reference that can’t be shown', () => {
   test('[PR-102] [PR-75] a file that isn’t there is not found', () => {
     expect(resolve('../Gone.vue', 'required')).toEqual({

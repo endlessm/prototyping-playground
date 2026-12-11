@@ -13,6 +13,7 @@ import {
   stateName,
 } from '../identity/audit.ts'
 import { fileTypeOf, identityFileTypes } from '../identity/file-types.ts'
+import { namedStatesOn } from '../manifest/build.ts'
 import { studioModules } from './contributors.ts'
 import { NOTHING_CHANGED, Refusal, say, type Flags } from './output.ts'
 import { session } from './permissions.ts'
@@ -30,7 +31,14 @@ export async function identityAudit(
 ) {
   if (args.length)
     throw new Refusal('Usage: yarn studio identity-audit [--json]')
-  const audit = auditIdentities(root, await installedFileTypes(root))
+  const registry = await studioModules(root)
+  const audit = auditIdentities(
+    root,
+    await identityFileTypes(registry.modules),
+    {
+      namedStates: namedStatesOn(registry.config),
+    },
+  )
   const missing = missingNames(audit)
   if (audit.problems.length || missing.length) process.exitCode = 1
   if (flags.json) {

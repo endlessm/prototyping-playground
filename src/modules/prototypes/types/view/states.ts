@@ -146,9 +146,15 @@ export function stateDeclarations(source: string) {
 /**
  * What the build reports for a view's states: unreadable and repeated
  * titles, and comments that name no state, which is what renaming a title in
- * code but not in its comment leaves behind.
+ * code but not in its comment leaves behind. Nothing while named states are
+ * turned off.
  */
-export function check(source: string): string[] {
+export function check(
+  source: string,
+  context?: { namedStates?: boolean },
+): string[] {
+  // Turned off, states are never read, so their declarations can't break.
+  if (context?.namedStates === false) return []
   const { titles, problems } = declaredStates(source)
   for (const declared of stateDeclarations(source))
     if (!titles.includes(declared.title))

@@ -8,7 +8,12 @@ import {
 import { readContributors } from '../contributors/profiles.ts'
 import { adminProblems } from '../contributors/roles.ts'
 import { loadSystems } from '../systems/registry.ts'
-import { buildManifest, directories, treeFiles } from '../manifest/build.ts'
+import {
+  buildManifest,
+  directories,
+  namedStatesOn,
+  treeFiles,
+} from '../manifest/build.ts'
 import { identityFileTypes } from '../identity/file-types.ts'
 import { moduleChecks } from './module-checks.ts'
 
@@ -126,6 +131,7 @@ export async function studioProblems(root: string): Promise<string[]> {
       root,
       systems: systems.systems,
       fileTypes: types,
+      namedStates: namedStatesOn(config),
     })
     problems.push(...built.problems)
     for (const prototype of built.manifest.prototypes) {
