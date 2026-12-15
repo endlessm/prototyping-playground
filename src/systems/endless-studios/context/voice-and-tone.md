@@ -33,6 +33,7 @@ For new copy: on an existing screen, match the neighbouring strings of the same 
 
 - **Game, not project.** The `project` key reads "Game". 111 strings say "game"; 22 still say "project", 13 of them on dev screens ("Project Repository"). Keep "project" for its general sense and skill names ([Skills and recognition](skills-and-recognition.md)).
 - **Cohort** appears in 43 strings, 6 of them on the learner's Quizzes page. Keep it out of new learner-facing copy; [Programs](programs.md) has the research and the words to use instead.
+- **Product and game names** keep the spelling in the Words table of [Threadbare](threadbare.md), capitals inside the word included. The ones a view writes most, as the public site and the Partner Toolkit spell them: Backstitch (not BackStitch), StoryQuest and StoryQuests, LoreQuest, PatchWorkShop, and "Threadbare Tailor tools" for the family of tools. The public site calls the platform "the Workshop" ([Platform model](platform-model.md), "Words"). A name keeps its capitals in sentence case too.
 
 ## Spanish
 
