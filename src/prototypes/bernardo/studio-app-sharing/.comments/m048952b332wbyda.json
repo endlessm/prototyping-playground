@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "id": "m048952b332wbyda",
+  "artifact": "ds2zh2nsfxqj2qq3",
+  "artifactTitle": "Comments with Claude",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Ask Claude\"",
+    "at": {
+      "x": 0.4457,
+      "y": 0.8354
+    },
+    "selector": "div:nth-of-type(3) > button",
+    "tag": "button",
+    "path": "._appJoin_cmrbp_1233 > ._floatThread_cmrbp_1062 > ._threadCard_cmrbp_1069 > ._rowStart_cmrbp_451 > ._button_cmrbp_259",
+    "text": "Ask Claude",
+    "box": {
+      "left": 1098,
+      "top": 393,
+      "width": 109,
+      "height": 32,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "fyf0sq8s7sn2d7pg",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "ask claude tme que ser oipcional",
+      "createdAt": "2026-12-11T18:13:20.799Z"
+    }
+  ]
+}

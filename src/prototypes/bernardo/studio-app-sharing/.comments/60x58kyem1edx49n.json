@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "60x58kyem1edx49n",
+  "artifact": "ds2zh2nsfxqj2qq3",
+  "artifactTitle": "Comments with Claude",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Comment 1 by Jo\"",
+    "at": {
+      "x": 0.5577,
+      "y": 0.8846
+    },
+    "selector": "span > button",
+    "tag": "button",
+    "path": "._main_p3gn6_205 > ._stage_p3gn6_245 > ._app_p3gn6_60 > ._pinAnchor_p3gn6_1019 > ._pin_p3gn6_1019",
+    "text": "1",
+    "box": {
+      "left": 829,
+      "top": 212,
+      "width": 26,
+      "height": 26,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T14:20:49.468Z",
+  "messages": [
+    {
+      "id": "mh4vx3wz8mz28zfy",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "quero que o comentario abra numa bolha quando eu clique (do jeito que ja funciona agora). e se eu quiser, posso abrir a aba de comentarios",
+      "createdAt": "2026-12-11T18:01:22.426Z"
+    },
+    {
+      "id": "4dpew8060pc2geek",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done. Clicking a pin now opens its thread in a bubble beside it (to the left when the pin is at the screen's right edge, like Join), and the right column stays on whatever tab it was on; the view now opens on the Claude tab. The bubble has Reply, Ask Claude and Resolve, plus two new buttons: Open in Comments (moves the thread to the Comments tab) and Close. Clicking the pin again also closes it. Claude's replies appear in the bubble too. Changed in Hi-Fi/Comments/Comments with Claude.vue, _hifi/CommentThread.vue, _hifi/HomeScreen.vue and _hifi/hifi.module.css.",
+      "createdAt": "2026-12-11T18:07:19.748Z"
+    }
+  ]
+}

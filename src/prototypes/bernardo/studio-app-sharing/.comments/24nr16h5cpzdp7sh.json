@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "id": "24nr16h5cpzdp7sh",
+  "artifact": "q1xr0kzc26ewn9m0",
+  "artifactTitle": "4 Shared",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Program discovery is sharedVersion 1 · …\"",
+    "at": {
+      "x": 0.2164,
+      "y": 0.4644
+    },
+    "selector": "div:nth-of-type(2) > div:nth-of-type(3)",
+    "tag": "div",
+    "path": "._page_cmrbp_4 > ._window_cmrbp_35 > ._studio_cmrbp_113 > ._main_cmrbp_205 > ._popover_cmrbp_378",
+    "text": "Program discovery is sharedVersion 1 · shared just nowplayground.endless.org/p/program-discovery Copy link This link st…",
+    "box": {
+      "left": 1316,
+      "top": 129,
+      "width": 372,
+      "height": 252,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "vgn3m4d6mang3d39",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Isso é enviado para o github. Tem que ter um link para o PR. Depois que o PR entra no main que o deploy automatico do Railway entra e só depois conseguimos um link. precisamos de uma solução para isso.",
+      "createdAt": "2026-12-11T18:08:03.995Z",
+      "editedAt": "2026-12-11T18:09:47.541Z"
+    },
+    {
+      "id": "we59z6fz1htw34pg",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Reworked as two stages. Share opens a review request (a GitHub PR), so this popover now says 'sent for review' and shows three rows: the review request with Open on GitHub; a Preview link available right away, from Railway's PR environments (a temporary deploy per PR); and the Permanent link, greyed out until the PR is approved and merged and Railway deploys main, with a notice when it works. 3 Sharing and 5 New changes follow the same wording. Proposal: needs PR environments turned on in the Railway project. Changed in Hi-Fi/3 Sharing.vue, 4 Shared.vue, 5 New changes.vue.",
+      "createdAt": "2026-12-15T14:25:56.777Z"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "id": "xfvc2zg910qd1ww4",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"New\"",
+    "at": {
+      "x": 0.4172,
+      "y": 0.5008
+    },
+    "selector": "span:nth-of-type(4) > span:nth-of-type(2)",
+    "tag": "span",
+    "path": "._window_cmrbp_35 > ._studio_cmrbp_113 > ._tree_cmrbp_150 > ._treeItem_cmrbp_183 > ._badge_cmrbp_342",
+    "text": "New",
+    "box": {
+      "left": 744,
+      "top": 181,
+      "width": 39,
+      "height": 20,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T14:39:56.755Z",
+  "messages": [
+    {
+      "id": "spbn8mv0vffms5pz",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Não precisa de texto. Vamos trocar para ícones.",
+      "createdAt": "2026-12-11T18:06:50.030Z"
+    },
+    {
+      "id": "phqgacfzv6dx0tgv",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Swapped the New/Edited text badges for icons: a green plus for new, an amber pencil for edited, with the word kept in the tooltip and for screen readers. New component _hifi/ChangeMark.vue, used in the file tree (_hifi/AppWindow.vue, so every screen) and in the Share and New changes lists.",
+      "createdAt": "2026-12-15T14:25:55.906Z"
+    },
+    {
+      "id": "vaymx7y0cq04ty31",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "só um chip verde ta ótimo",
+      "createdAt": "2026-12-15T14:39:33.513Z"
+    }
+  ]
+}

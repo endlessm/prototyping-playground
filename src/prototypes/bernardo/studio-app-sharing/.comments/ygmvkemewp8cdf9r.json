@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "ygmvkemewp8cdf9r",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"New\"",
+    "at": {
+      "x": 0.75,
+      "y": 0.8342
+    },
+    "selector": "span:nth-of-type(5) > span:nth-of-type(2)",
+    "tag": "span",
+    "path": "._window_lac48_35 > ._studio_lac48_113 > ._tree_lac48_150 > ._treeItem_lac48_183 > ._changeMark_lac48_1264",
+    "text": "New",
+    "box": {
+      "left": 765,
+      "top": 213,
+      "width": 18,
+      "height": 18,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T14:41:37.674Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T14:40:13.497Z"
+  },
+  "messages": [
+    {
+      "id": "kmsq0bk9sdxn5npt",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Só um chip ao invés de um ícone",
+      "createdAt": "2026-12-15T14:40:13.497Z"
+    },
+    {
+      "id": "7sbkkevnat7zm15e",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/ChangeMark.vue and hifi.module.css: the mark is now a text chip (\"New\" green, \"Edited\" amber) instead of an icon, everywhere it shows (file tree, Share, New changes).",
+      "createdAt": "2026-12-15T14:41:05.796Z"
+    }
+  ]
+}

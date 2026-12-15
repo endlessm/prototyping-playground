@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "tnycjwrk0gw7v7bk",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Who can open it Anyone at Endless with …\"",
+    "at": {
+      "x": 0.4926,
+      "y": 0.3909
+    },
+    "selector": "div:nth-of-type(4)",
+    "tag": "div",
+    "path": "._window_cmrbp_35 > ._studio_cmrbp_113 > ._main_cmrbp_205 > ._popover_cmrbp_378 > ._section_cmrbp_405",
+    "text": "Who can open it Anyone at Endless with the link",
+    "box": {
+      "left": 1333,
+      "top": 464,
+      "width": 338,
+      "height": 61,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "a2hyhm7ka48q3rzk",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Não precisa disso.",
+      "createdAt": "2026-12-11T18:06:29.288Z"
+    },
+    {
+      "id": "jvm0ak5ck2wav77j",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed 'Who can open it' from the Share popover (Hi-Fi/2 Share.vue).",
+      "createdAt": "2026-12-15T14:25:55.568Z"
+    }
+  ]
+}

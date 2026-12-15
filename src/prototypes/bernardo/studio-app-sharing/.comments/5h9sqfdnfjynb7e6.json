@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "5h9sqfdnfjynb7e6",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"New\"",
+    "at": {
+      "x": 0.7951,
+      "y": 0.2786
+    },
+    "selector": "span:nth-of-type(5) > span:nth-of-type(2)",
+    "tag": "span",
+    "path": "._window_1060i_35 > ._studio_1060i_113 > ._tree_1060i_150 > ._treeItem_1060i_183 > ._changeMark_1060i_1264",
+    "text": "New",
+    "box": {
+      "left": 746,
+      "top": 213,
+      "width": 37,
+      "height": 18,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T14:44:13.140Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T14:41:58.595Z"
+  },
+  "messages": [
+    {
+      "id": "dkf0nq9wq9akxv9g",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "O componente UChip. uma bolinha pequena verde.",
+      "createdAt": "2026-12-15T14:41:58.595Z"
+    },
+    {
+      "id": "6df9744d41d9sgw5",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/ChangeMark.vue and hifi.module.css: the mark is now a small 8px dot like UChip, green for new and amber for edited, with the word kept in the tooltip and for screen readers. Applies in the file tree, Share and New changes.",
+      "createdAt": "2026-12-15T14:42:27.633Z"
+    }
+  ]
+}
