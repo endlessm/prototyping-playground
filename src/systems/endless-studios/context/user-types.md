@@ -8,7 +8,7 @@ Version 1.1 · 21 October 2026 · Owner: Bernardo · Source canvas: Endless Acce
 
 ## About this document
 
-In October 2026, ten people across Endless Access described eight user types in four fields: why they show up, needs, pain points, motivations (42 answers, two proposed missing types). This document merges those answers with the user interviews and transcripts, the team's own specifications and the Educator Research 2026 desk research, one section per type, in the same four fields. It then writes each type's jobs to be done, shows where the jobs overlap, and lists the shared jobs case by case.
+In October 2026, ten people across Endless Access described eight user types in four fields: why they show up, needs, pain points, motivations (42 answers, two proposed missing types). This document merges those answers with the user interviews and transcripts, the team's own specifications and the Educator Research 2026 desk research, one section per type, in the same four fields. It then writes each type's jobs to be done, shows where the jobs overlap, and lists the shared jobs case by case. Program debriefs, a 2024 partner-request sheet and the 2025 Impact Report add what happened when programs ran, tagged `Field`.
 
 ### How to read the tags
 
@@ -20,8 +20,9 @@ Every point carries its origins, so a reader can tell a hypothesis from evidence
 | `Voice` | A user said it: learner interviews and transcripts, educator usability sessions, the KIPP teacher interview. |
 | `Docs` | A team document (onboarding specs, Educators Profiles, Partner Types, meeting notes, vault research syntheses), a partner report or measured program data. |
 | `Desk` | Secondary research: Educator Research 2026, Findings by Educator Context. |
+| `Field: <source>` | What happened when a program ran: a program debrief, the 2024 partner-request sheet or the 2025 Impact Report. The tag names the source by its short title; its full title and date are under Sources. |
 
-Team or Desk alone is a hypothesis. Docs makes it partial. Voice makes it evidence. The intake was written by colleagues in the user's voice, so on its own it is a team view, not user research; its value is where answers converge and where they agree with what users said and what the documents record.
+Team or Desk alone is a hypothesis. Docs or Field makes it partial. Voice makes it evidence. The intake was written by colleagues in the user's voice, so on its own it is a team view, not user research; its value is where answers converge and where they agree with what users said and what the documents record.
 
 ### Confidence levels
 
@@ -56,7 +57,7 @@ User types group people by how they arrive: club, school, job, mandate, partner.
 
 Through an after-school club, a summer camp, a youth centre or an open cohort. Brought by a partner, the account is institution-linked but works like a personal one; found alone, it is an Independent Learner account.
 
-**Where the evidence comes from.** Team view agrees with field observations and the onboarding specs. No learner under 18 has been interviewed; the three student interview recordings from October are not transcribed yet.
+**Where the evidence comes from.** Team view agrees with field observations and the onboarding specs. No learner under 18 has been interviewed; the three student interview recordings from October are not transcribed yet. Debriefs from out-of-school programs (Black Girls Code, the SMASH summer camps, Urban Arts, the Glasswing pre-pilot) add what happened in their sessions.
 
 #### Why they show up
 - Likes games and wants to make one, not only play them. `Team ×5`
@@ -74,16 +75,21 @@ Through an after-school club, a summer camp, a youth centre or an open cohort. B
 
 #### Pain points
 - Real code and the tools are hard at the start; game problems have many steps; it is a lot at once. `Team ×3, Docs`
+  - At the SMASH summer camps, two weeks of Core: Godot: "Godot was difficult within a 2 week span" and "Not enough time". `Field: SMASH Debrief`
 - Devices and access: a slow laptop, a phone at home when the game needs a keyboard, data that runs out, a PC that cannot run Endstar. Work happens only at the centre. `Team ×4, Docs`
+  - At the SMASH camps one learner on a Chromebook "couldn't really do much" and wished she had known ahead of time, to bring a different computer. `Field: SMASH Debrief`
 - The first 10 to 15 minutes go to installing Godot or hunting an access code read aloud instead of shown on screen. `Docs`
+  - In Black Girls Code's virtual Explore: Threadbare course and workshops the access code "was hard to find (specifically on mobile)", learners struggled to post work and download, and there was "No in-game tutorial or control explanation". `Field: BGC Debrief (Feb 2026)`
 - Miss a session and lose the thread. The home checklist in the onboarding spec exists so a returning learner has not "lost the thread". `Team ×2, Docs`
 - Fear of mistakes, low frustration tolerance, low confidence. `Team ×2, Docs`
+  - In the Glasswing pre-pilot, an open call at a youth fablab (average age 18), when learners hit a blocker "they froze" and did not speak up; three college-student volunteers stepped in. `Field: Glasswing (1) Debrief`
 - Consent before participation: a minor who joins an Endless-run open cohort or workshop alone meets the parental-consent gate at join, not only at publish. `Team ×1, Docs`
 - Transport to the venue; limited scheduling. `Team ×2`
 - The AI helper does not understand what they are trying to do. `Team ×1`
 
 #### Motivations
 - The moment the game works, and watching other people play it. `Team ×4, Docs`
+  - At Urban Arts, "Students loved playing each others' games." `Field: Urban Arts`
 - A mentor who helps fast, checks in and remembers what they are building. `Team ×4, Docs`
 - Friends, peers and their validation. Food at the event. `Team ×3`
 - Small wins and scaffolding that guides the journey. `Team ×1, Docs`
@@ -125,7 +131,7 @@ Format: When [situation/context], I want to [motivation/action], so I can [expec
 
 Because the teacher or school runs the program. Usually an NDPA-restricted account the institution owns: no self-registration, no platform terms, no age check; today it can enrol only in Explore: Threadbare.
 
-**Where the evidence comes from.** Team view agrees with partner-site observations and the onboarding specs. No learner under 18 has been interviewed.
+**Where the evidence comes from.** Team view agrees with partner-site observations and the onboarding specs. No learner under 18 has been interviewed. Debriefs add what happened in Jordan's schools, where partner instructors taught Core: Godot, and in Ánima's technical high-school cohort.
 
 #### Why they show up
 - They have to. It is on the timetable, often graded; they did not choose it. The institution provisions the account. `Team ×6, Docs`
@@ -148,11 +154,15 @@ Because the teacher or school runs the program. Usually an NDPA-restricted accou
 - School, work and family compete with session time: the most cited reason for missing sessions across partner cohorts. `Docs`
 - One teacher for 25 to 30 students; a loud room; help is scarce. `Team ×2`
 - Not enough class time to learn the creator tools. `Team ×2, Docs`
+  - In Jordan's 2025 Core: Godot cohorts, "The Git session was a major struggle for many students across multiple cohorts", and the experience gap between students was wide. `Field: Jordan 2025 Debrief`
+  - At Ánima's technical high school (ages 15 to 19), the partner found the scope must fit in-class time and the difficulty too high. Across Ánima's cohorts no work was allowed outside class hours and sessions were not recorded, so absent students missed content they could not easily recover. `Field: Ánima (2) Debrief Report`
+- Materials in English: in Jordan "Many students were more comfortable speaking only in Arabic, but the materials were in English", and classes went slower; Ánima's students said "The videos weren't in spanish and made it hard to follow." `Field: Jordan 2025 Debrief, Ánima (2) Debrief Report`
 - Endstar path: too much content on the platform, the download is hard to find, Endless and Endstar names are mixed, the launcher is an extra step, the wiki lives elsewhere, error messages are cryptic. `Team ×1`
 - Feedback on their work goes unseen because notifications are off or easy to miss. A partner warned that teenagers treat platforms like this as homework. `Docs`
 
 #### Motivations
 - Making something that is theirs; a feeling of progression. `Team ×4, Docs`
+  - In Jordan, high-school girls "were very invested", and girls at one high school were motivated in scripting, not only game design. `Field: Jordan 2025 Debrief`
 - Playtesting and building with friends, in teams. `Team ×3, Docs`
 - Presenting: a pitch, a class showcase, a competition judged by real people. `Team ×2`
 - An encouraging teacher, feedback, and help when stuck. `Team ×2, Docs`
@@ -195,7 +205,7 @@ Format: When [situation/context], I want to [motivation/action], so I can [expec
 
 Joining alongside studies or a job, by choice or for course credit. Many are not computing students: business, marketing, industrial and biomedical engineering.
 
-**Where the evidence comes from.** Fourteen or more UTP learner interviews (GameLab 4.0 and 5), thirteen GameLab Peru alumni and spotlight transcripts and one Lore Jam graduate. Team view matches them closely. One institution, mostly engineering students.
+**Where the evidence comes from.** Fourteen or more UTP learner interviews (GameLab 4.0 and 5), thirteen GameLab Peru alumni and spotlight transcripts and one Lore Jam graduate. Team view matches them closely. One institution, mostly engineering students. Debriefs add enrolment, attendance and completion from UTP's GameLab 4.0 and 5.0 and More: Threadbare cohorts, Ánima's virtual cohort and Maliyo's self-guided Core: Godot, with learners in six African countries.
 
 #### Why they show up
 - Try the field and find out if a career in games or tech is for them; widen professional options. `Team ×6, Voice`
@@ -210,15 +220,22 @@ Joining alongside studies or a job, by choice or for course credit. Many are not
 - A portfolio piece and a credential to show an employer or put on LinkedIn. `Team ×4, Voice`
 - See the path: what comes next, which career fits. Alumni ask for a second course or a way to finish the game; self-guided programs are still "coming soon". `Team ×2, Voice, Docs`
 - Know Threadbare's limits before designing: no custom menus, family-friendly content rules, free-licence assets only. Teams were recalled after delivery to swap assets. `Voice`
+  - In GameLab 5.0 "Students felt that the promoted experience ("make your own game") did not match what they received": they contributed to an existing game. `Field: GameLab 5.0 Debrief`
 - A playable prototype early; mentors ask for one before approving a new mechanic. `Voice`
 - Finish together with a team. `Voice`
+  - Not always: in More: Threadbare (CGM 2.0) "Many learners preferred to work alone than collaboratively"; More: Threadbare 4.0 let learners pick open issues alone or in pairs. `Field: More: Threadbare (CGM 2.0), More: Threadbare 4.0 Debrief`
+- Live teaching, not only self-guided material: Maliyo's self-guided Core: Godot learners asked for live sessions and Q&A, some finding the content "mostly pdf materials" and saying the course "doesn't really show you how to use Godot and GDScript". `Field: Maliyo 2025 Debrief`
 - Quick sign-up and a clear view of what is on offer before committing. `Team ×1`
 
 #### Pain points
 - Time. Work, studies, caretaking. If stuck, this drops down the priority list. `Team ×6, Voice`
+  - Attendance falls when the course carries no credit. In More: Threadbare 4.0, attendance was 81% of the 57 enrolled in session 2, then 44% to 53% from session 6: "Learners juggle work and classes, and the course is not for credit." 42 of the 57 took part and 24 earned the certificate. In More: Threadbare (CGM 2.0), a "Non-credit bearing course so facilitators don't have leverage" to require cameras or speaking, and "Some students joined for one session and never came back". `Field: More: Threadbare 4.0 Debrief, More: Threadbare (CGM 2.0)`
+  - Virtual evening cohorts lose most starters: Ánima's virtual cohort (ages 22 to 30) ended with 14 learners of 46 who started; its in-person technical high-school cohort ended with 49 of 53. `Field: Ánima (2) Debrief Report`
 - Creator tools are hard; Git is the top breaking point in interviews, and it breaks the project, not only the person: "rompí todos los códigos". `Team ×2, Voice`
+  - In GameLab 4.0, "PRs to forks confused nearly all participants". In More: Threadbare 4.0, with mentors and classmates helping, the GitHub self-rating rose from 6.6 to 9.1 (22 pre and 31 post responses; the debrief calls the change indicative because the two questions differ). `Field: GameLab 4.0 Debrief, More: Threadbare 4.0 Debrief`
 - Language: materials, Git guides and instructions in English only; learners translate as they go. `Team ×1, Voice`
 - No computer at home; joining from a phone means missing activities. `Team ×2, Voice`
+  - In Maliyo's programs, with learners in South Africa, Kenya, Nigeria, Ghana, Madagascar and Tunisia: "Electricity Shortage/Poor internet", device problems and "Juggling between work/school and the bootcamp". `Field: Maliyo 2025 Debrief`
 - Not sure the credential is recognised outside the program. In the transcripts no learner mentions the certificate; recognition came through a job interview, a paid internship and the credits. `Team ×1, Voice`
 - Little visible progress for the little time invested; "I didn't know what I didn't know". `Team ×1, Voice`
 - The team goes quiet around week two; five become two; teams move from Discord to WhatsApp to talk at all. A late joiner from a broken link feared not knowing where the group was. `Voice`
@@ -227,9 +244,11 @@ Joining alongside studies or a job, by choice or for course credit. Many are not
 #### Motivations
 - Mentors and the team: the top motivator in interviews (92.9%). `Team ×3, Voice`
 - Certificates and credit for the portfolio, LinkedIn or academic credit; sharing success on social media. `Team ×4, Voice`
+  - In GameLab 5.0, 116 of 202 final learners (250 at the start) completed the requirements for the certificate of completion and the ASU microcredential, and learners posted about enrolment and completion on LinkedIn. The 2025 Impact Report counts 233 microcredentials awarded in 2025, in the pilot through the UTP cohort. `Field: GameLab 5.0 Debrief, Impact Report 2025`
 - Shipping something real and seeing it played: at the closing event, and by children in New York playing a quest in Spanish. `Team ×2, Voice`
 - Their name in the credits of a real game. `Voice`
 - A clear line from learning to a job: a paid internship nobody expected, a first tech job, alumni returning as mentors. `Team ×2, Voice`
+  - More: Threadbare 4.0 counted 9 possible mentors-in-training among its learners; one was already a paid coding mentor in GameLab 7.0. `Field: More: Threadbare 4.0 Debrief`
 - Seeing their skills progress; small meaningful tasks finished; swapping roles with teammates. `Team ×2, Voice`
 
 #### Jobs to be done
@@ -267,7 +286,7 @@ Format: When [situation/context], I want to [motivation/action], so I can [expec
 
 Choosing to bring Endless into a class, elective or club, through a partner network or after finding it online. In the US and Canada, usually an experienced teacher new to computer science.
 
-**Where the evidence comes from.** Thin but firsthand: five website usability sessions with educators (Jan–Feb 2026, not yet users) and one interview with a KIPP teacher who runs Endless programs.
+**Where the evidence comes from.** Thin but firsthand: five website usability sessions with educators (Jan–Feb 2026, not yet users) and one interview with a KIPP teacher who runs Endless programs. The Donors Choose debrief adds scale: 896 educators completed Explore: Threadbare (Art) with their students, 23,383 learners aged 13 to 18, from August 2025 to March 2026. Its strengths and challenges are an AI-generated summary of 896 responses, so read them as leads, not quotes.
 
 #### Why they show up
 - Game making engages learners better than most material; it is multidisciplinary and gives students a new way to express what they know, even in Literature. `Team ×4, Voice, Docs`
@@ -282,6 +301,7 @@ Choosing to bring Endless into a class, elective or club, through a partner netw
 - See one lesson before creating an account. All five usability participants stopped at sign-up: "Let me see one lesson before I sign up." `Voice`
 - Plain device and tool facts on the page: "runs on Chromebooks, yes or no", which Godot version, whether Discord can be skipped, whether Threadbare is finished or pre-alpha. `Voice`
 - Units that fit a period or two; cross-curricular hooks (writing students do dialogue, design students do assets); a "Not a CS teacher? Start here" entry. `Voice, Desk`
+  - The Donors Choose summary asks for pacing and lesson length that fit classroom schedules, step-by-step videos, clearer coding instruction, and content both easier for beginners and harder for advanced learners. Teachers rated their satisfaction teaching the course 7.6 out of 10 and its difficulty 5 out of 10. `Field: Donors Choose Debrief`
 - Predictable pull-request review turnaround inside a 16-week semester. `Voice`
 - Help teaching AI: 81% of US CS teachers think AI belongs in the course, 42% feel equipped. `Desk`
 - Give students more opportunities: a new field, technical skills, programming taught in an engaging way; a real audience beyond the classroom. `Team ×3`
@@ -290,6 +310,7 @@ Choosing to bring Endless into a class, elective or club, through a partner netw
 - Approval: district privacy reviews, DPAs, software whitelisting, blocked tools, Chromebooks that cannot run everything. "The district privacy person was in my inbox three days later." `Team ×3, Voice, Desk`
 - Own lack of game-design confidence; needs extra help. "Me not being a coder." `Team ×2, Voice, Desk`
 - Age floors exclude middle school: Explore 13+, Core 15+. "It's the one I want most and it's the one I can't use." `Voice`
+  - Programs run with younger learners anyway: Black Girls Code's Explore: Threadbare course and workshops served ages 10 to 18, and 24 of the 41 initial VRmont Cup competitors were of middle-school age, with every final team in the Explore branch. `Field: BGC Debrief (Feb 2026), VRmont Cup Debrief`
 - Credential rules differ by page: "There's like three versions?" Skills and achievements are "coming soon" on the platform. `Voice`
 - The platform speaks to a learner, not a teacher: no educator role at sign-up, "My Programs", an access code lost if they leave the flow, an educator space showing "0 Facilitators". Educators cannot create cohorts. `Docs`
 - Endstar: technical issues, few guides, a separate old-looking wiki, school-managed PCs that do not update, no in-app release warning. `Team ×1`
@@ -337,12 +358,13 @@ Format: When [situation/context], I want to [motivation/action], so I can [expec
 
 Teaching Endless within the timetable because a ministry, district or school decided the curriculum. UAE, Saudi Arabia, Jordan and Mexico are the documented cases.
 
-**Where the evidence comes from.** Team view plus the Jordan partner report and desk research. No teacher in this situation has been interviewed; the desk research found no Saudi teacher voices either.
+**Where the evidence comes from.** Team view plus the Jordan partner report and desk research. No teacher in this situation has been interviewed; the desk research found no Saudi teacher voices either. The Jordan 2025 Debrief shows that in Jordan's 2025 Core: Godot program, Endless trained the delivery partner and the partner sent its own instructors into schools, so it describes partner instructors, not school teachers delivering a mandate.
 
 #### Why they show up
 - Assigned. The school, district or ministry committed to the program, or the national curriculum now asks for digital skills; leadership expects results. `Team ×5, Docs, Desk`
 - AI is now compulsory: the UAE from 2025–26, taught within existing hours by designated teachers; Saudi Arabia from 2025–26; Jordan's digital-skills curriculum for grades 1 to 12. `Desk`
 - Mexico's Nueva Escuela Mexicana mandates project-based learning, the closest fit to game making. `Desk`
+- Education departments ask for it through partners: the 2024 partner-request sheet lists El Salvador's and Honduras's departments of education (Honduras with a literacy and math theme) and the Seychelles, with its minister of education as a contact, as upcoming or potential partners requesting partner training and support for Core: MakeCode. `Field: Educator Types & Program Requests`
 - Wants to do it well even without having chosen it. `Team ×2`
 
 #### Needs
@@ -402,10 +424,11 @@ Format: When [situation/context], I want to [motivation/action], so I can [expec
 
 Delivering or running a program for a partner organization, paid or as a volunteer; program leaders also create, staff and oversee its cohorts. Includes librarians, museum staff and after-school coordinators.
 
-**Where the evidence comes from.** Team view, instructor feedback from the UTP and train-the-trainer pilots, one after-school director in the usability sessions, and the Jordan partner report. The type bundles two people: the one in the room and the one who sets up cohorts.
+**Where the evidence comes from.** Team view, instructor feedback from the UTP and train-the-trainer pilots, one after-school director in the usability sessions, and the Jordan partner report. The type bundles two people: the one in the room and the one who sets up cohorts. Debriefs add partner and facilitator feedback from Black Girls Code, the SMASH camps, Urban Arts, Glasswing, Ánima, Maliyo and Jordan's delivery partner, and a 2024 sheet records what partners asked for.
 
 #### Why they show up
 - The organization partnered with Endless; they run the sessions or manage delivery, often for a group they did not recruit or vet. `Team ×3, Docs`
+  - What partners asked for in 2024: training and support for partner-delivered Core: MakeCode and Core: Godot, summer camps, curriculum and platform collaborations and Collaborative Game Making. Their contacts were program directors, program staff, classroom teachers and administrators. `Field: Educator Types & Program Requests`
 - Paid to do it, and enjoys it. Instructor pay is documented for Jordan, where the partner grew its team from 6 to 16 by hiring its own top graduates. `Team ×2, Docs`
 - Parents choose after-school programs for STEM: 65% picked on STEM or CS; CS reaches 70% of rural programs against 88% urban. `Desk`
 - The curriculum matches the organization's goals. `Team ×1`
@@ -415,22 +438,32 @@ Delivering or running a program for a partner organization, paid or as a volunte
 - Standalone one-hour sessions for drop-in attendance: "If it's session one, two, three, in order, I lose them by week three." `Voice`
 - Results and stories for the organization and its funders: proof of participation, skills and achievements. "That's how I get the next grant." `Team ×3, Voice, Docs`
 - Self-serve facilitator training online; live trainings are being requested because it does not exist. Trainers want to see the curriculum before the session and a GitHub express course at the start. `Docs`
+  - Partners asked for the same after their programs: an instructor-only training "to allow time to ask more questions" and a tips, FAQ and troubleshooting page (Black Girls Code); facilitator profiles, "recorded + live training for reinforcement, and a quiz" (Ánima); more internal training for instructors new to Godot, with an "everyone is learning together" approach (Urban Arts). At the SMASH camps facilitators said training left too little time to cover the material, troubleshooting was hard and deliverables were unclear; overall training satisfaction was 8.7 out of 10. `Field: BGC Debrief (Feb 2026), Ánima (2) Debrief Report, Urban Arts, SMASH Debrief`
 - Clear account rules: "Who needs accounts. Me, volunteers, kids. And kids under thirteen." And a phone number: "Fifteen minutes with a real person." `Voice`
 - Set up cohorts quickly; keep attendance and completion high; hold the cohort's attention for an hour and get students talking. `Team ×2, Docs`
 
 #### Pain points
 - Rosters that do not match the account setup; no view of who is progressing or stuck; relying on Endless for every change. Partners report posting confusion directly. `Team ×1, Docs`
+  - In GameLab 4.0 and 5.0 contributions "were difficult to track"; Engagement Agents and instructors tracked each one by hand to award certificates. In More: Threadbare 4.0 many learners did not update the tracking sheet and some issues were reassigned after weeks without news. `Field: GameLab 4.0 Debrief, GameLab 5.0 Debrief, More: Threadbare 4.0 Debrief`
 - Learners on phones and shared devices; Threadbare does not run on touchscreens. "My kids are on phones. Our lab has eight working computers." `Team ×1, Voice, Docs`
+  - Devices decide the tool: in the 2024 partner-request sheet one program used MakeCode "because of iPads", and a program for 40 learners under 13 with no internet ran Scratch offline on laptops, in Haitian Creole. `Field: Educator Types & Program Requests`
+- Materials in English that the instructor has to translate: in Jordan, "Instructors needed to translate program materials and English videos, which slowed the pace of classes." Partner instructors there also found the Git session hard to teach: the concept against how to navigate GitHub. `Field: Jordan 2025 Debrief`
 - Shy students who will not talk to peers or mentors; "awkward silences" and rapport-building named by UTP instructors. `Team ×1, Docs`
 - Under-13s in the group and no staff to split it; Discord: "If a parent asks me who their kid's talking to on there, I need a real answer." `Voice`
 - Little prep time; mentor expectations per session unclear; too many surveys; students taking the program during their classes. `Team ×2, Docs`
+  - Survey load: in the Glasswing pre-pilot "Too many surveys - were a blocker (each on ramp has a pre and post)... they did none"; in Maliyo's programs "Very few participants filled out the required surveys so this data is quite skewed." `Field: Glasswing (1) Debrief, Maliyo 2025 Debrief`
+  - Long days and other school work: in Jordan one cohort had 5-hour classes, students balanced the program with other school projects and instructors needed more time to finish the scheduled sessions. `Field: Jordan 2025 Debrief`
+- Attendance that the program cannot require: Ánima's pre-pilot, optional and at the end of the school year, drew 3 of 10 expected students; in its next cohorts low attendance meant a task assigned to an absent learner had to be given to others. `Field: Ánima (1) Debrief Report, Ánima (2) Debrief Report`
 - Not knowing who to ask when something breaks mid-session; learning new platforms all the time. Support through WhatsApp and voice notes works better than helplines. `Team ×1, Desk`
 - Staffing: not enough educators to train; one STEM coordinator rotating across sites; technology depends on funding. Running the model without Endless support produced declines in one pilot. `Team ×1, Docs, Desk`
+  - Extra hands for a harder bar: Glasswing's pre-pilot recruited three college-student volunteers because the content felt more complex than its usual programs, and its teachers added explanations on Godot, software basics and coding. `Field: Glasswing (1) Debrief`
 
 #### Motivations
 - How happy learners are at the end; the moments something clicks; learner stories. "Once I tell them we're making a video game, there's no going back." `Team ×3, Voice, Docs`
 - Showcases and closing events where families and the community see what was built. `Team ×2, Docs`
 - Clear evidence for leadership; training that lets them run cohorts themselves next year. Teaching confidence rose 26 to 32% after train-the-trainer sessions. `Team ×1, Docs`
+  - A curriculum they can pick up: Black Girls Code instructors said content was clear, they felt prepared and fully comfortable with the tools, and the partner noted instructors "were able to join one and then pick up"; Jordan's partner instructors had "a positive and rewarding first-time teaching experience" and wanted to teach more cohorts. `Field: BGC Debrief (Feb 2026), Jordan 2025 Debrief`
+  - Longer sessions: in Ánima's pre-pilot, 3-hour sessions "resulted in a more relaxed atmosphere and more back-and-forth feedback" between instructors, mentors and students. `Field: Ánima (1) Debrief Report`
 - Graduates mentoring the next cohort; the jam's winning team mentoring throughout. `Docs`
 - A trainer or a WhatsApp group to lean on. `Team ×1, Desk`
 
@@ -471,13 +504,15 @@ Format: When [situation/context], I want to [motivation/action], so I can [expec
 
 Guiding learners with no school or partner involved, often after finding the platform on social media. Two sub-groups: homeschool parents of 13+ learners, and enthusiasts or contributors who become mentors.
 
-**Where the evidence comes from.** Three answers, the Educators Profiles doc and desk research. No firsthand voice. Treat as a research brief.
+**Where the evidence comes from.** Three answers, the Educators Profiles doc and desk research. No firsthand voice. Treat as a research brief. The VRmont Cup debrief gives the first field count of homeschool families; nobody in this role has been interviewed.
 
 #### Why they show up
 - Found the programs on social media, YouTube, Discord or parent groups; the materials were free to take. `Team ×2, Docs, Desk`
+  - At the VRmont Cup, word of mouth, including sibling and family referrals, was the top awareness channel at 46% of 37 Micro-Convention responses, ahead of the competition's webpage at 30%. `Field: VRmont Cup Debrief`
 - Wants quality free material for their own kids or the young people they mentor; likes that it teaches making, not only playing. `Team ×2`
 - Often arrives wanting to learn or explore for themselves first, then becomes a mentor. `Docs, Desk`
 - Homeschooling is large and growing: 3 to 3.7 million US learners, about 6%, growing around 5% a year; 88% assemble their own mix of resources. `Desk`
+  - Homeschool families turn up in open programs: in the VRmont Cup, recruited through schools, libraries and afterschool programs across Vermont, homeschool families were the largest single "school" cohort, 10 of 41 registrants. `Field: VRmont Cup Debrief`
 
 #### Needs
 - Something structured enough to follow week to week without a school behind them, that lets a parent stay a few weeks ahead of the learner. `Team ×1, Desk`
@@ -543,9 +578,11 @@ Signing with Endless and overseeing programs across several schools or sites, wa
 - Something that scales or can be replicated elsewhere, and keeps running without Endless: "the knowledge planted this year will continue to grow without us". `Team ×1, Docs`
 - Visible patronage and prestige: a minister's name on the event, institutional differentiation. `Docs`
 - Credentials that are not seat time: tied to artifacts, mentor confirmation and shipped contributions. `Docs`
+- A clear picture of what Endless aims for in their community: the VRmont Cup partner asked for "a clearer picture of Endless' end objective for their programming in rural communities such as ours". `Field: VRmont Cup Debrief`
 
 #### Pain points
 - Data that mixes platform usage with attainment; missing attendance and skills data; no clear picture until the end. Pilot evidence is uneven: post-surveys missing or smaller than pre-surveys, wording changed between years. `Team ×2, Docs`
+  - The same in the debriefs: Maliyo's survey data is "quite skewed" by few responses; More: Threadbare 4.0 drew 22 pre and 31 post responses from 57 enrolled, with different questions before and after; the VRmont Cup survey table repeats the Debrief Template's placeholder figures, and the Urban Arts table repeats its percentage changes. `Field: Maliyo 2025 Debrief, More: Threadbare 4.0 Debrief, VRmont Cup Debrief, Urban Arts`
 - Reports in a different vocabulary from theirs: the partner writes "governances" and "project creation rate"; Endless writes Model A/D, Explore/Core and four skill measures. `Team ×1, Docs`
 - Data residency (UAE), who owns student marks, integration with platforms they already run, overlap with existing curricula. `Team ×1, Docs`
 - Features marked "coming soon" when they are needed now. `Team ×1, Docs`
@@ -554,6 +591,7 @@ Signing with Endless and overseeing programs across several schools or sites, wa
 
 #### Motivations
 - Independent evaluation evidence; completion and attainment targets met, or beaten: 1,500 planned, 1,548 reached; 2 governorates became 10. `Team ×1, Docs`
+  - A season told as a funnel: the VRmont Cup debrief reports 239 schools, libraries and afterschool programs contacted, 58 registrations, 41 initial competitors, 27 still active, 10 teams and 7 games judged, and 63 visitors at the closing Micro-Convention. The 2025 Impact Report counts 20,000+ learners reached across 11 countries in 2025. `Field: VRmont Cup Debrief, Impact Report 2025`
 - Student work, stories and footage to use with their own audiences; a talent pipeline they can show, like graduates hired as instructors or interns. `Team ×2, Docs`
 - Local ecosystems that work, with funders, mentors and industry together. "If you can make it work here, you can make it work elsewhere." `Team ×1`
 - A philosophical fit: "a partner whose philosophy and approach are so similar to our perspective". `Docs`
@@ -601,7 +639,7 @@ Counted by how many of the eight types raised the theme in the intake, and check
 | Progress visibility | 5 of 8 | Learners want to see progress; educators want to see who is stuck; buyers want attainment by site. | Agrees. Educators track attendance and progress by hand; partners report posting confusion directly. |
 | Approval and compliance | 4 of 8 | Whitelisting, privacy reviews, consent for minors, under-13 rules, data residency. Raised by every adult role. | Agrees. DPAs required in five US states and expected elsewhere; the Godot project cannot sign one; consent fires at the cohort boundary. |
 | Preview before sign-up | 0 of 8 | Not raised in the intake. | New. All five usability participants stopped at sign-up and asked to see a lesson first; the team is split on allowing it. |
-| Age floor vs. real classrooms | 0 of 8 | Not raised as such; under-13 came up twice as a workaround. | New. Programs are 13+ and 15+, yet two of five usability participants teach 10- to 12-year-olds and an Endstar plan targets middle schools. |
+| Age floor vs. real classrooms | 0 of 8 | Not raised as such; under-13 came up twice as a workaround. | New. Programs are 13+ and 15+, yet two of five usability participants teach 10- to 12-year-olds and an Endstar plan targets middle schools. Black Girls Code served ages 10 to 18, and 24 of 41 VRmont Cup competitors were of middle-school age. |
 | Language | 3 of 8 | Spanish or local-language materials, for adult learners and mandate teachers. | Agrees. Learners translate English instructions live; Arabic and educator-facing Spanish material is scarce. |
 | Content safety for young learners | 3 of 8 | Offensive user-made content, NPCs that attack by default, "is this safe for my kids?" | Partly new. Educators ask who can contact learners and what they can reach; the onboarding specs cover consent and visibility, not content. |
 | Endless and Endstar confusion | 2 of 8 | Two names, a launcher step, a wiki on another site, cryptic errors, silent updates. | New. No other document mentions it; everything else is written around Threadbare and Godot. |
@@ -609,6 +647,8 @@ Counted by how many of the eight types raised the theme in the intake, and check
 ### Safeguarding
 
 Five themes touch minors: content safety, approval and compliance, the age floor, the consent rule behind "Young Learner Independent Account", and a parent who cannot tell if the platform is safe. The onboarding specs settle the consent model (consent fires when work or identity leaves the cohort; at join for Endless-run open cohorts) but define no under-13 tier, and the parental-consent gate is not yet live in the product. Educators ask who can contact learners, what they can reach, what data is collected and who reviews reports. Anything built from this document for a young learner still passes three checks: consent, visibility, moderation.
+
+What the debriefs show about minors in programs. Programs serve learners below the floors: Black Girls Code ran Explore: Threadbare for girls and gender-expansive youth aged 10 to 18, then an Expert Course for 11 learners aged 10 to 13; for that course its February debrief planned that "Students will not use the platform, but rather instructors will submit work on their behalf", and the April debrief does not say how it ran. `Field: BGC Debrief (Feb 2026), BGC Debrief (April)` The 2024 partner-request sheet records programs for learners under 13 (Black Girls Code Atlanta, Hope for Haiti) and one where half the learners were under 13. `Field: Educator Types & Program Requests` In UTP GameLab 4.0, an adult program, "Safety tools interfered with onboarding instead of supporting it; Discord flagged some activity as suspicious", the program's #mods channel went unused, moderation "happened ad hoc" and learners messaged staff directly; the debrief recommends documenting the line between Code of Conduct and program concerns, with a decision tree for moderators and mentors. `Field: GameLab 4.0 Debrief` Content can block adoption: for a program in Bogotá, Endstar "was not accepted due to guns". `Field: Educator Types & Program Requests`
 
 ### What the other sources correct in the form and the intake
 
@@ -619,6 +659,15 @@ Five themes touch minors: content safety, approval and compliance, the age floor
 | "All curriculum materials are free" (website) | An Endstar plan proposes $750 to $2,500 per school per year; the UAE may charge educators for curriculum. The team itself flagged the tension. | Endstar In Schools deck; Educator Discovery Flow notes |
 | Programs are 13+ and 15+ (Educators Profiles) | Two of five usability participants teach 10- to 12-year-olds; the Endstar plan targets middle schools; a DonorsChoose under-13 upload flow exists. | Educator Interviews | Website 2025; Endstar deck; Discovery Flow notes |
 | Preview before sign-up | All five usability participants asked for it; internally one view is that it loses impact tracking, another that it is not a requirement now. | Educator Interviews | Website 2025; Discovery Flow notes |
+
+### Source conflicts
+
+| Topic | One source | Another source | Follow |
+|---|---|---|---|
+| Mentors as the top motivator | 92.9% in the GameLab learner interviews (Adult learner, above) | "Mentors were the #1 motivator across all cohorts (92.1%)" in the UTP GameLab 4.0 Final Debrief Report (14 Nov 2025); the GameLab 5.0 deck repeats the figure, and both decks also give 92.1% for "Certificate of completion was highly motivating" | Both put mentors first. Quote neither percentage until its base is known. |
+| Jordan reach | 1,548, 1,686 or "1,500+" (Outcome figures, above) | 1,375 learners in Core: Godot and 338 in the game jam (Jordan 2025 Debrief, 15 Apr 2026); "1500+ students" across 10 governorates (2025 Impact Report) | Unsettled; part of the reconciliation under Decisions. |
+| GameLab 5.0 certificates | "only 116 out of 202 final learners completed the requirements to receive a certificate" | "Only 53% of students who completed the program received certificates" in the same deck; 116 of 202 is 57% | Use the counts, not the percentage. |
+| Black Girls Code, April 2026 | 11 learners aged 10 to 13 (BGC Debrief (April), demographics) | 36 learners aged 10 to 18 in the same deck's summary, copied from the February deck | Follow the demographics. |
 
 ### Proposed as missing
 
@@ -890,10 +939,13 @@ Friends and teams for learners; peers, trainers and WhatsApp groups for adults.
 - Dimensions: Empowering Education in Jordan 2025 program report
 - Program Data Results deck (pilot pre/post and train-the-trainer data, 2024–2025)
 - Learner Experience Programs briefing for Belka (Jul 2026)
+- Program debriefs (internal), by title and last-edited date, cited as `Field` by short title: UTP GameLab 4.0 | Final Debrief Report (14 Nov 2025); UTP GameLab 5.0 | Final Debrief Report (25 Mar 2026); Ánima (2) Debrief Report (26 Mar 2026; February 2026 cohorts); Glasswing (1) Debrief (30 Mar 2026; November 2025 pre-pilot); UTP - More: Threadbare Nov 25 (8 Apr 2026) and UTP - More: Threadbare (CGM 2.0) (15 Apr 2026), one deck under two titles, cited as More: Threadbare (CGM 2.0); Jordan 2025 Debrief (15 Apr 2026); Ánima (1) Debrief Report (15 Apr 2026; November 2025 pre-pilot); BGC Debrief (16 Apr 2026; February 2026); Maliyo 2025 Debrief (16 Apr 2026); SMASH Debrief (24 Apr 2026; July 2025 camps); BGC Debrief (April) (5 May 2026); Urban Arts (28 May 2026; April 2026); VRmont Cup Debrief (26 Jun 2026; April 2026); Donors Choose Debrief (23 Oct 2026; August 2025 to March 2026; its strengths and challenges are an AI-generated summary of 896 responses); More: Threadbare 4.0 - CGM 4.0 Debrief EN (14 Dec 2026; August to September 2026)
+- Educator Types & Program Requests (internal spreadsheet, last edited 3 Dec 2024)
+- 2025 Games & Learning Impact Report (public, read 15 December 2026)
 
 ### Not used yet
 
-Twelve interview recordings in the User Interviews Drive folder are not transcribed yet: three student clips, two educator clips, a partner clip (BRIC), the Ánima partner and mentor interviews, the Renee Explore: Godot interview, the Lore Jam team interview and the 18 September live session. The Angaza transcript is a device-financing call, not program research. Yasmine's research doc could not be opened; it is quoted inside the Educator Research doc.
+Twelve interview recordings in the User Interviews Drive folder are not transcribed yet: three student clips, two educator clips, a partner clip (BRIC), the Ánima partner and mentor interviews, the Renee Explore: Godot interview, the Lore Jam team interview and the 18 September live session. The Angaza transcript is a device-financing call, not program research. Yasmine's research doc could not be opened; it is quoted inside the Educator Research doc. Three debriefs were read but give nothing to cite: the KidzByte 2025 Debrief is a byte-for-byte copy of the Jordan 2025 Debrief, the Glasswing (2) Debrief holds only headings, and the Debrief Template holds placeholder figures.
 
 ### Intake respondents
 
@@ -904,3 +956,4 @@ Alan Mc Girr, Andrea, Elina, Justin Bourque, Laura, Rodrigo, Sarah Spiers, Yosef
 - Jobs to be done and the shared-job statements were written from the points on each type's four fields, not transcribed from users; where a situation reads as invented, cut it.
 - Core and Present marks in the overlap are a reading of the type boards, not a count.
 - Quotes are verbatim from the documents listed above. No learner is named; three usability-session participants appear by first name, as in the source notes.
+- `Field` points name the program and what happened in it, never a person. Debrief survey scores are pre/post self-ratings, often with different questions before and after, and are quoted only where the debrief gives their base. The debrief text exports carry no charts, so figures shown only as graphics are not used.
