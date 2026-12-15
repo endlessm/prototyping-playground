@@ -185,6 +185,7 @@ describe('context, skills and agent guidance', () => {
         { path: 'design-principles.md', title: 'Design Principles' },
         { path: 'educator-roles.md', title: 'Educator Roles' },
         { path: 'iconography.md', title: 'Iconography' },
+        { path: 'learning-model.md', title: 'Learning Model' },
         { path: 'personas.md', title: 'Personas' },
         { path: 'platform-model.md', title: 'Platform Model' },
         { path: 'programs.md', title: 'Programs' },
