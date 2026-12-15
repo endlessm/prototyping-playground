@@ -189,6 +189,7 @@ describe('context, skills and agent guidance', () => {
         { path: 'platform-model.md', title: 'Platform Model' },
         { path: 'programs.md', title: 'Programs' },
         { path: 'skills-and-recognition.md', title: 'Skills and Recognition' },
+        { path: 'threadbare.md', title: 'Threadbare' },
         { path: 'user-types.md', title: 'User Types' },
         { path: 'voice-and-tone.md', title: 'Voice and Tone' },
       ],
