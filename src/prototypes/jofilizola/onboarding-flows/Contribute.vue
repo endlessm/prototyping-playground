@@ -31,17 +31,17 @@ export const system = frame()
       <div class="flex flex-col gap-10">
         <header class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-muted uppercase">Contribute</span>
+            <span class="text-sm font-medium text-muted">Contribute</span>
             <UBadge color="neutral" variant="outline" size="sm" label="Proposed" />
           </div>
-          <h1 class="text-2xl text-highlighted md:text-4xl">Help make real games</h1>
+          <h1 class="text-3xl md:text-4xl text-highlighted">Help make real games</h1>
           <p class="max-w-2xl text-lg text-muted">Paid bounties for finished work, and open tasks on Threadbare, the open-source game learners build together.</p>
         </header>
 
         <section class="flex flex-col gap-4" aria-labelledby="gh">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="flex flex-col gap-1">
-              <h2 id="gh" class="text-xl text-highlighted">Threadbare tasks</h2>
+              <h2 id="gh" class="text-lg text-highlighted">Threadbare tasks</h2>
               <p class="text-sm text-muted">Good first issues from GitHub. Art, sound, code and translation.</p>
             </div>
             <UButton :to="href('Game')" label="Open Threadbare" trailing-icon="i-lucide-arrow-right" class="no-underline" @click="toThreadbare" />
@@ -63,7 +63,7 @@ export const system = frame()
 
         <section class="flex flex-col gap-4" aria-labelledby="bounty">
           <div class="flex flex-col gap-1">
-            <h2 id="bounty" class="text-xl text-highlighted">Bounties</h2>
+            <h2 id="bounty" class="text-lg text-highlighted">Bounties</h2>
             <p class="text-sm text-muted">Paid work for adults, on the Endless contributions site.</p>
           </div>
           <div class="grid grid-cols-1 gap-3 md:grid-cols-3">

@@ -3,32 +3,51 @@
 <!-- @studio-state j1qeg83haz8kw6ep From the educator card -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { PrototypeLink } from '#studio/prototype'
+import { PrototypeLink, usePrototypeNavigate } from '#studio/prototype'
 import AppSimplePage from '~/components/App/AppSimplePage.vue'
 import CodeModal from './_parts/CodeModal.vue'
 import Screen from './_parts/Screen.vue'
-import { PROGRAMS } from './_parts/data'
+import CatalogCard from './_parts/finder/CatalogCard.vue'
+import QuickFilters from './_parts/finder/QuickFilters.vue'
+import Tb from './_parts/finder/Tb.vue'
+import { cataloguePrograms, programArt, programs, type Program } from './_parts/finder/programs'
+import { useQuickFilters } from './_parts/finder/useQuickFilters'
 import { useOnboarding, usePreset, type State } from './_parts/useOnboarding'
 
-// Programs landing, guest view, persona-filtered. The filter is persona relevance, not personalization: the
-// platform knows nothing about the guest yet beyond the card they tapped. Learners see learner programs with tags
-// that say what each one is; educators see training first. Questions that refine further wait for Later.
+// Programs: the finder from Program Discovery (platform guides), option D, the guest editorial page built from the
+// Figma redesign "Programs — Guest" (65:5785): a path of four programs, then the whole catalogue with the quick
+// filters (from the program guides). It's "Programs", not "My Programs" (Joana, 15 Dec 2026). Every card opens that
+// program's page, where people join or sign up; a program you join with a code (Explorers) opens the code dialog.
+// Arriving from the educator card, the training comes first.
 const props = defineProps<{ preset?: Partial<State> }>()
 usePreset(props.preset)
+const navigate = usePrototypeNavigate()
 const { s } = useOnboarding()
-
-const tab = ref<string>(s.intent === 'teach' ? 'educator' : s.intent === 'learn' ? 'learner' : 'all')
-const TABS = [
-  { label: 'For learners', value: 'learner' },
-  { label: 'For educators', value: 'educator' },
-  { label: 'All programs', value: 'all' },
-]
-const list = computed(() => PROGRAMS.filter((p) => tab.value === 'all' || p.audience === tab.value || (tab.value === 'learner' && p.audience === 'partner')))
 const codeOpen = ref(false)
+const educator = computed(() => s.intent === 'teach')
 
-const status = (p: (typeof PROGRAMS)[number]) =>
-  p.audience === 'partner' ? 'Join with a code' : p.cohorts.length ? `Next cohort starts ${p.cohorts[0]!.starts}` : 'Join the waitlist'
-const CARD = 'group block h-full w-full rounded-2xl text-left no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+const byId = (id: string) => programs.find((p) => p.id === id)!
+const f = useQuickFilters(cataloguePrograms)
+const shown = computed(() => {
+  const list = f.visible.value
+  return educator.value ? [...list.filter((p) => p.kind === 'training'), ...list.filter((p) => p.kind !== 'training')] : list
+})
+const steps = [
+  { n: '01', id: 'explore-threadbare', ask: 'New to game making?', meta: '13 independent sessions' },
+  { n: '02', id: 'explore-godot', ask: 'Ready for a real engine?', meta: '10 sessions · Project' },
+  { n: '03', id: 'core-threadbare', ask: 'Want to build with a team?', meta: '18 sessions · Intermediate' },
+  { n: '04', id: 'more-threadbare', ask: 'Already built a StoryQuest?', meta: 'Game backlog · Advanced' },
+].map((x) => ({ ...x, program: byId(x.id), art: programArt(byId(x.id)) }))
+
+const CODE_ONLY = ['explorers-mastery-track']
+function open(p: Program | { id: string }) {
+  if (CODE_ONLY.includes(p.id)) {
+    codeOpen.value = true
+    return
+  }
+  s.programId = p.id
+}
+const training = byId('endless-access-facilitators')
 </script>
 
 <script lang="ts">
@@ -48,41 +67,76 @@ export const states = [
 <template>
   <Screen>
     <AppSimplePage>
-      <div class="flex flex-col gap-8">
-        <header class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div class="flex flex-col gap-3">
-            <span class="text-xs font-semibold text-muted uppercase">Learn</span>
-            <h1 class="text-2xl text-highlighted md:text-4xl">{{ tab === 'educator' ? 'Bring game making to your learners' : $t('programs') }}</h1>
-            <p class="max-w-2xl text-lg text-muted">
-              {{ tab === 'educator' ? 'Start with the training: playbooks, lesson plans and other educators running the same programs.' : 'Learn to make games with a cohort, in workshops, or with your school.' }}
-            </p>
+      <div class="flex flex-col gap-12 pb-8">
+        <section class="flex flex-col items-start gap-4" aria-labelledby="p-hero">
+          <h1 id="p-hero" class="max-w-4xl text-3xl md:text-4xl text-highlighted">
+            <template v-if="educator">Bring game making <br class="hidden md:block" />to your learners.</template>
+            <template v-else>Go from playing games <br class="hidden md:block" />to making them.</template>
+          </h1>
+          <p class="max-w-2xl text-base text-muted">
+            <template v-if="educator">Start with the training: a playbook for every session, lesson plans, and other educators running the same programs.</template>
+            <template v-else>Free programs in Godot and Endstar, with a team and an open-source world to build in. In English and Spanish, with ASU microcredentials.</template>
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <UButton v-if="educator" size="lg" label="See the training" trailing-icon="i-lucide-arrow-right" @click="open(training), navigate('Program')" />
+            <UButton v-else size="lg" label="Find my starting point" to="#p-path" class="no-underline" />
+            <UButton size="lg" color="neutral" variant="outline" icon="i-lucide-ticket" :label="$t('i_have_a_code')" @click="codeOpen = true" />
           </div>
-          <UButton size="lg" color="neutral" variant="outline" icon="i-lucide-ticket" :label="$t('i_have_a_code')" class="self-start" @click="codeOpen = true" />
-        </header>
+        </section>
 
-        <UTabs v-model="tab" :items="TABS" :content="false" class="self-start" />
+        <!-- Educators: the training, first. -->
+        <PrototypeLink v-if="educator" to="Program" class="group block rounded-2xl no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary" @click="open(training)">
+          <UCard variant="bordered" class="overflow-hidden transition-colors group-hover:bg-elevated/50 motion-reduce:transition-none" :ui="{ body: 'flex flex-col gap-6 p-0 sm:p-0 md:flex-row' }">
+            <img v-if="programArt(training)" :src="programArt(training)!.src" alt="" class="h-48 w-full object-cover md:h-auto md:w-80" />
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <UBadge color="secondary" variant="soft" label="For educators" class="self-start" />
+              <h2 class="text-lg text-highlighted">{{ training.en.name }}</h2>
+              <p class="text-sm text-muted">{{ training.en.tagline }}</p>
+              <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-secondary">January training starts Jan 14<UIcon name="i-lucide-arrow-right" class="size-4" /></span>
+            </div>
+          </UCard>
+        </PrototypeLink>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <component :is="p.audience === 'partner' ? 'button' : PrototypeLink" v-for="p in list" :key="p.id" v-bind="p.audience === 'partner' ? { type: 'button' } : { to: 'Program' }" :class="CARD" @click="p.audience === 'partner' ? (codeOpen = true) : (s.programId = p.id)">
-            <UCard variant="bordered" class="h-full overflow-hidden transition-colors duration-150 ease-out group-hover:bg-elevated/50 motion-reduce:transition-none" :ui="{ header: 'p-0 sm:p-0', body: 'flex flex-1 flex-col', root: 'flex flex-col' }">
-              <template #header>
-                <div class="h-44 overflow-hidden bg-elevated">
-                  <img :src="p.art" alt="" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" :class="p.pixel ? '[image-rendering:pixelated]' : ''" />
-                </div>
-              </template>
-              <div class="flex flex-1 flex-col gap-2">
-                <span class="text-sm font-medium text-muted">{{ p.name }}</span>
-                <span class="text-lg font-semibold text-highlighted">{{ p.makes }}</span>
-                <span class="flex flex-wrap gap-1.5 pt-1">
-                  <UBadge v-for="t in p.tags" :key="t" :color="t === 'For educators' ? 'secondary' : 'neutral'" variant="soft" size="sm" :label="t" />
-                </span>
-                <span class="mt-auto flex items-center gap-2 pt-4 text-sm font-medium" :class="p.cohorts.length ? 'text-secondary' : 'text-muted'">
-                  <UIcon :name="p.audience === 'partner' ? 'i-lucide-ticket' : p.cohorts.length ? 'i-lucide-calendar' : 'i-lucide-bell'" class="size-4" />{{ status(p) }}
-                </span>
-              </div>
-            </UCard>
-          </component>
-        </div>
+        <section v-else class="flex scroll-mt-6 flex-col gap-6" aria-labelledby="p-path">
+          <div class="flex flex-col gap-2">
+            <h2 id="p-path" class="scroll-mt-6 text-lg text-highlighted">Start where you are</h2>
+            <p class="max-w-2xl text-sm text-muted">Four free programs, one after the other. Each one stands on its own, so skip ahead if you're ready.</p>
+          </div>
+          <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <li v-for="x in steps" :key="x.n">
+              <PrototypeLink to="Program" class="group block h-full rounded-2xl no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary" @click="open(x.program)">
+                <UCard variant="bordered" class="h-full overflow-hidden transition-colors group-hover:bg-elevated/50 motion-reduce:transition-none" :ui="{ body: 'flex h-full flex-col p-0 sm:p-0' }">
+                  <div class="h-28 flex-none overflow-hidden">
+                    <img v-if="x.art" :src="x.art.src" alt="" :style="{ objectPosition: x.art.position }" class="size-full object-cover [image-rendering:pixelated] transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
+                  </div>
+                  <div class="flex flex-1 flex-col gap-1 p-4">
+                    <span class="text-xs font-medium text-secondary">Step {{ x.n }}</span>
+                    <span class="text-xs text-muted">{{ x.ask }}</span>
+                    <span class="font-heading text-base font-semibold text-highlighted"><Tb :text="x.program.en.name" /></span>
+                    <span class="mt-auto flex items-center justify-between gap-3 pt-4">
+                      <span class="text-xs text-muted">{{ x.meta }}</span>
+                      <UIcon name="i-lucide-arrow-right" class="size-5 flex-none text-highlighted transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                    </span>
+                  </div>
+                </UCard>
+              </PrototypeLink>
+            </li>
+          </ol>
+        </section>
+
+        <section class="flex flex-col gap-6" aria-labelledby="p-all">
+          <div class="flex flex-col gap-2">
+            <h2 id="p-all" class="text-lg text-highlighted">All programs</h2>
+          </div>
+          <QuickFilters :filters="f" />
+          <div v-if="shown.length" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <CatalogCard v-for="p in shown" :key="p.id" :program="p" :to="CODE_ONLY.includes(p.id) ? undefined : 'Program'" @open="open(p)" />
+          </div>
+          <UCard v-else variant="soft" :ui="{ body: 'flex flex-col items-center gap-2 py-6' }">
+            <p class="text-center text-sm text-muted">{{ $t('no_programs_match_your_search') }}.</p>
+            <UButton color="neutral" variant="link" size="sm" label="Clear all" @click="f.clear()" />
+          </UCard>
+        </section>
       </div>
 
       <CodeModal v-model:open="codeOpen" />

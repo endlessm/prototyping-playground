@@ -60,8 +60,8 @@ export const states = [
           </template>
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="flex flex-col gap-1">
-              <span class="text-xs font-semibold text-muted uppercase">Educator training</span>
-              <h1 class="text-2xl text-highlighted md:text-4xl">{{ p.name }}</h1>
+              <span class="text-sm font-medium text-muted">Educator training</span>
+              <h1 class="text-3xl md:text-4xl text-highlighted">{{ p.name }}</h1>
               <span class="text-base text-muted">January training · self-paced, with live calls on Jan 14 and Feb 4</span>
             </div>
             <UBadge color="neutral" variant="solid" icon="i-lucide-presentation" label="Educator" />
@@ -74,13 +74,13 @@ export const states = [
           <Checklist v-if="!complete || !s.celebrated" @act="act" />
           <UCard v-else>
             <div class="flex flex-col gap-1">
-              <span class="text-xs font-semibold text-muted uppercase">Next</span>
-              <h2 class="text-2xl text-highlighted">Live call · Jan 14, 5pm</h2>
+              <span class="text-sm font-medium text-muted">Next</span>
+              <h2 class="text-lg text-highlighted">Live call · Jan 14, 5pm</h2>
               <p class="text-sm text-muted">Meet the other educators in this training and the Endless Access team.</p>
             </div>
           </UCard>
           <section class="flex flex-col gap-3" aria-labelledby="playbooks">
-            <h2 id="playbooks" class="text-xl text-highlighted">Playbooks</h2>
+            <h2 id="playbooks" class="text-lg text-highlighted">Playbooks</h2>
             <UCard variant="bordered" :ui="{ body: 'p-0 sm:p-0' }">
               <ol class="divide-y divide-default">
                 <li v-for="(x, i) in PLAYBOOKS" :key="x.title" class="flex items-center gap-4 px-4 py-3">

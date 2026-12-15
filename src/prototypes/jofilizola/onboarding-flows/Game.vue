@@ -4,11 +4,17 @@
 <!-- @studio-state aha0vkr5qy7nyn6y Contribute, guest -->
 <!-- @studio-state kcbxrybcm94q43rc Contribute, young learner gated -->
 <!-- @studio-state nt7pmm1x7d9fgrn2 Contribute, adult -->
+<!-- @studio-state 3vxheqwd9wk2rc6d Roadmap, new maker -->
+<!-- @studio-state 77wpc4re3e9jeea6 Roadmap, 225 XP -->
+<!-- @studio-state 8whdkws0y2tstgcb Bounties -->
 <script setup lang="ts">
 import type { FormError, NavigationMenuItem } from '@nuxt/ui'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { usePrototypeArtifactHref, usePrototypeNavigate } from '#studio/prototype'
 import AppSimplePage from '~/components/App/AppSimplePage.vue'
+import AssetGallery from './_parts/AssetGallery.vue'
+import ChallengesJams from './_parts/ChallengesJams.vue'
+import GameGallery from './_parts/GameGallery.vue'
 import UserAvatar from '~/components/Generic/UserAvatar.vue'
 import AvatarPicker from './_parts/AvatarPicker.vue'
 import Celebration from './_parts/Celebration.vue'
@@ -16,16 +22,20 @@ import CheckIcon from './_parts/CheckIcon.vue'
 import ConductModal from './_parts/ConductModal.vue'
 import ConsentModal from './_parts/ConsentModal.vue'
 import GatedButton from './_parts/GatedButton.vue'
+import Roadmap from './_parts/Roadmap.vue'
+import TbBounties from './_parts/TbBounties.vue'
 import Screen from './_parts/Screen.vue'
 import { GITHUB_TASKS, gameById } from './_parts/data'
 import { useOnboarding, usePreset, type State } from './_parts/useOnboarding'
+import { avatarFor } from './_parts/avatars'
 
 // The game page, guest view, with Flows 4 and 6. Play happens here, inside the platform, and never hits a wall.
 // The comment box is the wall (Flow 4): a guest types, presses Post, signs up and comes back to the same box with the
 // draft kept and the avatar pick beside it (M3, the first visibility moment); posting is the first win and makes them
 // a follower. Threadbare also has a Contribute tab (Flow 6): adults and consented youth connect GitHub and claim a
 // task; a young learner without consent meets the VPC gate, which says what's behind it and offers the ungated exits.
-// The two tabs are named states of this view, drawn as the app's page tabs (a neutral pill navigation menu).
+// Threadbare also has Roadmap (from its GitHub, with issues suggested by the person's XP) and Bounties (rewards of
+// recognition, not money). The tabs are named states of this view, drawn as the app's page tabs (a neutral pill navigation menu).
 const props = defineProps<{ preset?: Partial<State> }>()
 usePreset(props.preset)
 const navigate = usePrototypeNavigate()
@@ -35,8 +45,14 @@ const g = computed(() => gameById(s.gameId))
 const threadbare = computed(() => g.value.id === 'threadbare')
 const tab = computed(() => (threadbare.value ? s.gameTab : 'comments'))
 const TABS = computed<NavigationMenuItem[]>(() => [
-  { label: 'Comments', active: tab.value === 'comments', onSelect: () => (s.gameTab = 'comments') },
-  ...(threadbare.value ? [{ label: 'Contribute', active: tab.value === 'contribute', onSelect: () => (s.gameTab = 'contribute') }] : []),
+  { label: 'Comments', icon: 'i-lucide-message-circle', active: tab.value === 'comments', onSelect: () => (s.gameTab = 'comments') },
+  ...(threadbare.value
+    ? [
+        { label: 'Roadmap', icon: 'i-lucide-map', active: tab.value === 'roadmap', onSelect: () => (s.gameTab = 'roadmap') },
+        { label: 'Bounties', icon: 'i-lucide-trophy', active: tab.value === 'bounties', onSelect: () => (s.gameTab = 'bounties') },
+        { label: 'Contribute', icon: 'i-lucide-git-pull-request', active: tab.value === 'contribute', onSelect: () => (s.gameTab = 'contribute') },
+      ]
+    : []),
 ])
 
 const playing = ref(false)
@@ -129,6 +145,9 @@ const GUEST_BOX = { draft: DRAFT }
 const BACK = { signedIn: true, flow: 'comment' as const, done: ['account'], draft: DRAFT, composerOpen: true }
 const CONTRIBUTE_GUEST = { gameTab: 'contribute' as const }
 const CONTRIBUTE_YOUTH = { signedIn: true, account: 'youth' as const, consent: false, name: 'BrightFox482', flow: 'contributor' as const, done: ['account', 'conduct'], gameTab: 'contribute' as const }
+const ROADMAP_NEW = { gameTab: 'roadmap' as const }
+const ROADMAP_APPRENTICE = { signedIn: true, gameTab: 'roadmap' as const, xp: 225 }
+const BOUNTIES = { gameTab: 'bounties' as const }
 const CONTRIBUTE_ADULT = { signedIn: true, flow: 'contributor' as const, done: ['account'], gameTab: 'contribute' as const }
 
 export const system = frame()
@@ -139,6 +158,9 @@ export const states = [
   { title: 'Contribute, guest', props: { preset: CONTRIBUTE_GUEST }, system: frame(CONTRIBUTE_GUEST) },
   { title: 'Contribute, young learner gated', props: { preset: CONTRIBUTE_YOUTH }, system: frame(CONTRIBUTE_YOUTH) },
   { title: 'Contribute, adult', props: { preset: CONTRIBUTE_ADULT }, system: frame(CONTRIBUTE_ADULT) },
+  { title: 'Roadmap, new maker', props: { preset: ROADMAP_NEW }, system: frame(ROADMAP_NEW) },
+  { title: 'Roadmap, 225 XP', props: { preset: ROADMAP_APPRENTICE }, system: frame(ROADMAP_APPRENTICE) },
+  { title: 'Bounties', props: { preset: BOUNTIES }, system: frame(BOUNTIES) },
 ]
 </script>
 
@@ -166,11 +188,19 @@ export const states = [
       <div class="flex flex-col gap-6">
         <header class="flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-col gap-1">
-            <h1 class="text-2xl text-highlighted md:text-4xl">{{ g.title }}</h1>
+            <h1 class="text-3xl md:text-4xl text-highlighted">{{ g.title }}</h1>
             <span class="text-base text-muted">by {{ g.by }} · {{ g.genre }}</span>
           </div>
           <UBadge v-if="following" color="secondary" variant="soft" icon="i-lucide-bell-ring" label="Following" />
         </header>
+
+        <!-- The game page as the contribution hub (Figma board): what the community made with it, before the tabs. -->
+        <template v-if="threadbare">
+          <ChallengesJams title="Challenges and jams" />
+          <AssetGallery :limit="12" />
+          <GameGallery />
+          <USeparator />
+        </template>
 
         <UNavigationMenu :items="TABS" color="neutral" variant="pill" :ui="{ link: 'no-underline' }" class="self-start" aria-label="Game sections" />
         <USeparator />
@@ -186,14 +216,14 @@ export const states = [
                     <UTextarea v-model="s.draft" :rows="3" placeholder="What did you think? Say something kind and useful." class="w-full" @focus="s.signedIn && (s.composerOpen = true)" />
                   </UFormField>
                   <div class="flex items-center justify-between gap-3">
-                    <span class="text-xs text-muted">{{ s.signedIn ? (s.done.includes('conduct') ? 'Be kind: feedback on the game, never the person.' : 'You’ll agree to the house rules before your first comment.') : 'Join Endless Studio to comment. Your words stay here.' }}</span>
+                    <span class="text-xs text-muted">{{ s.signedIn ? (s.done.includes('conduct') ? 'Be kind: feedback on the game, never the person.' : 'You’ll agree to the house rules before your first comment.') : 'Sign up to comment. Your words stay here.' }}</span>
                     <UButton type="submit" :label="s.signedIn ? 'Post' : 'Sign up to post'" class="flex-none" />
                   </div>
                 </UForm>
               </UCard>
               <UCard v-for="(c, i) in s.comments" :key="i" variant="bordered" :class="c.mine ? 'border-secondary' : ''" :ui="{ body: 'p-4 sm:p-4' }">
                 <article class="flex gap-3">
-                  <UserAvatar :src="c.avatar" :alt="c.who" size="sm" class="flex-none" />
+                  <UserAvatar :src="c.avatar || avatarFor(c.who)" :alt="c.who" size="sm" class="flex-none" />
                   <div class="flex flex-col gap-1">
                     <span class="text-sm font-semibold text-highlighted">{{ c.who }} <span class="font-normal text-muted">· {{ c.mine ? 'just now' : '2 days ago' }}</span></span>
                     <p class="text-sm text-default">{{ c.text }}</p>
@@ -202,13 +232,16 @@ export const states = [
               </UCard>
             </template>
 
+            <Roadmap v-else-if="tab === 'roadmap'" />
+            <TbBounties v-else-if="tab === 'bounties'" />
+
             <!-- Contribute (Threadbare). -->
             <template v-else>
               <UCard v-if="gated" as="section" aria-labelledby="gate">
                 <div class="flex flex-col gap-4">
                   <span class="flex size-12 items-center justify-center rounded-full bg-elevated"><UIcon name="i-lucide-shield" class="size-6 text-kids" /></span>
-                  <h2 id="gate" class="text-2xl text-highlighted">Contributing needs a parent’s yes</h2>
-                  <p class="text-base text-default">Behind this door: real tasks on Threadbare’s GitHub, where your work joins the game everyone plays. GitHub is outside Endless Studio, so a parent or guardian needs to say yes first. One yes also unlocks your portfolio and your own username and avatar.</p>
+                  <h2 id="gate" class="text-lg text-highlighted">Contributing needs a parent’s yes</h2>
+                  <p class="text-base text-default">Behind this door: real tasks on Threadbare’s GitHub, where your work joins the game everyone plays. GitHub is outside the Workshop, so a parent or guardian needs to say yes first. One yes also unlocks your portfolio and your own username and avatar.</p>
                   <UButton size="lg" label="Ask my parent" icon="i-lucide-mail" class="self-start" @click="consent = true" />
                   <USeparator />
                   <div class="flex flex-col gap-2">
@@ -232,7 +265,7 @@ export const states = [
                   <GatedButton v-else :gated="gated" color="neutral" label="Claim" class="flex-none" :disabled="!!s.claimed" @click="claim(t.id)" />
                 </div>
               </UCard>
-              <UAlert color="neutral" variant="subtle" icon="i-lucide-circle-help" title="Open in the spec" description="How the platform learns a task was claimed or completed on GitHub: webhook, manual or honor system." />
+              <UAlert color="neutral" variant="subtle" icon="i-lucide-circle-help" title="Open in the spec" description="How the Workshop learns a task was claimed or completed on GitHub: webhook, manual or honor system." />
             </template>
           </div>
 
@@ -253,7 +286,7 @@ export const states = [
 
       <ConductModal v-model:open="conduct" @agree="agreed" />
       <Celebration v-model:open="celebrate" />
-      <ConsentModal v-model:open="consent" :reason="tab === 'contribute' ? 'Contribute on GitHub' : 'Use your own picture'" unlocks="This goes outside Endless Studio." @granted="s.consent = true" />
+      <ConsentModal v-model:open="consent" :reason="tab === 'contribute' ? 'Contribute on GitHub' : 'Use your own picture'" unlocks="This goes outside the Workshop." @granted="s.consent = true" />
       <UModal v-model:open="github" title="Connect GitHub" description="Threadbare’s tasks live on GitHub. Connect your account to claim one." :ui="{ footer: 'justify-end' }">
         <template #body>
           <p class="text-sm text-default">We’ll only read your username and the tasks you claim. You can disconnect any time in settings.</p>

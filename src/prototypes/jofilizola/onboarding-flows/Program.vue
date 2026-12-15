@@ -86,7 +86,7 @@ export const states = [
             <img :src="p.art" alt="" class="absolute inset-0 size-full object-cover opacity-50" :class="p.pixel ? '[image-rendering:pixelated]' : ''" />
             <div class="relative flex max-w-2xl flex-col gap-2">
               <UBadge color="secondary" variant="solid" :label="educator ? 'Educator training' : p.format.join(' · ')" class="self-start" />
-              <h1 class="text-3xl leading-tight text-inverted md:text-4xl">{{ p.name }}</h1>
+              <h1 class="text-3xl md:text-4xl leading-tight text-inverted">{{ p.name }}</h1>
               <p class="text-lg text-inverted">{{ p.tagline }}</p>
             </div>
           </section>
@@ -104,7 +104,7 @@ export const states = [
             </dl>
           </UCard>
           <section class="flex flex-col gap-3" aria-labelledby="sessions">
-            <h2 id="sessions" class="text-xl text-highlighted">{{ educator ? 'Playbooks' : 'Sessions' }}</h2>
+            <h2 id="sessions" class="text-lg text-highlighted">{{ educator ? 'Playbooks' : 'Sessions' }}</h2>
             <UCard variant="bordered" :ui="{ body: 'p-0 sm:p-0' }">
               <ol class="divide-y divide-default">
                 <li v-for="x in SESSIONS" :key="x.n" class="flex items-center gap-4 px-4 py-3">

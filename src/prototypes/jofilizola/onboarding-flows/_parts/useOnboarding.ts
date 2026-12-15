@@ -1,5 +1,5 @@
 import { computed, reactive, watch } from 'vue'
-import { CHECKLISTS, CODES, type Code, type Flow, type Persona } from './data'
+import { CHECKLISTS, CODES, type Code, type Flow, type HomeIntent, type Persona } from './data'
 
 // One person's journey through the spine: guest → commitment → wall → back to the committed action → checklist →
 // first win. Every view reads and writes this one state, so the entry context survives the sign-up round trip, and a
@@ -42,7 +42,16 @@ export interface State {
   cohortName: string
   org: string | null
   gameId: string
-  gameTab: 'comments' | 'contribute'
+  gameTab: 'comments' | 'contribute' | 'roadmap' | 'bounties'
+  /** Who the hero's "I want to" switcher says you are: it sets the hero, the first step and what Home shows. */
+  who: HomeIntent
+  /** The lesson open on the Lesson view, and the lessons done (the first course's progress reads these). */
+  lessonId: string
+  lessonsDone: string[]
+  /** The Lessons view's skill filter. */
+  lessonSkill: string
+  /** Which games collection the Collection view shows. */
+  collection: 'goty' | 'g4c'
   waitlisted: string[]
   draft: string
   composerOpen: boolean
@@ -55,9 +64,18 @@ export interface State {
   recDismissed: boolean
   portfolioPublished: boolean
   wall: Commitment | null
+  /** Which hero and which "What brings you here?" design Home shows, while Joana picks one. */
+  /** The first task's place in the task flow (Task submission and review's statuses). */
+  taskStatus: 'not_started' | 'in_progress' | 'in_review' | 'approved'
+  /** The learner's XP, which the Threadbare roadmap reads to suggest issues. */
+  xp: number
+  /** The program task open on the Task view. */
+  taskId: string
+  /** The program page's tab. */
+  programTab: 'home' | 'tasks' | 'sessions' | 'resources' | 'members'
 }
 
-const KEY = 'onboarding-flows:state:v1'
+const KEY = 'onboarding-flows:state:v3'
 
 export const fresh = (): State => ({
   signedIn: false,
@@ -75,6 +93,11 @@ export const fresh = (): State => ({
   org: null,
   gameId: 'threadbare',
   gameTab: 'comments',
+  collection: 'goty',
+  who: 'learn',
+  lessonId: 'q1',
+  lessonsDone: [],
+  lessonSkill: 'All',
   waitlisted: [],
   draft: '',
   composerOpen: false,
@@ -92,6 +115,10 @@ export const fresh = (): State => ({
   recDismissed: false,
   portfolioPublished: false,
   wall: null,
+  taskStatus: 'not_started',
+  xp: 0,
+  taskId: 'play-threadbare',
+  programTab: 'home',
 })
 
 function load(): State {
@@ -126,7 +153,8 @@ function store(): State {
 
 /** Replace the whole state with a named state's preset. */
 export function applyPreset(preset: Partial<State>) {
-  Object.assign(store(), fresh(), preset)
+  const st = store()
+  Object.assign(st, fresh(), preset)
 }
 
 // The app's real frame (`shell: true`) reads who is signed in from the system's `user` option, which is fixed when a
@@ -209,7 +237,8 @@ const SAMPLE = {
  */
 export function frame(preset?: Partial<State>) {
   return {
-    shell: true,
+    // The frame is drawn by Screen (Frame.vue): the app's own top bar and footer around a proposed sidebar.
+    shell: false,
     sample: SAMPLE,
     get user() {
       return userFor(preset && !peekResume() ? { ...fresh(), ...preset } : load())

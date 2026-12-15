@@ -32,7 +32,7 @@ function close() {
           aria-hidden="true"
         />
         <span class="flex size-16 items-center justify-center rounded-full bg-elevated"><UIcon name="i-lucide-trophy" class="size-8 text-primary" /></span>
-        <span class="text-xs font-semibold text-secondary uppercase">Onboarding complete</span>
+        <span class="text-sm font-medium text-secondary">Onboarding complete</span>
         <p class="font-heading text-3xl font-semibold text-highlighted">{{ copy.title }}</p>
         <p class="text-base text-default">{{ copy.body }}</p>
         <UButton size="lg" label="Keep going" trailing-icon="i-lucide-arrow-right" class="mt-2" @click="close" />
