@@ -1,7 +1,6 @@
-// Every string the prototype shows. BEFORE is prod today (8 December 2026): the account service's
-// backend/src/account/locales/en.json, its templates and hardcoded strings, the two emails' .txt templates and the app's
-// log-in callback page. AFTER is the fix, in English and Spanish: the doc's proposed copy where it has a row, and a
-// draft where it doesn't (notes.ts lists which). The account stays "Endless Studios"; the product is "the Workshop".
+// Every string the prototype shows, as proposed, in English and Spanish: the doc's copy where it has a row, and a draft
+// where it doesn't. What prod says today is in each step's notes (flows.ts, from gen_flows.py). The account stays
+// "Endless Studios"; the product is "the Workshop".
 export type Lang = 'en' | 'es'
 export type L = { en: string; es: string }
 
@@ -21,150 +20,8 @@ export const SAMPLE = {
   adultDob: '1992-03-14',
   adultAge: 34,
   teenDob: '2011-06-20',
-}
-
-export const BEFORE = {
-  langEn: 'English',
-  langEs: 'Español',
-  continue: 'Continue',
-  back: 'Back',
-  // auth/signup.hbs
-  age: {
-    heading: 'Before we begin…',
-    intro: 'We need to verify your age.',
-    desc: 'We verify your age to ensure you receive appropriate content and maintain a safe environment for all users.',
-    dobLabel: 'What is your date of birth?',
-  },
-  // auth/signup/options.hbs
-  options: {
-    title: 'How you want to sign up?',
-    email: 'Sign up using Email',
-    google: 'Sign up using Google',
-    microsoft: 'Sign up using Microsoft',
-    github: 'Sign up using GitHub',
-  },
-  // auth/age-restricted.hbs
-  tooYoung: {
-    heading1: 'Awww…',
-    heading2: 'You’re not old enough to join!',
-    subtitle: 'Endless Studios is built for teens and adults.',
-    subtitle2: 'You can still explore our games without an account.',
-    guest: 'Explore as a Guest',
-  },
-  // auth/birthday.hbs, the log-in prompt for an account with no date of birth, with age_limit_error
-  birthday: {
-    heading: 'Enter your birthday',
-    subtitle: 'We need your date of birth to continue. You must meet the minimum age requirement.',
-    label: 'Birthday',
-    tooYoung: 'You are too young to use this server',
-  },
-  // auth/verify.hbs
-  verify: {
-    heading: 'Verify your account',
-    sent: 'We sent a 6-digit verification code to the email address provided.',
-    enter: 'Enter it below to continue',
-    resend: 'Resend Code',
-    otpLength: 'OTP must be exactly 6 digits',
-  },
-  // auth/pwreset/success.hbs
-  reset: {
-    title: 'Password Reset Succeeded',
-    subtitle: 'Your new password has been set.',
-  },
-  // error.hbs shows the error's message as its heading. For an expired or missing sign-up session that's the OIDC error
-  // code.
-  rawError: 'invalid_request',
-  // auth/signup/profile.hbs and the hardcoded blocked message
-  profile: {
-    title: 'Tell us about yourself',
-    subtitle: 'What should we call you?',
-    usernamePlaceholder: 'Choose a username',
-    generate: 'Generate',
-    first: 'Your first name',
-    last: 'Your last name',
-    blocked: 'We could not verify your age right now. Please try again in a few minutes.',
-  },
-  // auth/signup/email.hbs
-  email: {
-    title: 'Set up your password',
-    subtitle: 'Make sure to follow the security requirements!',
-    emailPlaceholder: 'Enter your email address',
-    passwordPlaceholder: 'Enter password',
-    confirmPlaceholder: 'Confirm password',
-    reqHeading: 'Your password must have…',
-    reqs: ['At least 1 upper case character', 'At least 8 characters', 'At least 1 symbol', 'At least 1 number'],
-  },
-  // partials/terms_page.hbs and terms_acceptance.hbs
-  terms: {
-    heading: 'Accept the Terms of Use',
-    subtitle: 'Please read and accept our terms to continue signing in.',
-    checkbox: ['I have read and agree to the ', 'Terms of Use', '.'],
-  },
-  // The app's pages/auth/callback: UError with login_callback.failed, the raw error and login_callback.try_again
-  callback: {
-    failed: 'Error logging in',
-    tryAgain: 'Try again',
-    disabled: 'User disabled',
-    aborted: 'End-User aborted interaction',
-    badCode: `Invalid signup_code parameter "${SAMPLE.mistyped}": Invalid Signup Code`,
-  },
-  // The app's home page, signed out: the Access Code card (shared/AccessCode.vue)
-  accessCode: {
-    title: 'Access Code',
-    description: 'If you are part of a program or a game, you can access it here.',
-    button: 'I have a code',
-  },
-  // log-in (auth/login.hbs), where I have a code sends a signed-out visitor
-  login: {
-    welcome: 'Welcome back!',
-    subtitle: 'Please log in to your account',
-    emailUsername: 'Email/Username',
-    emailUsernamePlaceholder: 'Enter your email or username',
-    password: 'Password',
-    passwordPlaceholder: 'Enter password',
-    forgot: 'Forgot Password?',
-    signIn: 'SIGN IN',
-    noAccount: 'Don’t have an account yet?',
-    signUp: 'Sign up',
-  },
-  // auth/signup/confirm-age.hbs (adults) and safety-notice.hbs (teens, straight after the date)
-  confirmAge: {
-    heading: 'Confirm your age',
-    description: ['You entered your age as ', '. Make sure you entered the correct age to receive the best experience.'],
-    question: 'Are you sure this is correct?',
-    confirm: 'Confirm my age',
-  },
-  safety: {
-    heading: 'To guarantee your safety…',
-    body1: 'Some features are limited on your account to help keep you safe and follow youth protection laws in your country.',
-    body2: 'You’ll have the option to unlock these features by asking a parent or trusted adult to approve access.',
-    button: 'OK!',
-    learnMore: 'Learn more',
-  },
-  invalidDate: 'Invalid date',
-  invalidInput: 'Invalid input',
-  // emails: verify-otp.txt and signup-welcome.txt, subjects from constants.en.ts
-  verifyEmail: {
-    subject: 'Endless Studios email verification code',
-    hi: `Hi ${SAMPLE.username} 👋`,
-    lines: [
-      'You’re one quick step away from accessing your Endless account and everything inside the Endless Studios Platform.',
-      'Open the verification page and enter the confirmation code below:',
-    ],
-    expires: `This code expires in ${SAMPLE.minutes} minutes.`,
-    pageLabel: 'Verification page:',
-    ignore: 'If you didn’t try to create an account, you can ignore this message or contact {{es_support_email}}.',
-  },
-  welcomeEmail: {
-    subject: 'Welcome to Endless Studios',
-    hi: `Hi ${SAMPLE.username} 👋`,
-    lines: [
-      'Your account for the Endless Studios Platform is ready.',
-      'The platform is a space where people learn by creating real video games together. You don’t need prior experience — you can explore, experiment, and go at your own pace.',
-      'To begin, sign in here:',
-    ],
-    ignore: 'If you didn’t create this account, you can ignore this email or contact {{es_support_email}}.',
-  },
+  // The account that already has this email.
+  existingUsername: 'QuietOtter204',
 }
 
 export const AFTER = {
@@ -192,8 +49,8 @@ export const AFTER = {
       es: 'Ingresa tu fecha de nacimiento completa: día, mes y año.',
     },
     badCode: {
-      en: `The access code ${SAMPLE.mistyped} didn’t work, so you’ll sign up without it. You can enter a code after you sign up.`,
-      es: `El código de acceso ${SAMPLE.mistyped} no funcionó, así que te registrarás sin él. Puedes ingresar un código después de registrarte.`,
+      en: `We can’t find the access code ${SAMPLE.mistyped}, so you’ll sign up without it. You can enter a code after you sign up.`,
+      es: `No encontramos el código de acceso ${SAMPLE.mistyped}, así que te registrarás sin él. Puedes ingresar un código después de registrarte.`,
     },
   },
   confirmAge: {
@@ -217,7 +74,7 @@ export const AFTER = {
     },
     body2: {
       en: 'You can unlock them later by asking a parent or other trusted adult for permission.',
-      es: 'Puedes desbloquearlas más adelante pidiendo permiso a una persona adulta de confianza.',
+      es: 'Puedes desbloquearlas más adelante pidiendo permiso a tu padre, madre o tutor.',
     },
     learnMore: { en: 'Learn more', es: 'Más información' },
   },
@@ -244,8 +101,8 @@ export const AFTER = {
   verify: {
     heading: { en: 'Verify your email', es: 'Verifica tu correo' },
     sent: {
-      en: `We sent a 6-digit verification code to ${SAMPLE.email}.`,
-      es: `Enviamos un código de verificación de 6 dígitos a ${SAMPLE.email}.`,
+      en: `We sent a 6-digit code to ${SAMPLE.email}.`,
+      es: `Enviamos un código de 6 dígitos a ${SAMPLE.email}.`,
     },
     enter: {
       en: `Enter it below. It expires in ${SAMPLE.minutes} minutes.`,
@@ -254,7 +111,8 @@ export const AFTER = {
     digit: { en: 'Verification code digit', es: 'Dígito del código de verificación' },
     resend: { en: 'Resend code', es: 'Reenviar código' },
     wrongEmail: { en: 'Wrong email?', es: '¿El correo no es correcto?' },
-    startAgain: { en: 'Start again', es: 'Empieza de nuevo' },
+    // Goes back to the email step with the address filled in.
+    startAgain: { en: 'Change it', es: 'Cámbialo' },
     startAgainEnd: { en: '.', es: '.' },
     otpLength: { en: 'Enter the 6-digit code.', es: 'Ingresa el código de 6 dígitos.' },
   },
@@ -271,7 +129,7 @@ export const AFTER = {
       en: 'Go back to the log-in page and try again.',
       es: 'Vuelve a la página de inicio de sesión e inténtalo de nuevo.',
     },
-    button: { en: 'Go to log-in', es: 'Ir a iniciar sesión' },
+    button: { en: 'Go to log-in', es: 'Ir al inicio de sesión' },
   },
   blocked: {
     heading: { en: 'We can’t finish your sign-up right now', es: 'Ahora no podemos completar tu registro' },
@@ -352,11 +210,43 @@ export const AFTER = {
       es: 'Puedes volver a iniciar sesión cuando quieras.',
     },
   },
+  // log-in (auth/login.hbs). The doc has the subtitle, Email or username, Log in, Continue with and the error.
+  login: {
+    welcome: { en: 'Welcome back!', es: '¡Qué bueno verte de nuevo!' },
+    subtitle: { en: 'Log in to your Endless Studios account.', es: 'Inicia sesión en tu cuenta de Endless Studios.' },
+    emailUsername: { en: 'Email or username', es: 'Correo o nombre de usuario' },
+    password: { en: 'Password', es: 'Contraseña' },
+    forgot: { en: 'Forgot your password?', es: '¿Olvidaste tu contraseña?' },
+    noAccount: { en: 'Don’t have an account yet?', es: '¿Aún no tienes una cuenta?' },
+    signUp: { en: 'Sign up', es: 'Regístrate' },
+    emailAlreadyExists: {
+      en: 'You already have an account with this email. Log in with your password, or with the Google, Microsoft or GitHub account you used before.',
+      es: 'Ya tienes una cuenta con este correo. Inicia sesión con tu contraseña o con la cuenta de Google, Microsoft o GitHub que usaste antes.',
+    },
+  },
+  // Sent instead of a code when someone signs up with an email that already has an account.
+  existingEmail: {
+    subject: { en: 'You already have an Endless Studios account', es: 'Ya tienes una cuenta de Endless Studios' },
+    hi: { en: `Hi ${SAMPLE.existingUsername},`, es: `Hola, ${SAMPLE.existingUsername}:` },
+    tried: {
+      en: `Someone just tried to create an Endless Studios account with this email address. You already have one, with the username ${SAMPLE.existingUsername}.`,
+      es: `Alguien acaba de intentar crear una cuenta de Endless Studios con este correo electrónico. Ya tienes una, con el nombre de usuario ${SAMPLE.existingUsername}.`,
+    },
+    you: {
+      en: 'If that was you, log in instead. If you forgot your password, you can reset it from the log-in page.',
+      es: 'Si fuiste tú, inicia sesión. Si olvidaste tu contraseña, puedes restablecerla desde la página de inicio de sesión.',
+    },
+    button: { en: 'Log in', es: 'Iniciar sesión' },
+    notYou: {
+      en: `If it wasn’t you, you can ignore this email: your account hasn’t changed. If you’re worried, email us at ${SUPPORT}.`,
+      es: `Si no fuiste tú, puedes ignorar este correo: tu cuenta no cambió. Si te preocupa, escríbenos a ${SUPPORT}.`,
+    },
+  },
   accessCard: {
     title: { en: 'Access code', es: 'Código de acceso' },
     description: {
       en: 'Got a code from a facilitator or game leader? Enter it to join.',
-      es: '¿Te dio un código una persona facilitadora o líder de juego? Ingrésalo para unirte.',
+      es: '¿Una persona facilitadora o líder de juego te dio un código? Ingrésalo para unirte.',
     },
     button: { en: 'Enter a code', es: 'Ingresar un código' },
   },
@@ -370,8 +260,8 @@ export const AFTER = {
     signUp: { en: 'Sign up', es: 'Registrarse' },
     joined: { en: `You joined ${SAMPLE.program}.`, es: `Te uniste a ${SAMPLE.program}.` },
     failed: {
-      en: 'That access code didn’t work. Check it with the person who gave it to you.',
-      es: 'Ese código de acceso no funcionó. Compruébalo con la persona que te lo dio.',
+      en: 'We can’t find that code. Check it and try again.',
+      es: 'No encontramos ese código. Revísalo y vuelve a intentarlo.',
     },
   },
   phone: {
@@ -384,7 +274,8 @@ export const AFTER = {
   },
   verifyEmail: {
     subject: { en: 'Your Endless Studios verification code', es: 'Tu código de verificación de Endless Studios' },
-    hi: { en: `Hi ${SAMPLE.username} 👋`, es: `Hola, ${SAMPLE.username} 👋` },
+    // The doc's email pattern: Hi {name}, everywhere, no emoji.
+    hi: { en: `Hi ${SAMPLE.username},`, es: `Hola, ${SAMPLE.username}:` },
     lines: [
       { en: 'You’re one step away from your Endless Studios account.', es: 'Estás a un paso de tener tu cuenta de Endless Studios.' },
       { en: 'Enter this verification code on the verification page.', es: 'Ingresa este código de verificación en la página de verificación.' },
@@ -405,7 +296,8 @@ export const AFTER = {
   },
   welcomeEmail: {
     subject: { en: 'Welcome to Endless Studios', es: 'Te damos la bienvenida a Endless Studios' },
-    hi: { en: `Hi ${SAMPLE.username} 👋`, es: `Hola, ${SAMPLE.username} 👋` },
+    // The doc's email pattern: Hi {name}, everywhere, no emoji.
+    hi: { en: `Hi ${SAMPLE.username},`, es: `Hola, ${SAMPLE.username}:` },
     ready: { en: 'Your Endless Studios account is ready.', es: 'Tu cuenta de Endless Studios está lista.' },
     username: {
       en: `Your username is ${SAMPLE.username}. You can log in with it or with your email.`,
@@ -414,6 +306,11 @@ export const AFTER = {
     workshop: {
       en: 'In the Workshop, you learn by making real video games with other people. You don’t need any experience: explore, try things out and go at your own pace.',
       es: 'En el Workshop aprendes creando videojuegos reales con otras personas. No necesitas experiencia: explora, prueba cosas y avanza a tu ritmo.',
+    },
+    // Google, Microsoft or GitHub sign-ups: the doc's line for them instead of "with it or with your email".
+    providerUsername: {
+      en: `Your username is ${SAMPLE.username}. You log in with your Google account.`,
+      es: `Tu nombre de usuario es ${SAMPLE.username}. Inicias sesión con tu cuenta de Google.`,
     },
     next: { en: 'Next time, log in here:', es: 'La próxima vez, inicia sesión aquí:' },
     ignore: {

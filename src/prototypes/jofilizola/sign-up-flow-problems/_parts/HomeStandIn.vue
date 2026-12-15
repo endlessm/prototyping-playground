@@ -4,9 +4,8 @@ import AccessCode from '~/components/shared/AccessCode.vue'
 import { AFTER, pick, type L } from './copy'
 
 // The app's home page, reduced to what the code problems need: the Access Code card in the right column, where the
-// home page has it (pages/index.vue). The feed and the rest of the page are left out. Before, the card shows the app's
-// strings; After, the doc's proposed copy from the Joining table.
-defineProps<{ after?: boolean }>()
+// home page has it (pages/index.vue). The feed and the rest of the page are left out. The card has
+// the doc's proposed copy from the Joining table.
 defineEmits<{ open: [] }>()
 const { locale } = useI18n()
 const t = (s: L) => pick(s, locale.value)
@@ -22,17 +21,9 @@ const t = (s: L) => pick(s, locale.value)
       </section>
       <section class="col-span-12 lg:col-span-3">
         <AccessCode
-          v-if="after"
           :title="t(AFTER.accessCard.title)"
           :description="t(AFTER.accessCard.description)"
           :button-text="t(AFTER.accessCard.button)"
-          @open="$emit('open')"
-        />
-        <AccessCode
-          v-else
-          :title="$t('access_code')"
-          :description="$t('access_code_if_you_are_part_of_a_program')"
-          :button-text="$t('i_have_a_code')"
           @open="$emit('open')"
         />
       </section>
