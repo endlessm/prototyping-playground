@@ -2,21 +2,29 @@
 
 This system renders the Endless Studios frontend's own Vue code: Nuxt UI 4 with the app's `app.config` customization and stylesheets. Follow the repository's working context.
 
-When a screen, flow or copy is for a specific kind of user, read [User types](context/user-types.md): the type's section in Part 1 and the overlap matrix in Part 3. If a learner under 18 can see the work, also read Safeguarding in Part 2. The tags show how strong the evidence is; Team or Desk alone is a hypothesis, so label designs that rest on one as assumptions.
+When a screen, flow or copy is for a specific kind of user, read [User types](context/user-types.md): the type's section in Part 1 and the overlap matrix in Part 3. If a learner under 18 can see the work, also read Safeguarding in Part 2. The tags show how strong the evidence is; Team or Desk alone is a hypothesis, so label designs that rest on one as assumptions. A `Field` tag marks what happened when a program ran. Where sources disagree, follow "Source conflicts" in Part 2.
 
-When a screen, flow or copy needs a concrete person to design or write for (setting, devices, language, messaging, channels), or a feature must be prioritized, read [Personas](context/personas.md): the persona's card and its decision test. Weigh each test by the persona's confidence, and never quote a placeholder as something a user said.
+When a screen, flow or copy needs a concrete person to design or write for (setting, devices, language, messaging, channels), or a feature must be prioritized, read [Personas](context/personas.md): the persona's card and its decision test. Weigh each test by the persona's confidence, and never quote a placeholder as something a user said. "Learner demographics" holds two datasets that disagree on ages, the learner surveys and the 2025 Impact Report: name the one a view uses.
 
 When deciding between design options, or reviewing a screen, flow or copy, read [Design principles](context/design-principles.md) and answer the review questions of the principles it touches. Safe before anything wins every conflict.
 
-When a view shows actions, controls or names that depend on a person's role, account type or age, read [Platform model](context/platform-model.md): "Choosing the person a view is for", the action's row in "Who can do what" and, for a restricted partner or digital youth account, "Gated actions".
+When a view shows actions, controls or names that depend on a person's role, account type or age, read [Platform model](context/platform-model.md): "Choosing the person a view is for", the action's row in "Who can do what" and, for a restricted partner or digital youth account, "Gated actions". For the order in which a partner's institution, codes and cohorts are created, read "Setting up a partner". Text marked Operations is how the team and partners work, not a rule the app enforces.
 
 When a view designs the proposed Organization, Team or Cohort roles (owners, managers, Org Educator, Org Reviewer, Independent Educator), who may award or strip them, or which Programs an Organization or Independent Team can run, read [Educator roles](context/educator-roles.md): "Rules for every role", the entity's table in "Roles" and "Mapping to today". Label such a view Proposed.
 
 When building or reviewing a view's frame, layout, components or styling, read [App conventions](context/app-conventions.md): "Decide first", then the sections for what the view uses. Rules marked Draft aren't in the app yet. The workspace's artifact theme doesn't apply to views.
 
-When a screen, flow or copy shows a program, its sessions or tasks, or how someone joins one, read [Programs](context/programs.md): the program's section in "The catalog", and "Enrolling today" or "Proposed enrollment" for the join control.
+When a screen, flow or copy shows a program, its sessions or tasks, or how someone joins one, read [Programs](context/programs.md): the program's section in "The catalog", and "Enrolling today" or "Proposed enrollment" for the join control. For the tools learners make with, read "Maker tools"; for the machines, accounts and connection a program needs, "Devices, accounts and connectivity"; for a session's slides, "What a session deck holds".
 
-When a screen shows skills, XP, levels, badges, certificates or credentials, read [Skills and recognition](context/skills-and-recognition.md): "Choosing labels", the taxonomy tables, and the Today and Proposed parts of the section the screen shows.
+When a screen shows skills, XP, levels, badges, certificates or credentials, read [Skills and recognition](context/skills-and-recognition.md): "Choosing labels", the taxonomy tables, and the Today and Proposed parts of the section the screen shows. The XP each program gives is in "XP the programs award", and the six microcredentials with their criteria in "Certificates and microcredentials". Text marked Team model is the Learning Experience team's documented method and Outside the app happens off the platform: neither is something the app does.
+
+When a screen, flow or copy shows Threadbare itself (its world, characters, quests or tools), names something from the game, or shows work on its way into the game, read [Threadbare](context/threadbare.md): "Words" for the name and its spelling, then "Canon", "How work gets into the game" or "What the game accepts" for what the view shows.
+
+When a view shows where the product is heading rather than what exists (the pathway from player to career, the always-on community, live services, mentorship, guilds, or AI in a learner's work), read [Learning model](context/learning-model.md): "Using this document" first, then the subject's section and its Today column. Label such a view Proposed unless Programs or Platform model shows the thing exists.
+
+When a view is for a partner organization running a program (getting started, cohorts and codes, preparing facilitators and devices, surveys, certificates, the debrief), read [Partner delivery](context/partner-delivery.md): "Decide first", the stage in "The partner's journey", and "What goes wrong" for the failure the view should prevent. Roles and permissions stay in Platform model.
+
+Programs, Skills and recognition, Platform model, Threadbare, Learning model and Partner delivery each end in a "Source conflicts" table. Where two sources disagree, show what the table says to show and leave the question open.
 
 When a view needs a string the app's locale files lack, or its copy is reviewed, read [Voice and tone](context/voice-and-tone.md): "Before writing a string", then Voice, Casing and Words, and Spanish when the view has an `es` state.
 
