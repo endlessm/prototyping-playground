@@ -7,16 +7,20 @@
   "systemId": "8x5spen6xtvp96a9",
   "order": [
     "Overview.vue",
-    "No link to log in.vue",
-    "Date of birth.vue",
-    "Too young.vue",
-    "Dead ends.vue",
-    "Username.vue",
-    "Codes.vue",
-    "Email step.vue",
-    "Verification link.vue",
-    "Welcome email.vue",
-    "Terms.vue",
-    "Developer text.vue"
+    "Sign up with email.vue",
+    "Sign up with email, teen.vue",
+    "Sign up with Google, Microsoft or GitHub.vue",
+    "Email that already has an account.vue",
+    "Google, Microsoft or GitHub, email has an account.vue",
+    "Too young to sign up.vue",
+    "Log in after the Terms change.vue",
+    "Too young at log-in.vue",
+    "Reset your password.vue",
+    "Can’t log in.vue",
+    "Verification link on another device.vue",
+    "Access code, signed out.vue",
+    "Sign-up link with a mistyped code.vue",
+    "Code link, signed in.vue",
+    "When something goes wrong.vue"
   ]
 }

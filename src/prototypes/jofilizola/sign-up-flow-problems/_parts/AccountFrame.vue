@@ -21,6 +21,7 @@ const { locale } = useI18n()
             color="neutral"
             size="sm"
             label="English"
+            @click="locale = 'en'"
             :class="locale === 'es' ? 'text-muted' : 'text-highlighted'"
           />
           <UButton
@@ -28,6 +29,7 @@ const { locale } = useI18n()
             color="neutral"
             size="sm"
             label="Español"
+            @click="locale = 'es'"
             :class="locale === 'es' ? 'text-highlighted' : 'text-muted'"
           />
         </div>
