@@ -76,6 +76,7 @@ When the person asks to add or change the human Manual, read [Manual: write-manu
 When the person is new to the studio, asks for a tour, or wants help making a first prototype, read [Welcome: get-started](src/modules/onboarding/skills/get-started/SKILL.md).
 When the person asks to create a prototype, or to create or edit its interactive views, read [Prototypes: build-prototype](src/modules/prototypes/skills/build-prototype/SKILL.md).
 When the person asks to rename, move, duplicate, archive, restore or delete a prototype, read [Prototypes: organize-prototype](src/modules/prototypes/skills/organize-prototype/SKILL.md).
+When the person asks for a new version of a view, to make a view versioned, or to write a direction for, pick, reject, compare or delete its versions, read [Prototypes: iterate-versions](src/modules/prototypes/skills/iterate-versions/SKILL.md).
 When the person asks to document a system component, or add its page and examples, read [Systems: document-component](src/modules/systems/skills/document-component/SKILL.md).
 When the person asks to set up a new design system by bringing a Vue app in or starting from Nuxt UI, or to adapt, replace or retire one, read [Systems: setup-design-system](src/modules/systems/skills/setup-design-system/SKILL.md).
 <!-- /studio:modules -->

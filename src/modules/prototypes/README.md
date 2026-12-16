@@ -209,7 +209,7 @@ A view whose leading comments hold `<!-- @lofi -->` is lo-fi: its components and
 
 ## Versions
 
-A view can have versions: attempts at one screen kept side by side instead of overwritten or copied loose. The file tree lists the view once; its page opens one version on the stage, with the others in the Versions strip under it. Views only: documents, canvases and diagrams have no versions. The Lab's versions (per-person copies of an app component) are a different thing; see the Lab's README.
+A view can have versions: attempts at one screen kept side by side instead of overwritten or copied loose. The file tree lists the view once; its page opens one version on the stage, with the others in the Versions strip under it. Views only: documents, canvases and diagrams have no versions. The Lab's versions (per-person copies of an app component) are a different thing; see the Lab's README. Agents work with versions through the [iterate-versions](skills/iterate-versions/SKILL.md) skill.
 
 ### On disk
 
