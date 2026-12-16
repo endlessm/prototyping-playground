@@ -92,14 +92,15 @@ const buckets = computed(() => [
     ),
   },
 ])
-const filterAuthors = (keys: string[]) =>
-  navigateTo({
+const filterAuthors = async (keys: string[]): Promise<void> => {
+  await navigateTo({
     query: {
       ...route.query,
       contributor: undefined,
       author: keys.length ? keys : undefined,
     },
   })
+}
 function toggleAuthor(key: string) {
   return filterAuthors(
     selected.value.includes(key)
