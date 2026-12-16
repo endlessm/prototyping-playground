@@ -48,20 +48,20 @@ const dismiss = () => {
   s.experience = null
 }
 
-const eyebrow = 'text-xs font-semibold text-muted uppercase'
+const eyebrow = 'text-sm font-medium text-muted'
 </script>
 
 <template>
   <section class="flex flex-col gap-4" aria-label="What’s next">
     <!-- Guest: the intent cards. -->
     <template v-if="slot === 'guest'">
-      <h2 class="text-xl text-highlighted">What brings you here?</h2>
+      <h2 class="text-lg text-highlighted">What brings you here?</h2>
       <IntentCards />
     </template>
 
     <!-- Signed in with no entry context: the app's own onboarding card, then the intent cards, which the spec leaves open. -->
     <template v-else-if="slot === 'choose'">
-      <h1 class="text-2xl text-highlighted md:text-4xl">Hi, {{ s.name }}. What brings you here?</h1>
+      <h1 class="text-3xl md:text-4xl text-highlighted">Hi, {{ s.name }}. What brings you here?</h1>
       <OnboardingCard @open-enrollment-modal="codeOpen = true" />
       <IntentCards />
       <UAlert color="neutral" variant="subtle" icon="i-lucide-circle-help" title="Open in the spec" description="What replaces the intent cards per persona once signed in. For now they navigate; a lens comes later." />
@@ -70,12 +70,12 @@ const eyebrow = 'text-xs font-semibold text-muted uppercase'
 
     <!-- During onboarding: the checklist mirror, linking into the page where each step happens. -->
     <template v-else-if="slot === 'checklist'">
-      <h1 class="text-2xl text-highlighted md:text-4xl">Hi, {{ s.name }}</h1>
+      <h1 class="text-3xl md:text-4xl text-highlighted">Hi, {{ s.name }}</h1>
       <UCard variant="bordered" :ui="{ body: 'p-0 sm:p-0' }">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
           <img :src="card.art" alt="" class="h-24 w-full flex-none object-cover sm:w-40" :class="card.pixel ? '[image-rendering:pixelated]' : ''" />
           <div class="flex min-w-0 flex-1 flex-col px-4 sm:px-0 sm:py-3">
-            <span class="font-heading text-lg font-semibold text-highlighted">{{ card.title }}</span>
+            <span class="font-heading text-base font-semibold text-highlighted">{{ card.title }}</span>
             <span class="text-sm text-muted">{{ card.line }}</span>
           </div>
           <UButton :to="href(card.to)" :label="card.cta" trailing-icon="i-lucide-arrow-right" class="mx-4 mb-4 flex-none self-start no-underline sm:mb-0 sm:ms-0 sm:self-center" />
@@ -91,7 +91,7 @@ const eyebrow = 'text-xs font-semibold text-muted uppercase'
       <UCard>
         <div class="flex flex-col gap-3">
           <span class="text-xs text-muted">{{ task.repo }} · #{{ task.id }}</span>
-          <span class="font-heading text-lg font-semibold text-highlighted">{{ task.title }}</span>
+          <span class="font-heading text-base font-semibold text-highlighted">{{ task.title }}</span>
           <div class="flex flex-wrap gap-2">
             <UButton href="https://github.com/endlessm/threadbare" target="_blank" label="Open on GitHub" icon="i-lucide-github" trailing-icon="i-lucide-external-link" class="no-underline" />
             <UButton :to="href('Contribute')" color="neutral" variant="outline" label="More tasks" class="no-underline" />
@@ -106,7 +106,7 @@ const eyebrow = 'text-xs font-semibold text-muted uppercase'
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
           <img :src="program.art" alt="" class="h-24 w-full flex-none object-cover sm:w-40" :class="program.pixel ? '[image-rendering:pixelated]' : ''" />
           <div class="flex min-w-0 flex-1 flex-col px-4 sm:px-0 sm:py-3">
-            <span class="font-heading text-lg font-semibold text-highlighted">{{ program.name }}</span>
+            <span class="font-heading text-base font-semibold text-highlighted">{{ program.name }}</span>
             <span class="text-sm text-muted">{{ s.flow === 'educator' ? 'Playbook 2 · Running your first session' : 'Session 3 · Tiles and maps' }}</span>
           </div>
           <UButton
@@ -137,7 +137,7 @@ const eyebrow = 'text-xs font-semibold text-muted uppercase'
       <UCard>
         <div class="flex flex-col gap-4">
           <span :class="eyebrow">{{ s.phase === 'complete' ? `You finished ${program.name}` : 'What’s next for you' }}</span>
-          <h2 class="text-2xl text-highlighted">Have you made a game before?</h2>
+          <h2 class="text-lg text-highlighted">Have you made a game before?</h2>
           <div class="flex flex-wrap gap-2">
             <UButton v-for="a in ANSWERS" :key="a.id" size="lg" color="neutral" variant="outline" :label="a.label" @click="answer(a.id)" />
           </div>
@@ -154,12 +154,12 @@ const eyebrow = 'text-xs font-semibold text-muted uppercase'
             <UButton size="xs" color="neutral" variant="ghost" icon="i-lucide-x" aria-label="Dismiss" @click="dismiss" />
           </div>
           <template v-if="s.experience === 'no'">
-            <h2 class="text-2xl text-highlighted">Start with a workshop</h2>
+            <h2 class="text-lg text-highlighted">Start with a workshop</h2>
             <p class="text-base text-default">Explore: Threadbare’s winter workshops start Dec 15. One hour on Saturdays, and you’ll change your first level in the first session.</p>
             <UButton :to="href('Program')" label="See the workshops" trailing-icon="i-lucide-arrow-right" class="self-start no-underline" @click="s.programId = 'explore-threadbare'" />
           </template>
           <template v-else>
-            <h2 class="text-2xl text-highlighted">Help make Threadbare</h2>
+            <h2 class="text-lg text-highlighted">Help make Threadbare</h2>
             <p class="text-base text-default">Threadbare is open source. Pick a good first issue: art, sound, code or translation.</p>
             <UButton :to="href('Game')" label="See contribution tasks" trailing-icon="i-lucide-arrow-right" class="self-start no-underline" @click="(s.gameId = 'threadbare'), (s.gameTab = 'contribute')" />
           </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useIsPrototypeArtifact, usePrototypeNavigate } from '#studio/prototype'
+import Frame from './Frame.vue'
 import SignUpModal from './SignUpModal.vue'
 import { FLOW_LABEL } from './data'
 import { reloadKeepingSession, useOnboarding } from './useOnboarding'
@@ -38,7 +39,7 @@ function restart() {
 </script>
 
 <template>
-  <slot />
+  <Frame><slot /></Frame>
 
   <SignUpModal v-model:open="wallOpen" />
 
@@ -54,6 +55,7 @@ function restart() {
           <dt class="text-muted">Flow</dt>
           <dd class="text-highlighted">{{ s.flow ? FLOW_LABEL[s.flow] : s.intent ? `Guest, intent: ${s.intent}` : 'None yet' }}</dd>
         </dl>
+        <USeparator />
         <UButton size="sm" color="neutral" variant="outline" label="Start over as a guest" icon="i-lucide-rotate-ccw" class="self-start" @click="restart" />
       </div>
     </template>

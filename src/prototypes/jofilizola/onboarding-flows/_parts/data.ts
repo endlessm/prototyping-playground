@@ -31,20 +31,24 @@ export const AVATARS = [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12]
 
 export type Persona = 'learn' | 'teach' | 'contribute'
 
-/** The three intent cards (guest home and direct sign-up). Play has no card: the surface around them is play. */
-export const INTENTS: { id: Persona; title: string; body: string; icon: string; art: string; to: string }[] = [
+/** The three intent choices (guest home and direct sign-up). Play has no card: the hero above them is play. */
+export const INTENTS: { id: Persona; title: string; short: string; body: string; cta: string; icon: string; art: string; to: string }[] = [
   {
     id: 'learn',
     title: 'I want to learn to make games',
-    body: 'Join a program or workshop and learn alongside other creators.',
+    short: 'learn to make games',
+    body: 'Join a program or a workshop and learn alongside other creators.',
+    cta: 'Find a program',
     icon: 'i-lucide-graduation-cap',
     art: coreThreadbare,
     to: 'Programs',
   },
   {
     id: 'teach',
-    title: 'I want to bring this to a class or program I run',
-    body: 'Training, lesson plans and fellow educators.',
+    title: 'I want to bring it to my class',
+    short: 'bring it to my class',
+    body: 'Training, playbooks for every session and other educators running the same programs.',
+    cta: 'Start with the training',
     icon: 'i-lucide-presentation',
     art: facilitators,
     to: 'Programs',
@@ -52,11 +56,23 @@ export const INTENTS: { id: Persona; title: string; body: string; icon: string; 
   {
     id: 'contribute',
     title: 'I want to contribute to the community',
-    body: 'Help make real games alongside the people behind them.',
+    short: 'contribute to the community',
+    body: 'Help make real games: art, sound, code, stories and translations.',
+    cta: 'See open tasks',
     icon: 'i-lucide-git-pull-request-arrow',
     art: exploreThreadbare,
     to: 'Contribute',
   },
+]
+
+/** What brings you here: the four choices in the home hero and the cards under it (Joana, 15 Dec 2026). Learn and
+ * Teach set the entry intent the flows use; Play and Make just go there, since neither needs an account. */
+export type HomeIntent = 'play' | 'learn' | 'teach' | 'make'
+export const HOME_INTENTS: { id: HomeIntent; label: string; title: string; body: string; cta: string; icon: string; to: string; persona?: Persona }[] = [
+  { id: 'play', label: 'Play', title: 'I want to play', body: 'Play games the community made, right in your browser. No account needed.', cta: 'Explore games', icon: 'i-lucide-gamepad-2', to: 'Games' },
+  { id: 'learn', label: 'Learn', title: 'I want to learn', body: 'Join a program or a workshop and learn alongside other creators.', cta: 'Find a program', icon: 'i-lucide-graduation-cap', to: 'Programs', persona: 'learn' },
+  { id: 'teach', label: 'Teach', title: 'I want to teach', body: 'Training, a playbook for every session, and educators running the same programs.', cta: 'Start with the training', icon: 'i-lucide-presentation', to: 'Programs', persona: 'teach' },
+  { id: 'make', label: 'Make', title: 'I want to make', body: 'Godot, Tailor and Endstar in your browser, and every other engine one click away.', cta: 'Open the tools', icon: 'i-lucide-hammer', to: 'Make' },
 ]
 
 export interface Cohort {
@@ -171,7 +187,41 @@ export const PROGRAMS: Program[] = [
   },
 ]
 
-export const programById = (id: string) => PROGRAMS.find((p) => p.id === id) ?? PROGRAMS[0]!
+PROGRAMS.push(
+  {
+    id: 'more-threadbare',
+    name: 'More: Threadbare',
+    tagline: 'Take on real issues from the Threadbare backlog, go on deep-dive quests or create new LoreQuests.',
+    makes: 'Real changes to Threadbare',
+    audience: 'learner',
+    art: exploreThreadbare,
+    pixel: true,
+    age: '15+',
+    format: ['Self-paced', 'Workshops'],
+    tags: ['Self-paced', 'Godot', 'Advanced'],
+    cohorts: [],
+    selfGuided: true,
+    credential: 'XP for every task',
+  },
+  {
+    id: 'explore-fairytales',
+    name: 'Explore: fAIrytales',
+    tagline: 'Build AI-assisted mini-games within the Threadbare world. In development.',
+    makes: 'AI-assisted mini-games',
+    audience: 'learner',
+    art: exploreThreadbare,
+    pixel: true,
+    age: '13+',
+    format: ['Workshops'],
+    tags: ['Workshops', 'AI', 'In development'],
+    cohorts: [],
+    credential: 'Certificate + ASU Intro to Game Making with AI',
+  },
+)
+
+/** The finder (copied from Program Discovery) names two programs differently. */
+const ALIAS: Record<string, string> = { 'endless-access-facilitators': 'facilitators', 'explorers-mastery-track': 'explorers' }
+export const programById = (id: string) => PROGRAMS.find((p) => p.id === (ALIAS[id] ?? id)) ?? PROGRAMS[0]!
 
 /** Partner join codes. Restricted (NDPA) accounts are pre-provisioned: the code is the whole wall. */
 export const CODES = {

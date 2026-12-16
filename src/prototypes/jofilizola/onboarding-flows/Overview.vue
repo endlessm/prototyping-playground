@@ -14,11 +14,27 @@ const SPINE = ['Entry', 'Guest exploration', 'Commitment triggers sign-up', 'Min
 const FLOWS = [
   { n: '1a', title: 'Restricted school learner', how: 'Programs → I have a code → EXPLORE-4821. No sign-up form: the code is the wall.', path: 'Programs' },
   { n: '1b', title: 'Partner learner, closed cohort', how: 'Programs → I have a code → MAPLE-7Q2K → sign up → cohort.', path: 'Programs' },
-  { n: '2a', title: 'Cold arrival, join a cohort', how: 'Home → “learn” card → Core: Threadbare → Join. Try a 2011 birth year for the parent step.', path: 'Home' },
+  { n: '2a', title: 'Cold arrival, join a cohort', how: 'Home → “Learn” → Programs (the finder) → Core: Threadbare → Join → the program page → Play Threadbare, the first task. Try a 2011 birth year for the parent step.', path: 'Home' },
   { n: '2b', title: 'Join a waitlist', how: 'Programs → Explore: Godot → waitlist. Lead capture, no account.', path: 'Program', preset: { programId: 'explore-godot' } },
   { n: '4', title: 'Comment on a game', how: 'Play Threadbare → write a comment → Sign up to post → back to the box, draft kept.', path: 'Game' },
-  { n: '5', title: 'Educator', how: 'Home → “bring this to a class” card → training → Join.', path: 'Home' },
+  { n: '5', title: 'Educator', how: 'Home → “Teach” → Programs, training first → Join.', path: 'Home' },
   { n: '6', title: 'Contributor', how: 'Contribute → Threadbare → Claim. As a young learner, see the gate and its exits.', path: 'Contribute' },
+]
+
+// What changed on 15 Dec 2026, from Joana's notes: a new Home, the nav by Play/Learn/Make/Contribute, and new pages.
+const NEW = [
+  { title: 'Home', body: 'A Workshop hero (Figma: Home) with “I want to play, learn, teach, make”, four compact intent cards, Start something now, then the feed with events, bounties, teams and tools beside it. A collapsible sidebar starting with Workshop; warmer stone neutrals.', to: 'Home' },
+  { title: 'Programs', body: 'Not “My Programs”: the program finder from Program Discovery. Every card opens the program, where people join.', to: 'Programs' },
+  { title: 'The program page', body: 'Home feed, Tasks by milestone with kinds and XP, Sessions (the room isn’t open yet), Resources, Members.', to: 'Cohort' },
+  { title: 'A real first task', body: 'Play Threadbare, shaped like a Workshop task: what to do, done when, rewards by skill, submit for review.', to: 'Task' },
+  { title: 'Make', body: 'Godot in the browser, Endstar, Backstitch, the Threadbare Tailor tools, then galleries of what makers made and this month’s challenge.', to: 'Make' },
+  { title: 'Start here', body: 'The one clear first step from the Phase II memo: a welcome video and seven short lessons that make a Threadbare quest. The hero’s Learn step lands here.', to: 'Start' },
+  { title: 'Lessons', body: 'Short lessons by mentors, each making one thing; filter by skill. Each opens a lesson page with Your turn.', to: 'Lessons' },
+  { title: 'Games collections', body: 'Learner games of the year and Games for Change arcade winners: each section on Play opens its own page.', to: 'Collection' },
+  { title: 'Safety and privacy', body: 'Plain-language safety and privacy for parents and educators, linked from the new footer. Draft for legal review.', to: 'Safety' },
+  { title: 'Explore Games', body: 'Featured: Threadbare, Neighborhoods and Endstar. Threadbare gets a Roadmap from its GitHub, suggestions by XP, and bounties that pay in the spotlight.', to: 'Games' },
+  { title: 'Resources', body: 'One library: everything from our programs and the best of the web, with filters and starter paths.', to: 'Resources' },
+  { title: 'Collaborate', body: 'People looking for a team, projects that need help, and jams.', to: 'Collaborate' },
 ]
 
 const MATRIX = [
@@ -39,7 +55,7 @@ export const system = { user: null }
         <UBadge color="secondary" variant="soft" label="Proposed" />
         <span class="text-sm font-medium text-muted">Plan Now · boundary consent model</span>
       </div>
-      <h1 class="text-3xl text-highlighted md:text-4xl">Onboarding flows</h1>
+      <h1 class="text-3xl md:text-4xl text-highlighted">Onboarding flows</h1>
       <p class="max-w-3xl text-lg text-default">
         Guests play and browse freely. Sign-up happens only when they commit to something, and afterwards they go straight back to it. Consent comes at the boundary, when work or identity leaves its cohort, never at sign-up and never in front of the first win.
       </p>
@@ -49,8 +65,20 @@ export const system = { user: null }
       </div>
     </header>
 
+    <section class="flex flex-col gap-4" aria-labelledby="new">
+      <h2 id="new" class="text-lg text-highlighted">New in this round</h2>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="x in NEW" :key="x.title">
+          <PrototypeLink :to="x.to" class="group flex h-full flex-col gap-1 rounded-xl bg-default p-4 no-underline ring-1 ring-default transition-colors duration-150 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none">
+            <span class="flex items-center justify-between gap-2 text-sm font-semibold text-highlighted">{{ x.title }}<UIcon name="i-lucide-arrow-right" class="size-4 text-dimmed group-hover:text-highlighted" /></span>
+            <span class="text-sm text-toned">{{ x.body }}</span>
+          </PrototypeLink>
+        </li>
+      </ul>
+    </section>
+
     <section class="flex flex-col gap-4" aria-labelledby="spine">
-      <h2 id="spine" class="text-xl text-highlighted">The spine</h2>
+      <h2 id="spine" class="text-lg text-highlighted">The spine</h2>
       <ol class="flex flex-wrap items-center gap-2">
         <li v-for="(step, i) in SPINE" :key="step" class="flex items-center gap-2">
           <UBadge :color="i === 2 || i === 6 ? 'secondary' : 'neutral'" :variant="i === 2 || i === 6 ? 'solid' : 'outline'" size="lg" :label="`${i + 1} ${step}`" />
@@ -60,7 +88,7 @@ export const system = { user: null }
     </section>
 
     <section class="flex flex-col gap-4" aria-labelledby="flows">
-      <h2 id="flows" class="text-xl text-highlighted">Walk a flow</h2>
+      <h2 id="flows" class="text-lg text-highlighted">Walk a flow</h2>
       <p class="text-sm text-muted">Each one starts you as a guest. The Prototype button in the corner shows who you are and starts over.</p>
       <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
         <PrototypeLink v-for="f in FLOWS" :key="f.n" :to="f.path" class="group block rounded-2xl no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" @click="start(f.preset)">
@@ -68,7 +96,7 @@ export const system = { user: null }
             <div class="flex items-start gap-4">
               <span class="flex size-10 flex-none items-center justify-center rounded-full bg-elevated font-heading text-sm font-semibold text-highlighted">{{ f.n }}</span>
               <span class="flex flex-col gap-1">
-                <span class="font-heading text-lg font-semibold text-highlighted">{{ f.title }}</span>
+                <span class="font-heading text-base font-semibold text-highlighted">{{ f.title }}</span>
                 <span class="text-sm text-default">{{ f.how }}</span>
               </span>
             </div>
@@ -78,7 +106,7 @@ export const system = { user: null }
     </section>
 
     <section class="flex flex-col gap-4" aria-labelledby="matrix">
-      <h2 id="matrix" class="text-xl text-highlighted">Where the boundary sits</h2>
+      <h2 id="matrix" class="text-lg text-highlighted">Where the boundary sits</h2>
       <UCard variant="bordered" :ui="{ body: 'p-0 sm:p-0' }" class="overflow-x-auto">
         <table class="w-full text-left text-sm">
           <thead class="bg-elevated">
@@ -101,12 +129,12 @@ export const system = { user: null }
 
     <UCard as="section" aria-labelledby="open">
       <template #header>
-        <h2 id="open" class="text-xl text-highlighted">Still open in the spec</h2>
+        <h2 id="open" class="text-lg text-highlighted">Still open in the spec</h2>
       </template>
       <ul class="list-disc space-y-1 ps-5 text-sm text-default">
         <li>Tier 2 (closed cohort) legal pass, which underpins the majority path.</li>
         <li>Workshop win: registration or attendance. Workshops (Flow 3) are Later and aren’t drawn.</li>
-        <li>How the platform learns a GitHub task was claimed or done.</li>
+        <li>How the Workshop learns a GitHub task was claimed or done.</li>
         <li>What replaces the intent cards per persona once signed in; navigate now, lens later.</li>
         <li>Dates, cohorts, games, bounties and tasks here are samples.</li>
       </ul>

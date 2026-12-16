@@ -6,21 +6,22 @@
 <!-- @studio-state jwa8kn56jz1677b6 After a program -->
 <!-- @studio-state jezcznn899q56w7k Recommendation -->
 <script setup lang="ts">
-import { usePrototypeArtifactHref } from '#studio/prototype'
 import AppSimplePage from '~/components/App/AppSimplePage.vue'
 import Feed from './_parts/Feed.vue'
+import Hero from './_parts/Hero.vue'
 import Rail from './_parts/Rail.vue'
 import Screen from './_parts/Screen.vue'
+import ForYou from './_parts/ForYou.vue'
 import WhatsNext from './_parts/WhatsNext.vue'
-import coreThreadbare from './_parts/art/core-threadbare.jpg'
 import { useOnboarding, usePreset, type State } from './_parts/useOnboarding'
 
-// Home, after the Figma Login frames (section 3036:4024): Guest, Direct sign up, Authenticated (checklist) and
-// Activated (inside an ongoing cohort), plus the After-program vacuum and its recommendation. Only the What's Next slot
-// changes between them; the feed and the rail stay. The page is the app's AppSimplePage inside its own frame.
+// Home, rebuilt from Joana's notes (15 Dec 2026) on the Figma Login frames' states (section 3036:4024). Less stuff,
+// one clear first step for who you are: the hero's "I want to" switcher sets who (play, learn, teach, make) and its
+// one first step; one section under it follows the same choice (ForYou); then New & noteworthy with a short column
+// beside it. "What brings you here?" and Start something now are gone (they repeated the switcher). Signed in, What's next takes the intent cards' place. One type scale throughout: section titles
+// text-lg, card titles text-base, body text-sm muted, meta text-xs. Cards are plain UCards at their own padding.
 const props = defineProps<{ preset?: Partial<State> }>()
 usePreset(props.preset)
-const href = usePrototypeArtifactHref()
 const { s } = useOnboarding()
 </script>
 
@@ -32,7 +33,7 @@ const ALL = ['account', 'conduct', 'intro', 'live', 'task']
 const GUEST = {}
 const DIRECT = { signedIn: true }
 const CHECKLIST = { ...COHORT, done: ['account', 'conduct'] }
-const ACTIVE = { ...COHORT, done: ALL, celebrated: true, avatar: null }
+const ACTIVE = { ...COHORT, done: ALL, celebrated: true, avatar: null, taskStatus: 'approved' as const }
 const AFTER = { ...COHORT, done: ALL, celebrated: true, phase: 'complete' as const }
 const REC = { ...COHORT, done: ALL, celebrated: true, phase: 'complete' as const, experience: 'no' as const }
 
@@ -51,28 +52,20 @@ export const states = [
 <template>
   <Screen>
     <AppSimplePage>
-      <!-- The Game banner, for guests only. Play never hits a wall, so the banner's one action is Play. -->
-      <template v-if="!s.signedIn" #hero>
-        <section class="relative flex min-h-64 flex-col justify-end overflow-hidden rounded-2xl bg-inverted p-6 md:p-8">
-          <img :src="coreThreadbare" alt="" class="absolute inset-0 size-full object-cover object-bottom opacity-40 [image-rendering:pixelated]" />
-          <div class="relative flex max-w-md flex-col gap-3">
-            <UBadge color="secondary" variant="solid" label="Play now · no account needed" class="self-start" />
-            <h1 class="text-3xl leading-tight text-inverted md:text-4xl">Annoy the sheep. Then make your own quest.</h1>
-            <p class="text-base text-inverted">Threadbare is an open-source adventure made by learners like you. Play it right here in your browser.</p>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <UButton :to="href('Game')" size="lg" icon="i-lucide-play" label="Play Threadbare" class="no-underline" @click="(s.gameId = 'threadbare'), (s.gameTab = 'comments')" />
-              <UButton :to="href('Games')" size="lg" color="neutral" variant="outline" :label="$t('explore_games')" class="no-underline" />
-            </div>
-          </div>
-        </section>
+      <!-- The generic hero, full width, flush under the top bar. -->
+      <template v-if="!s.signedIn" #header>
+        <Hero />
       </template>
 
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div class="flex min-w-0 flex-col gap-8 lg:col-span-8">
-          <WhatsNext />
-          <Feed />
+      <div class="flex flex-col gap-10 pb-8">
+        <ForYou v-if="!s.signedIn" />
+        <div v-else class="max-w-4xl"><WhatsNext /></div>
+
+        <!-- The community, with the column of things to join beside it. -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="flex min-w-0 flex-col gap-6 lg:col-span-8"><Feed /></div>
+          <aside class="flex flex-col gap-6 lg:col-span-4" aria-label="Events, bounties, teams and tools"><Rail /></aside>
         </div>
-        <aside class="lg:col-span-4" aria-label="Events and bounties"><Rail /></aside>
       </div>
     </AppSimplePage>
   </Screen>
