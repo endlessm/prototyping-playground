@@ -55,3 +55,39 @@ export function matchesSystem(
   )
   return Boolean(found) && prototype.systemId === found!.id
 }
+
+export function groupByAuthor(
+  manifest: Manifest,
+  prototypes: readonly ManifestPrototype[],
+  me: { key: string | null; studioId?: string },
+) {
+  const groups = new Map<
+    string,
+    {
+      key: string
+      maker: ReturnType<typeof makerOf>
+      isMe: boolean
+      items: ManifestPrototype[]
+    }
+  >()
+  for (const prototype of prototypes) {
+    const maker = makerOf(manifest, prototype)
+    const key = maker.id || maker.key
+    let group = groups.get(key)
+    if (!group) {
+      const isMe =
+        maker.id && me.studioId
+          ? maker.id === me.studioId
+          : maker.key === me.key
+      group = { key, maker, isMe, items: [] }
+      groups.set(key, group)
+    }
+    group.items.push(prototype)
+  }
+  return [...groups.values()].sort(
+    (a, b) =>
+      Number(b.isMe) - Number(a.isMe) ||
+      a.maker.name.localeCompare(b.maker.name) ||
+      a.key.localeCompare(b.key),
+  )
+}

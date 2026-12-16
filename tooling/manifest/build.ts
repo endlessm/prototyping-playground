@@ -46,6 +46,8 @@ export interface ManifestPrototype {
   systemId: string | null
   /** Archived prototypes are left out of the deployed site. */
   status: 'active' | 'archived'
+  /** A container made entirely of Lab component versions, not a gallery prototype. */
+  labOnly?: true
   /**
    * A copy waiting for an agent to rebuild it with another system (null for
    * none); it keeps its current system until then.
@@ -473,7 +475,7 @@ export function buildManifest(options: ManifestOptions): BuiltManifest {
           systemId,
           systemVersion(systems.find((system) => system.id === systemId)),
         )
-      prototypes.push({
+      const prototype: ManifestPrototype = {
         id,
         title: meta.title as string,
         contributor,
@@ -493,7 +495,8 @@ export function buildManifest(options: ManifestOptions): BuiltManifest {
             stale: thumbnail.state === 'stale',
           },
         }),
-      })
+      }
+      prototypes.push(prototype)
       artifacts[id] = []
       const files = arrangedFiles(dir, parseOrder(meta.order) ?? [])
       // Versioned views, by folder, with their version files as found.
@@ -634,6 +637,11 @@ export function buildManifest(options: ManifestOptions): BuiltManifest {
           artifact.title = `${view.title} · ${view.versions.find((version) => version.number === number)!.name}`
         }
       }
+      if (
+        artifacts[id].length &&
+        artifacts[id].every(({ labVersion }) => labVersion)
+      )
+        prototype.labOnly = true
     }
 
   return {

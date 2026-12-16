@@ -72,6 +72,39 @@ afterEach(() => {
 })
 
 describe('the manifest', () => {
+  test('marks only dedicated Lab version containers without removing their Lab entries', () => {
+    prototype('bernardo/dedicated', {
+      studioId: 'vrsn000000000001',
+      title: 'Plainly named',
+    })
+    prototype('bernardo/mixed', {
+      studioId: 'vrsn000000000002',
+      title: 'Looks like versions',
+    })
+    prototype('bernardo/empty', { studioId: 'vrsn000000000003' })
+    const marker =
+      '<!-- @lab-version ' + SYSTEM + ' sample-component abc1234 -->'
+    write(
+      'bernardo/dedicated/Version.vue',
+      view('vrsn100000000001', marker + '\n<template><p /></template>'),
+    )
+    write(
+      'bernardo/mixed/Version.vue',
+      view('vrsn100000000002', marker + '\n<template><p /></template>'),
+    )
+    write('bernardo/mixed/Scene.vue', view('vrsn100000000003'))
+
+    const { manifest, problems } = build()
+    expect(problems).toEqual([])
+    expect(
+      manifest.prototypes.filter(({ labOnly }) => labOnly).map(({ id }) => id),
+    ).toEqual(['vrsn000000000001'])
+    expect(manifest.labVersions?.map(({ id }) => id).sort()).toEqual([
+      'vrsn100000000001',
+      'vrsn100000000002',
+    ])
+  })
+
   test('[CL-103] [CL-116] lists prototypes and their artifacts in file-tree order, from every folder', () => {
     prototype('bernardo/tracer', { studioId: 'tracer0000000001' })
     write('bernardo/tracer/Zebra.vue', view('vzbr000000000001'))
