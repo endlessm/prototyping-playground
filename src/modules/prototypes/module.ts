@@ -35,6 +35,10 @@ export default {
       path: 'skills/organize-prototype/',
       when: 'asks to rename, move, duplicate, archive, restore or delete a prototype',
     },
+    {
+      path: 'skills/iterate-versions/',
+      when: 'asks for a new version of a view, to make a view versioned, or to write a direction for, pick, reject, compare or delete its versions',
+    },
   ],
   content: 'src/prototypes',
   references: 'references.ts',

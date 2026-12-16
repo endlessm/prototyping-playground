@@ -31,10 +31,13 @@ describe('the Prototypes module’s agent skills', () => {
     expect(text).not.toMatch(/asChild|Base UI|\.tsx|pnpm/)
   })
 
-  test('[VER-61] build-prototype says how to iterate with versions: read the Next direction, make the version with the command, leave statuses alone', () => {
-    const text = skill('build-prototype')
+  test('[VER-61] iterate-versions says how to iterate with versions: read the Next direction, make the version with the command, leave statuses alone', () => {
+    expect(prototypes.skills).toContainEqual(
+      expect.objectContaining({ path: 'skills/iterate-versions/' }),
+    )
+    const text = skill('iterate-versions')
+    expect(text).toMatch(/^---\r?\nname: iterate-versions\r?\ndescription: /)
     for (const topic of [
-      '## Iterating with versions',
       'yarn studio versions src/prototypes/',
       'next.direction',
       '`yarn studio versions <view> next`',
@@ -42,8 +45,17 @@ describe('the Prototypes module’s agent skills', () => {
       'Never change a status unless the person asks',
       'Make versioned',
       'only when the person asks',
+      'Never copy a version file yourself',
+      'yarn studio identity-audit',
     ])
       expect(text).toContain(topic)
+    expect(text).not.toMatch(/pnpm/)
+  })
+
+  test('[VER-61] build-prototype sends versions to iterate-versions', () => {
+    const text = skill('build-prototype')
+    expect(text).toContain('## Iterating with versions')
+    expect(text).toContain('(../iterate-versions/SKILL.md)')
   })
 
   test('[PR-166] organize-prototype covers rename, move, duplicate, archive, restore, the previewed delete command, and checking links', () => {
