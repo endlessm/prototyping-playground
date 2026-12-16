@@ -8,6 +8,8 @@ defineProps<{
   keyOf: (item: T) => string
   /** The list's accessible name. */
   label: string
+  /** Fit as many cards as the available collection width permits. */
+  autoFill?: boolean
 }>()
 defineSlots<{
   card: (props: { item: T }) => unknown
@@ -27,7 +29,12 @@ const view = useCollectionView()
   <ul
     v-else
     :aria-label="label"
-    class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
+    class="grid"
+    :class="
+      autoFill
+        ? 'grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-4'
+        : 'grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
+    "
   >
     <li v-for="item in items" :key="keyOf(item)">
       <slot name="card" :item="item" />

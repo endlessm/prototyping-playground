@@ -18,7 +18,11 @@ const props = defineProps<{
    */
   image?: string | null
 }>()
-defineSlots<{ meta?: () => unknown; menu?: () => unknown }>()
+defineSlots<{
+  placeholder?: () => unknown
+  meta?: () => unknown
+  menu?: () => unknown
+}>()
 const { t } = useI18n()
 const metaId = useId()
 
@@ -64,7 +68,9 @@ watch(
           class="relative grid aspect-[16/10] w-full place-items-center border-b border-default bg-elevated text-dimmed"
           data-card-media
         >
-          <UIcon :name="props.icon" class="size-6" aria-hidden="true" />
+          <slot name="placeholder"
+            ><UIcon :name="props.icon" class="size-6" aria-hidden="true"
+          /></slot>
           <!-- Decorative: the card's link is named by its title. -->
           <img
             v-if="props.image && failed !== props.image"

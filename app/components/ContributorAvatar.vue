@@ -6,6 +6,7 @@ const props = defineProps<{
   name: string
   github?: string
   avatar?: string
+  size?: '3xs' | 'xs'
 }>()
 const base = useRuntimeConfig().app.baseURL
 const GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i
@@ -34,7 +35,7 @@ const src = computed(() => {
     :key="src"
     :src="src"
     :text="initials"
-    size="3xs"
+    :size="size ?? '3xs'"
     aria-hidden="true"
     referrerpolicy="no-referrer"
   />

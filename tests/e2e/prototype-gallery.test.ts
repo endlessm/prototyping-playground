@@ -74,7 +74,8 @@ async function openGallery(page: Page, url: string, query = '') {
   )
 }
 
-const gallery = (page: Page) => page.getByRole('list', { name: 'Prototypes' })
+const gallery = (page: Page) =>
+  page.getByRole('region', { name: 'Prototypes by author' })
 const archived = (page: Page) => page.getByRole('region', { name: 'Archived' })
 // The titles in a list, in order: each card's or row's link is named by
 // its title, and described by who made it and when.
@@ -137,7 +138,7 @@ describe('the gallery on the dev server, as Ben', () => {
     cpSync(FIXTURES, content, { recursive: true })
     await expect
       .poll(() => titles(gallery(page)), { timeout: 30_000 })
-      .toEqual(['Settings Panel', 'Onboarding', 'Checkout Flow', 'Empty Box'])
+      .toEqual(['Settings Panel', 'Onboarding', 'Empty Box', 'Checkout Flow'])
   })
 
   test('[SH-123] contributor links filter active and archived prototypes locally', async () => {
@@ -152,7 +153,7 @@ describe('the gallery on the dev server, as Ben', () => {
     expect(await archived(page).count()).toBe(0)
   })
 
-  test('[PR-01] [PR-02] [PR-04] [SH-100] [SH-103] cards, newest first, show who made each and when', async () => {
+  test('[PR-01] [PR-02] [PR-04] [SH-100] [SH-103] cards group by author, showing your group first and newest cards first', async () => {
     const page = await offline(await newPage())
     await openGallery(page, studio.url)
     expect(await page.title()).toBe(`Prototypes — ${studioName}`)
@@ -163,12 +164,14 @@ describe('the gallery on the dev server, as Ben', () => {
     )
     await expect
       .poll(() => titles(gallery(page)))
-      .toEqual(['Settings Panel', 'Onboarding', 'Checkout Flow', 'Empty Box'])
+      .toEqual(['Settings Panel', 'Onboarding', 'Empty Box', 'Checkout Flow'])
     const card = item(page, 'Onboarding')
-    expect(await card.getByText('Ben', { exact: true }).count()).toBe(1)
+    const ben = page.getByRole('region', { name: 'Ben Okafor' })
+    await visible(ben.getByRole('heading', { name: 'Ben Okafor' }))
+    expect(await ben.getByText('You', { exact: true }).count()).toBe(1)
     expect(await card.getByText('Oct 25, 2026').count()).toBe(1)
     // The GitHub photo failed to load: the initials stand in.
-    await visible(card.getByText('BO', { exact: true }))
+    await visible(ben.getByText('BO', { exact: true }))
 
     // The whole card is the link. The address changes only once the
     // prototype's page has loaded, which on a cold dev server takes seconds.
@@ -199,8 +202,41 @@ describe('the gallery on the dev server, as Ben', () => {
     await page.reload()
     await visible(item(page, 'Checkout Flow').getByText('Ada · Oct 20, 2026'))
     await page.getByRole('button', { name: 'Cards' }).click()
-    // Cards show the maker's picture; rows don't.
-    await visible(item(page, 'Checkout Flow').getByText('AL', { exact: true }))
+    // The avatar belongs to the group; the card still links to its prototype.
+    await visible(
+      page
+        .getByRole('region', { name: 'Ada Lovelace' })
+        .getByText('AL', { exact: true }),
+    )
+    await visible(
+      item(page, 'Checkout Flow').getByRole('link', { name: 'Checkout Flow' }),
+    )
+  })
+
+  test('author chips combine with search and preserve the group order', async () => {
+    cpSync(FIXTURES, content, { recursive: true })
+    const page = await offline(await newPage())
+    await openGallery(page, studio.url)
+    const authors = page.getByRole('group', { name: 'Authors' })
+    const you = authors.getByRole('button', { name: 'You' })
+    const ada = authors.getByRole('button', { name: 'Ada Lovelace' })
+    await visible(you)
+    await ada.click()
+    await expect.poll(() => titles(gallery(page))).toEqual(['Checkout Flow'])
+    await expect.poll(() => ada.getAttribute('aria-pressed')).toBe('true')
+    await expect
+      .poll(() => new URL(page.url()).searchParams.getAll('author'))
+      .toEqual(['ada'])
+    await you.click()
+    await expect
+      .poll(() => titles(gallery(page)))
+      .toEqual(['Settings Panel', 'Onboarding', 'Empty Box', 'Checkout Flow'])
+    await search(page).fill('onboard')
+    await expect.poll(() => titles(gallery(page))).toEqual(['Onboarding'])
+    expect(new URL(page.url()).searchParams.getAll('author').sort()).toEqual([
+      'ada',
+      'ben',
+    ])
   })
 
   test('[PR-06] search by title, contributor or folder, kept in the address without adding history', async () => {
@@ -248,7 +284,9 @@ describe('the gallery on the dev server, as Ben', () => {
 
     await openGallery(page, studio.url, '?system=retired-kit')
     await visible(page.getByText('No matches'))
-    await visible(page.getByText('Try a different search or system.'))
+    await visible(
+      page.getByText('Try a different search or change your filters.'),
+    )
     await page.getByRole('button', { name: 'Filters, 1 active' }).click()
     await expect
       .poll(() => page.getByRole('combobox', { name: 'System' }).textContent())
@@ -424,7 +462,7 @@ describe('the gallery on the deployed site', () => {
     await openGallery(page, site.url)
     await expect
       .poll(() => titles(gallery(page)))
-      .toEqual(['Settings Panel', 'Onboarding', 'Checkout Flow', 'Empty Box'])
+      .toEqual(['Checkout Flow', 'Settings Panel', 'Onboarding', 'Empty Box'])
     expect(await archived(page).count()).toBe(0)
     expect(await newButton(page).count()).toBe(0)
     await item(page, 'Onboarding').hover()

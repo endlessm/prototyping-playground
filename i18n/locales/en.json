@@ -96,6 +96,12 @@
       "title": "Prototypes",
       "subtitle": "Explore ideas, build interactive prototypes, and document your thinking.",
       "search": "Search prototypes",
+      "byAuthor": "Prototypes by author",
+      "authors": "Authors",
+      "allAuthors": "All",
+      "you": "You",
+      "unknownAuthor": "Unknown author",
+      "authorCount": "No prototypes | 1 prototype | {count} prototypes",
       "searchPlaceholder": "Search",
       "clear": "Clear search",
       "filters": "Filters",
@@ -106,7 +112,7 @@
       "emptyLocal": "A working sketch of an idea: real screens you can click through.",
       "emptyDeployed": "Prototypes your team makes will show up here.",
       "noMatches": "No matches",
-      "noMatchesHint": "Try a different search or system.",
+      "noMatchesHint": "Try a different search or change your filters.",
       "viewAll": "View all prototypes"
     },
     "new": {

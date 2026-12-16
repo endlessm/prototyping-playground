@@ -43,7 +43,12 @@ scenario(
     await page.goto(`${url}prototypes?q=nothing-like-this`)
     await expect
       .poll(
-        () => page.getByText('Try a different search or system.').isVisible(),
+        () =>
+          page
+            .getByText(
+              /Try a different search or (system|change your filters)\./,
+            )
+            .isVisible(),
         {
           timeout: 60_000,
         },
