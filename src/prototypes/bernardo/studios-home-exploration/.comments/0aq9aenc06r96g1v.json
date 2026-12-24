@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "0aq9aenc06r96g1v",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "heading",
+    "label": "Heading \"Learn by making.One small thing at a ti…\"",
+    "at": {
+      "x": 0.0724,
+      "y": 0.1819
+    },
+    "selector": "#v-1",
+    "tag": "h1",
+    "path": ".kit-container > .h1-head > .hcp-copy > .kit-heading > h1#v-1",
+    "text": "Learn by making.One small thing at a time.",
+    "box": {
+      "left": 767,
+      "top": 260,
+      "width": 604,
+      "height": 121,
+      "viewport": 2154
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-23T21:55:56.430Z",
+  "messages": [
+    {
+      "id": "ppddmq19xps1cj6d",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Titulos tem que ser maior",
+      "createdAt": "2026-12-22T23:50:52.712Z"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "t2w17d4j1q6zr6j5",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Make your first game · Lesson 7Workshop…\"",
+    "at": {
+      "x": 0.9969,
+      "y": 0.009
+    },
+    "selector": "div.hl-place",
+    "tag": "div",
+    "path": ".kit-section > .kit-body > .kit-container > .h1-stage > .hl-place",
+    "text": "Make your first game · Lesson 7WorkshopPlayLearnMakeContribute0:00 / 4:00Lesson 7 of 7 · 4 minShare it and play a frien…",
+    "box": {
+      "left": 510,
+      "top": 655,
+      "width": 1120,
+      "height": 584,
+      "viewport": 2154
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-23T21:55:54.163Z",
+  "messages": [
+    {
+      "id": "7g7bdn6kbqryefn5",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "faz essas bordas não serem arredondadas e interagirem com o background de grid",
+      "createdAt": "2026-12-22T23:49:45.981Z"
+    }
+  ]
+}

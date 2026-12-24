@@ -1,0 +1,34 @@
+{
+  "order": [
+    "gdrvznypmvpccpce",
+    "jzywtv25b66yvg89",
+    "nqh4gpqc8527cv2a",
+    "xjcwf17zv4q4vqjv",
+    "dtv1acq4hszd9f2t",
+    "z114xqngsgpkabk2",
+    "75pe7kqnfh7r7g8r",
+    "20wqehsteeptqs7a",
+    "xnj4na28c0892cq0",
+    "07nyjstt772qjtp8",
+    "xg7gqfxq5bmjrhyb"
+  ],
+  "direction": {
+    "jzywtv25b66yvg89": "One world: the four choices are four places on one wide scene. Choosing one travels along the orthogonal lines to it. Contribute as a board where the requests are pinned.",
+    "xjcwf17zv4q4vqjv": "The lesson draws itself: centred headline and switch, one wide quiet window under it, where a small creature of our own is drawn in 12 steps beside a track with a moving progress line. Click a step or pick one of four colours.",
+    "dtv1acq4hszd9f2t": "Four sheets: the four choices are four tall sheets of paper side by side, each in its own colour with its word set very large. The chosen one opens wide and shows its content; the others narrow to their word. On a phone they stack and open like an accordion.",
+    "z114xqngsgpkabk2": "Side by side, big object: a 5:7 split, start-aligned headline on the left, and on the right one large stage that runs off the page's edge and changes with the choice: the creature you paint, a playbook opened on its first spread, a fan of real game covers, three request sheets lying on each other.",
+    "75pe7kqnfh7r7g8r": "Grid hero, from the Paper file: a 56px grid behind everything, where cells softly light up in the choice's colour, as full cells and as smaller squares inside them. The four choices are a large word menu snapped to the grid's cells, under a plain top bar. Picking a word sends a pulse through the grid from that word and swaps the words in the new colour.",
+    "20wqehsteeptqs7a": "The Paper file's comments, on v07's grid hero. Play: a small game on the grid (a square that bounces off the words, bumped with the cursor, catching lit squares) and a row of game cards at the bottom. Learn: one word of the headline keeps being retyped, a handful of origami skill cards float beside the words, and the lesson window sits under them. Teach: a person climbs out of the main button, walks the grid and turns its cells into classrooms, then learners pour in from one cell. Contribute: Help is lowered into place on a thread, three cursors keep changing the words and the button, and three cards float under them.",
+    "xnj4na28c0892cq0": "Bernardo's notes on v08. Everywhere: the lit squares take the colours of the active word's gradient, there are more of them and they move a little faster, with controls for how many and how fast. Play: another game, one where clicking something wins. Learn: the pulse plays when Learn is picked, the word that changes shows it is about to, and the origami cards are larger, in different places and different cards each time. Teach: the story loops (a class is made and taught, it ends, the next one is made somewhere else) and comes in three looks. Contribute: Help comes down a little slower, people do more to the hero (one walks through a door that opens in the Monthly Challenge card), the three cards are drawn as what they are, and a row of requests runs to the screen's edges.",
+    "07nyjstt772qjtp8": "Before the hero, an opening made from the Logo Explorations: the logo stays still in the middle while its material changes, faster and faster, and ends on Clay. Then it flies to the top bar and becomes the site's own logo, while a ring of squares cut from the same materials runs out from it and uncovers v09's grid hero.",
+    "gdrvznypmvpccpce": "Side by side: the switch and the words on the left, each choice's content large on the right and running off the page's edge. Contribute as three plain sentences, one per kind.\n\nBernardo's notes on v08. Everywhere: the lit squares take the colours of the active word's gradient, there are more of them and they move a little faster, with controls for how many and how fast. Play: another game, one where clicking something wins. Learn: the pulse plays when Learn is picked, the word that changes shows it is about to, and the origami cards are larger, in different places and different cards each time. Teach: the story loops (a class is made and taught, it ends, the next one is made somewhere else) and comes in three looks. Contribute: Help comes down a little slower, people do more to the hero (one walks through a door that opens in the Monthly Challenge card), the three cards are drawn as what they are, and a row of requests runs to the screen's edges.\n\nv09 on a grid half again as dense: cells of 37 pixels where they were 56. The menu keeps its size and takes 21 cells by 2, and every card, window and classroom is sized in the new cells, so their edges still fall on the grid's lines.",
+    "xg7gqfxq5bmjrhyb": "v09 on a grid half again as dense: cells of 37 pixels where they were 56. The menu keeps its size and takes 21 cells by 2, and every card, window and classroom is sized in the new cells, so their edges still fall on the grid's lines."
+  },
+  "status": {
+    "nqh4gpqc8527cv2a": "rejected",
+    "gdrvznypmvpccpce": "picked",
+    "xjcwf17zv4q4vqjv": "rejected",
+    "dtv1acq4hszd9f2t": "rejected",
+    "z114xqngsgpkabk2": "rejected"
+  }
+}

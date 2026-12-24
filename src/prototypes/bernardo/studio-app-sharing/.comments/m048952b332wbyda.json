@@ -22,7 +22,11 @@
       "viewport": 2236
     }
   },
-  "status": "open",
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T15:43:04.770Z",
   "messages": [
     {
       "id": "fyf0sq8s7sn2d7pg",
@@ -31,6 +35,15 @@
       },
       "body": "ask claude tme que ser oipcional",
       "createdAt": "2026-12-11T18:13:20.799Z"
+    },
+    {
+      "id": "b6c3559p3g30mcg0",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/CommentThread.vue: Claude is now optional. The Ask Claude button is gone; a reply goes to people by default, and a sparkles toggle beside the reply box sends that one message to Claude too (the box then says Ask Claude…). Replies in a thread Claude already answered also need the toggle. Send to Claude for several selected comments stays.",
+      "createdAt": "2026-12-15T15:42:53.576Z"
     }
   ]
 }

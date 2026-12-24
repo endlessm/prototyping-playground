@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "r47mertwszbzkq8c",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "navigation",
+    "label": "Navigation \"Site\"",
+    "at": {
+      "x": 0.4855,
+      "y": 0.8889
+    },
+    "selector": "nav.kit-bar-choices",
+    "tag": "nav",
+    "path": "div > .kit-bar-wrap > .kit-bar > .kit-bar-row > .kit-bar-choices",
+    "text": "LearnTeachPlayContribute",
+    "box": {
+      "left": 606,
+      "top": 14,
+      "width": 848,
+      "height": 36,
+      "viewport": 2154
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-23T21:55:49.553Z",
+  "messages": [
+    {
+      "id": "50gjv3zjs2np2msm",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Remove esse menu aqui de cima. ele está duplicado",
+      "createdAt": "2026-12-22T23:46:34.469Z"
+    }
+  ]
+}

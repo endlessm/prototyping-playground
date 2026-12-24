@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import s from './hifi.module.css'
-
 const props = defineProps<{ mark: 'new' | 'edited' }>()
 const label = props.mark === 'new' ? 'New' : 'Edited'
 </script>
 
 <template>
-  <span :class="[s.changeMark, mark === 'new' ? s.changeMarkNew : s.changeMarkEdited]" :title="label" role="img" :aria-label="label" />
+  <UTooltip :text="label">
+    <UChip
+      standalone
+      inset
+      size="3xs"
+      :color="mark === 'new' ? 'success' : 'warning'"
+      role="img"
+      :aria-label="label"
+      class="ms-auto"
+    />
+  </UTooltip>
 </template>

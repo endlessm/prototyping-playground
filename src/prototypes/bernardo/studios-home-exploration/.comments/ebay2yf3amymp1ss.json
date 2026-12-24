@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "ebay2yf3amymp1ss",
+  "artifact": "kt980qrg774da3rc",
+  "artifactTitle": "FAQ · v01",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:55.459Z",
+  "messages": [
+    {
+      "id": "kkh84mqjka1g541e",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "exemplos de faq https://21st.dev/community/components/s/faq",
+      "createdAt": "2026-12-22T14:30:51.669Z"
+    },
+    {
+      "id": "3rrfqrk1fmpxq5c1",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Looked at them. FAQ v04 is two quiet lists, v05 is a card file, and v06 is questions in large type that open in place.",
+      "createdAt": "2026-12-22T22:32:29.553Z"
+    }
+  ]
+}

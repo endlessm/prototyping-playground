@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "9xzdqrcnanrnq9ge",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "paragraph",
+    "label": "Paragraph \"Welcome to the Workshop\"",
+    "at": {
+      "x": 0.5318,
+      "y": 0.5714
+    },
+    "selector": "p.h1-eyebrow",
+    "tag": "p",
+    "path": ".kit-section > .kit-body > .kit-container > .h1-head > .h1-eyebrow",
+    "text": "Welcome to the Workshop",
+    "box": {
+      "left": 983,
+      "top": 145,
+      "width": 173,
+      "height": 21,
+      "viewport": 2154
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-23T21:55:49.965Z",
+  "messages": [
+    {
+      "id": "46zvf66j25anqn35",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "remove esse texto",
+      "createdAt": "2026-12-22T23:46:42.414Z"
+    }
+  ]
+}

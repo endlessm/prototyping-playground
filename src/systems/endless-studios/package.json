@@ -16,6 +16,7 @@
     "@vueuse/core": "^14.3.0",
     "axios": "0.21.4",
     "date-fns": "^4.1.0",
+    "dialkit": "^2.2.1",
     "dompurify": "^3.3.0",
     "linkify-html": "~4.2",
     "linkifyjs": "~4.2",

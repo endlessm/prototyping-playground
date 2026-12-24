@@ -4880,6 +4880,7 @@ __metadata:
     "@vueuse/core": "npm:^14.3.0"
     axios: "npm:0.21.4"
     date-fns: "npm:^4.1.0"
+    dialkit: "npm:^2.2.1"
     dompurify: "npm:^3.3.0"
     linkify-html: "npm:~4.2"
     linkifyjs: "npm:~4.2"

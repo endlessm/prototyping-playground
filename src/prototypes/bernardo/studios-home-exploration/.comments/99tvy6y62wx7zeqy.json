@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "99tvy6y62wx7zeqy",
+  "artifact": "2dr79dc66ae8hwdw",
+  "artifactTitle": "01 Prism landing",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Endless Studios\"",
+    "at": {
+      "x": 0.0602,
+      "y": 0.1552
+    },
+    "selector": "div.eyebrow:nth-of-type(1)",
+    "tag": "div",
+    "path": ".flex-1 > .concept > .prism > .prism-copy > .eyebrow",
+    "text": "Endless Studios",
+    "box": {
+      "left": 1095,
+      "top": 125,
+      "width": 142,
+      "height": 29,
+      "viewport": 2124
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T13:36:33.370Z",
+  "messages": [
+    {
+      "id": "js370egnvzensmhp",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "remove isso",
+      "createdAt": "2026-12-17T13:56:06.164Z"
+    }
+  ]
+}

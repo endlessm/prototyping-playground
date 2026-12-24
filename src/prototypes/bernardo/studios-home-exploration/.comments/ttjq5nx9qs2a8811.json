@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "ttjq5nx9qs2a8811",
+  "artifact": "nkvz5v8p91f2wt5w",
+  "artifactTitle": "Next build · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element <span.nb-xp-token>",
+    "at": {
+      "x": 0.8043,
+      "y": 0.7961
+    },
+    "selector": "span.nb-xp-token:nth-of-type(1)",
+    "tag": "span",
+    "path": ".nb1-stage > .nb-xp > .nb-xp-task > .nb-xp-reward > .nb-xp-token",
+    "text": "",
+    "box": {
+      "left": 668,
+      "top": 911,
+      "width": 40,
+      "height": 40,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:36.776Z",
+  "messages": [
+    {
+      "id": "3yjnsmj4228mngg9",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "coloca aqui a imagem do subdominio correto",
+      "createdAt": "2026-12-22T13:56:06.849Z"
+    },
+    {
+      "id": "rgyztjwraag5wwxa",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "The XP now carries the origami piece of its own skill, Aesthetics & Visual Design, in Next build v04 to v06.",
+      "createdAt": "2026-12-22T22:32:23.867Z"
+    }
+  ]
+}

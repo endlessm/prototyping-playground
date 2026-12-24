@@ -49,6 +49,8 @@ export type StudiosOptions = {
   sample?: StudiosSample;
   /** Wrap the screen in the app's sidebar, top bar and footer (`runtime/AppShell.vue`). Off by default. */
   shell?: boolean;
+  /** Experimental top navigation. Set by the Playground preview, not a view. */
+  previewTopNavigation?: boolean;
 };
 
 export type StudiosAppOptions = {
@@ -80,7 +82,7 @@ export function createStudiosApp({ component, props, system = {}, ssr = false }:
 
   // Suspense lets copied components that `await` in setup (such as useGraphQLQuery) render.
   const screen = () => h(component, { ...props });
-  const content = shell ? () => h(AppShell, null, { default: screen }) : screen;
+  const content = shell ? () => h(AppShell, { topMenu: system.previewTopNavigation }, { default: screen }) : screen;
   const root = { render: () => h(UApp, null, () => h(Suspense, null, { default: content })) };
   const app = (ssr ? createSSRApp(root) : createApp(root)) as StudiosApp;
   app.use(ui);

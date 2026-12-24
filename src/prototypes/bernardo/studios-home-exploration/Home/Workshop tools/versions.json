@@ -1,0 +1,20 @@
+{
+  "order": [
+    "e67rehx8r0y5vcac",
+    "kcmz38v9degxtqsb",
+    "h17jtnahka3q7h2e",
+    "1d8mq3t9nwy9d90r",
+    "jfj6trjtzgb3vqt2",
+    "pk0c9ketx7mn89z4"
+  ],
+  "direction": {
+    "e67rehx8r0y5vcac": "One hero character travels through the tools: drawn in Pixel Stitch, given a sound in Melody Loom, placed in a scene with PatchWorkShop, brought into Godot, shared with Backstitch. Only the tools its story uses.",
+    "kcmz38v9degxtqsb": "A list of every tool beside a window that shows the chosen one at work: pick a tool and the window opens it, with what it makes and a link to the real thing.",
+    "1d8mq3t9nwy9d90r": "One picture, five passes: one pond scene where each tool adds its layer to the same frog (drawn, given a croak, set on a pond, made to hop in Godot, joined by a teammate's friend); five words under it choose the pass.",
+    "jfj6trjtzgb3vqt2": "The strip: one long picture running past the right edge, where the ground changes tool as the frog travels (Pixel Stitch's empty canvas, Melody Loom's violet with the croak, PatchWorkShop's tile grid becoming a pond, Godot's editor grid over the hop, two people's cursors over the finished pond), each tool named under its own stretch. Dragged, scrolled or stepped with arrows; on a phone the stretches stack.",
+    "pk0c9ketx7mn89z4": "The bench: all eleven tools as one flowing paragraph of large names (Baby Godot marked soon, without a link); pointing at, focusing or tapping a name puts that tool's real screen, large, on the bench beside it, running off the page's right edge, and the frog sitting on the screen's top edge hops each time it changes."
+  },
+  "status": {
+    "kcmz38v9degxtqsb": "picked"
+  }
+}

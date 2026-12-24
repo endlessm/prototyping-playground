@@ -1,16 +1,14 @@
 <!-- @studio-id ds2zh2nsfxqj2qq3 -->
-<!-- Comments share the right column with Claude, as tabs (the chosen version A). Clicking a pin opens its thread in a bubble beside it, wherever the column is; the bubble's Open in Comments (or the Comments tab or button) shows every thread in the column. Ask Claude sends one comment, and ticking several (or Select all) then Send to Claude sends them together. When Claude finishes it answers briefly in each thread, and a reply in that thread goes back to Claude, which answers there. Everything here clicks. -->
+<!-- Comments share the right column with Claude, as tabs (the chosen version A). Clicking a pin opens its thread in a bubble beside it, wherever the column is; the bubble's Open in Comments (or the Comments tab) shows every thread in the column. Claude is optional: a reply goes to people unless its sparkles toggle is on, and ticking several (or Select all) then Send to Claude sends them together. When Claude finishes it answers briefly in each thread, and a reply there reaches Claude only with the toggle on. Everything here clicks. -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import AppWindow from '../../_hifi/AppWindow.vue'
 import ClaudeChat from '../../_hifi/ClaudeChat.vue'
 import CommentThread, { type Reply } from '../../_hifi/CommentThread.vue'
 import HomeScreen from '../../_hifi/HomeScreen.vue'
-import Icon from '../../_hifi/Icon.vue'
 import { threads } from '../../_data/comments'
-import s from '../../_hifi/hifi.module.css'
 
-const tab = ref<'claude' | 'comments'>('claude')
+const tab = ref<string>('claude')
 const open = ref(2)
 const bubble = ref<number | undefined>(2)
 
@@ -19,10 +17,14 @@ function showInPanel(n: number) {
   bubble.value = undefined
   tab.value = 'comments'
 }
+
 const attached = ref<number[]>([])
 const openThreads = threads.filter((t) => !('resolved' in t))
 const selected = ref<number[]>([])
-const allSelected = computed(() => selected.value.length === openThreads.length)
+const allSelected = computed({
+  get: () => selected.value.length === openThreads.length,
+  set: (on: boolean) => (selected.value = on ? openThreads.map((t) => t.n) : []),
+})
 
 function toggle(n: number) {
   selected.value = selected.value.includes(n) ? selected.value.filter((x) => x !== n) : [...selected.value, n]
@@ -50,27 +52,36 @@ function answered(ns: number[]) {
   for (const n of ns) replies.value[n] = [...(replies.value[n] ?? []), { from: 'claude', text: fixes[n] ?? 'Done in v04.' }]
 }
 
-// A reply in a thread Claude answered goes back to Claude, which answers in the same thread.
-function reply(n: number, text: string) {
+// A reply goes to Claude only when its sparkles toggle is on; Claude then answers in the same thread.
+function reply(n: number, text: string, toClaude: boolean) {
   replies.value[n] = [...(replies.value[n] ?? []), { from: 'you', text }]
-  if (!replies.value[n].some((r) => r.from === 'claude')) return
+  if (!toClaude || !replies.value[n].some((r) => r.from === 'claude')) return
   busy.value = [...busy.value, n]
   setTimeout(() => {
     busy.value = busy.value.filter((x) => x !== n)
-    replies.value[n] = [...replies.value[n], { from: 'claude', text: 'Done in v05, as you asked. v04 stays as it was.' }]
+    replies.value[n] = [...replies.value[n]!, { from: 'claude', text: 'Done in v05, as you asked. v04 stays as it was.' }]
   }, 1400)
 }
+
+const tabs = [
+  { label: 'Claude', value: 'claude', icon: 'i-lucide-sparkles' },
+  { label: 'Comments', value: 'comments', icon: 'i-lucide-message-square', badge: { label: '2', color: 'neutral' as const, variant: 'soft' as const } },
+]
 </script>
 
 <template>
   <AppWindow share="changes" :changes="1" version="v03">
     <template #comments>
-      <button type="button" :class="[s.button, tab === 'comments' ? s.pressed : s.ghost]" @click="tab = 'comments'">
-        <Icon name="comment" /> Comments <span :class="s.tabCount">2</span>
-      </button>
+      <UButton
+        icon="i-lucide-message-square"
+        label="Comments"
+        color="neutral"
+        :variant="tab === 'comments' ? 'soft' : 'ghost'"
+        @click="tab = 'comments'"
+      />
     </template>
     <template #canvas>
-      <HomeScreen pins :open="bubble" @pin="(n) => (bubble = bubble === n ? undefined : n)">
+      <HomeScreen pins :open="bubble" :busy="busy" @pin="(n) => (bubble = bubble === n ? undefined : n)">
         <template #thread="{ thread }">
           <CommentThread
             floating
@@ -86,84 +97,63 @@ function reply(n: number, text: string) {
       </HomeScreen>
     </template>
     <template #chat>
-      <aside :class="s.chat">
-        <div :class="s.panelTabs" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="tab === 'claude'"
-            :class="[s.panelTab, tab === 'claude' && s.panelTabOn]"
-            @click="tab = 'claude'"
-          >
-            <Icon name="sparkles" :size="14" :style="{ color: 'var(--claude)' }" /> Claude
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="tab === 'comments'"
-            :class="[s.panelTab, tab === 'comments' && s.panelTabOn]"
-            @click="tab = 'comments'"
-          >
-            <Icon name="comment" :size="14" /> Comments <span :class="s.tabCount">2</span>
-          </button>
+      <aside class="flex min-h-0 flex-col border-s border-default bg-default">
+        <div class="shrink-0 border-b border-default px-3 pt-2">
+          <UTabs v-model="tab" :items="tabs" :content="false" variant="link" :ui="{ trigger: 'flex-1' }" />
         </div>
-        <ClaudeChat
-          v-show="tab === 'claude'"
-          ref="chat"
-          :attached="attached"
-          :header="false"
-          style="flex: 1; padding: 0; border: 0"
-          @done="answered"
-        />
-        <template v-if="tab === 'comments'">
-          <div :class="s.row">
-            <span :class="s.panelTabs" style="padding: 2px">
-              <span :class="[s.panelTab, s.panelTabOn]" style="height: 24px; padding: 0 10px; font-size: 12px">Open</span>
-              <span :class="s.panelTab" style="height: 24px; padding: 0 10px; font-size: 12px">Resolved</span>
-            </span>
-            <span :class="[s.button, s.ghost]" style="height: 28px; font-size: 12px"><Icon name="plus" :size="14" /> On the whole view</span>
+        <ClaudeChat v-show="tab === 'claude'" ref="chat" class="flex-1" :attached="attached" :header="false" @done="answered" />
+        <div v-if="tab === 'comments'" class="relative flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
+          <div class="flex items-center justify-between">
+            <UTabs
+              :items="[
+                { label: 'Open', value: 'open' },
+                { label: 'Resolved', value: 'resolved' },
+              ]"
+              default-value="open"
+              :content="false"
+              size="xs"
+            />
+            <UButton icon="i-lucide-plus" label="On the whole view" color="neutral" variant="ghost" size="xs" />
           </div>
-          <div :class="s.row">
-            <span :class="s.overline">Home · v03</span>
-            <label :class="[s.rowStart, s.small]" style="gap: 6px; cursor: pointer">
-              <input
-                type="checkbox"
-                :class="s.checkbox"
-                style="margin: 0"
-                :checked="allSelected"
-                @change="selected = allSelected ? [] : openThreads.map((t) => t.n)"
-              />
-              Select all
-            </label>
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-medium text-muted">Home · v03</span>
+            <UCheckbox v-model="allSelected" label="Select all" size="sm" />
           </div>
-          <div v-for="t in openThreads" :key="t.n" :class="[s.threadRow, open === t.n && s.threadRowOpen]" @click="open = t.n">
-            <input
-              type="checkbox"
-              :class="s.checkbox"
+          <div
+            v-for="t in openThreads"
+            :key="t.n"
+            class="flex items-start gap-2 rounded-xl"
+            :class="open === t.n && 'ring-2 ring-info/40'"
+            @click="open = t.n"
+          >
+            <UCheckbox
+              class="mt-3.5"
+              :model-value="selected.includes(t.n)"
               :aria-label="`Select comment ${t.n}`"
-              :checked="selected.includes(t.n)"
-              @click.stop="toggle(t.n)"
+              @click.stop
+              @update:model-value="toggle(t.n)"
             />
             <CommentThread
+              class="min-w-0 flex-1"
               :thread="t"
               :compact="open !== t.n"
               :replies="replies[t.n]"
               :busy="busy.includes(t.n)"
-              style="flex: 1; min-width: 0"
               @claude="ask"
               @reply="reply"
             />
           </div>
-          <div v-if="selected.length" :class="s.sendBar">
+          <div
+            v-if="selected.length"
+            class="sticky bottom-0 mt-auto flex items-center justify-between rounded-xl border border-default bg-elevated px-3 py-2 text-sm text-highlighted"
+          >
             <span>{{ selected.length }} selected</span>
-            <span :class="s.rowStart" style="gap: 4px">
-              <button type="button" :class="[s.button, s.ghost]" @click="selected = []">Clear</button>
-              <button type="button" :class="s.button" @click="ask(...selected)">
-                <Icon name="sparkles" :style="{ color: 'var(--claude)' }" /> Send to Claude
-              </button>
+            <span class="flex items-center gap-1">
+              <UButton label="Clear" color="neutral" variant="ghost" size="sm" @click="selected = []" />
+              <UButton icon="i-lucide-sparkles" label="Send to Claude" size="sm" @click="ask(...selected)" />
             </span>
           </div>
-        </template>
+        </div>
       </aside>
     </template>
   </AppWindow>

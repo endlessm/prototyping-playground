@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "id": "z74qqndk2wwrr79z",
+  "artifact": "ds2zh2nsfxqj2qq3",
+  "artifactTitle": "Comments with Claude",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Comment 1 by Jo\"",
+    "at": {
+      "x": 0.3951,
+      "y": 0.465
+    },
+    "selector": "button.absolute.z-10",
+    "tag": "button",
+    "path": ".rounded-surface > .p-4 > .flex > .relative > .absolute",
+    "text": "1",
+    "box": {
+      "left": 799,
+      "top": 173,
+      "width": 29,
+      "height": 29,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T16:28:52.787Z"
+  },
+  "messages": [
+    {
+      "id": "4x5vrbygj33tce62",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "um comentário que está sendo processado pelo agente tem que ter um feedback visual",
+      "createdAt": "2026-12-15T16:28:52.787Z"
+    },
+    {
+      "id": "vr0pzshf87cf5j7b",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/Pin.vue (and HomeScreen.vue, Comments with Claude.vue): while Claude works on a comment its pin turns Claude's orange with a ring spinning around it, and its label says \"Claude is working on it\" for screen readers. It goes back to blue when Claude answers in the thread. The thread already shows \"Claude is working on this…\" inside.",
+      "createdAt": "2026-12-15T16:32:22.393Z"
+    }
+  ]
+}

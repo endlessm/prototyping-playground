@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "k6k4v2c8a1xk0nfk",
+  "artifact": "4hjttge19syvddpt",
+  "artifactTitle": "Learning path · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Drag a lane to look around. Tap a skill…\"",
+    "at": {
+      "x": 0.3184,
+      "y": 0.1251
+    },
+    "selector": "div.kit-contained:nth-of-type(3)",
+    "tag": "div",
+    "path": "div#app > div > .kit-section > .kit-body > .kit-contained",
+    "text": "Drag a lane to look around. Tap a skill to add it.Pause the cardsYour path Pick a few skills. Each one is a one-hour wo…",
+    "box": {
+      "left": 171,
+      "top": 631,
+      "width": 1280,
+      "height": 288,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:50.502Z",
+  "messages": [
+    {
+      "id": "0fv675jtfw5fxvaj",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode remover essa sessão.",
+      "createdAt": "2026-12-22T14:07:47.874Z"
+    },
+    {
+      "id": "b9ctnj08rtm92qv0",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed in Learning path v05, v06 and v07, with everything that went with it.",
+      "createdAt": "2026-12-22T22:32:25.397Z"
+    }
+  ]
+}

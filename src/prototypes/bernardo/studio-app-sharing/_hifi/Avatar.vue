@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { people, type Person } from '../_data/people'
-import s from './hifi.module.css'
 
 defineProps<{ who: Person; small?: boolean }>()
 </script>
 
 <template>
-  <span :class="[s.avatar, small && s.avatarSmall]" :style="{ background: people[who].color }" :title="people[who].name">
-    {{ people[who].initials }}
-  </span>
+  <UAvatar
+    :text="people[who].initials"
+    :alt="people[who].name"
+    :size="small ? '2xs' : 'xs'"
+    :ui="{ root: people[who].color, fallback: 'font-semibold text-white' }"
+  />
 </template>

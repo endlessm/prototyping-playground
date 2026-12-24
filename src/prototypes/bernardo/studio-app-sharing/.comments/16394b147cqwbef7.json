@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "id": "16394b147cqwbef7",
+  "artifact": "aph1hpmcsctyj4jd",
+  "artifactTitle": "7 Version from Ana",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Side by sideSlideDiffStop comparingEndl…\"",
+    "at": {
+      "x": 0.0057,
+      "y": 0.2657
+    },
+    "selector": "div.relative.min-h-0:nth-of-type(2)",
+    "tag": "div",
+    "path": "div > .grid > .grid > .relative > .relative",
+    "text": "Side by sideSlideDiffStop comparingEndless StudiosMKFind your cohortOpen cohortsGame Makers · SpringMs. Rivera · 18 lea…",
+    "box": {
+      "left": 292,
+      "top": 88,
+      "width": 1944,
+      "height": 986,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T16:24:07.292Z"
+  },
+  "messages": [
+    {
+      "id": "wp96jd3cybwx76zx",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "aqui está facil de  fazer a comparação. pq são dois cards. Tem que ser fácil de comparar 2 telas que tomam o viewport inteiro tambem. faz as modificações necessarias para caber isso também",
+      "createdAt": "2026-12-15T16:24:07.292Z"
+    },
+    {
+      "id": "pbn83s4d1gh8rfwj",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done. Compare now draws each version as the whole browser page (new _hifi/ScreenFrame.vue: a 1280×800 viewport scaled to fit), so full-viewport screens compare the same way. Side by side shows two framed pages; Slide and Diff stack them in one larger frame, and the wipe handle keeps its real size. HomeScreen.vue got a `page` mode (top nav, cohorts grid) to stand in for a full screen, and the version labels sit above the frames in every mode. Side by side is small at this window width; Slide and Diff give the bigger view.",
+      "createdAt": "2026-12-15T16:27:05.608Z"
+    }
+  ]
+}

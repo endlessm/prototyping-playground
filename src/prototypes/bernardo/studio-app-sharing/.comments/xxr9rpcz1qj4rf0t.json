@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "id": "xxr9rpcz1qj4rf0t",
+  "artifact": "cktt4admck9mq84a",
+  "artifactTitle": "6 Alternates, pick a part",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Make 3 alternates\"",
+    "at": {
+      "x": 0.4349,
+      "y": 0.5287
+    },
+    "selector": "div.flex.w-80 > button.font-medium.inline-flex",
+    "tag": "button",
+    "path": ".mx-auto > .group/part > .absolute > .flex > .rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]",
+    "text": "Make 3 alternates",
+    "box": {
+      "left": 1248,
+      "top": 395,
+      "width": 158,
+      "height": 35,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T17:18:01.816Z"
+  },
+  "messages": [
+    {
+      "id": "y2qkpadxd7dfyqed",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "se eu quiser fazer 3 alternativas, eu vou pedir no prompt. deixa so um icone de aviao mesmo.",
+      "createdAt": "2026-12-15T17:18:01.816Z"
+    },
+    {
+      "id": "6kbg6tep108f4k41",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _card/AskAlternates.vue: the button is now just a send (paper plane) icon, labelled \"Send\" for screen readers. How many alternates to make is up to the prompt.",
+      "createdAt": "2026-12-15T17:18:33.842Z"
+    }
+  ]
+}

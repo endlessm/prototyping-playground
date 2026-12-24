@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "90vq0p3p8b6c28e3",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "paragraph",
+    "label": "Paragraph \"Your account is free. Learners use it t…\"",
+    "at": {
+      "x": 0.4307,
+      "y": 0.607
+    },
+    "selector": "p.hcp-who:nth-of-type(2)",
+    "tag": "p",
+    "path": ".kit-body > .kit-container > .h1-head > .hcp-copy > .hcp-who",
+    "text": "Your account is free. Learners use it to join an Endless Access program with their educator’s code; educators use it to…",
+    "box": {
+      "left": 591,
+      "top": 559,
+      "width": 440,
+      "height": 40,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:17.204Z",
+  "messages": [
+    {
+      "id": "5jgn4qbpbjah8vrn",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode remover isso",
+      "createdAt": "2026-12-22T13:38:51.557Z"
+    },
+    {
+      "id": "65b32c3pmczmjx9s",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed. Hero v04, v05 and v06 have no account line under the actions.",
+      "createdAt": "2026-12-22T22:32:15.699Z"
+    }
+  ]
+}

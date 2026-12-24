@@ -2,8 +2,7 @@
 import { ref } from 'vue'
 import type { Thread } from '../_data/comments'
 import Avatar from './Avatar.vue'
-import Icon from './Icon.vue'
-import s from './hifi.module.css'
+import ClaudeMark from './ClaudeMark.vue'
 
 // One thread: the first message, its replies (Claude's included), Reply, Resolve, and the hand-off
 // to Claude. Collapsed, it shows only the latest reply. `busy` shows Claude working on it.
@@ -14,84 +13,112 @@ const props = withDefaults(
   defineProps<{ thread: Thread; compact?: boolean; replies?: Reply[]; busy?: boolean; floating?: boolean }>(),
   { replies: () => [] },
 )
-const emit = defineEmits<{ claude: [n: number]; reply: [n: number, text: string]; panel: [n: number]; close: [] }>()
+const emit = defineEmits<{
+  claude: [n: number]
+  reply: [n: number, text: string, toClaude: boolean]
+  panel: [n: number]
+  close: []
+}>()
 const draft = ref('')
+// Claude is opt-in per message: a comment goes to people unless the sparkles toggle is on.
+const toClaude = ref(false)
 
 function send() {
-  if (!draft.value.trim()) return
-  emit('reply', props.thread.n, draft.value.trim())
+  const text = draft.value.trim()
+  if (!text && !toClaude.value) return
+  if (text) emit('reply', props.thread.n, text, toClaude.value)
+  if (toClaude.value && !props.replies.some((r) => r.from === 'claude')) emit('claude', props.thread.n)
   draft.value = ''
 }
 </script>
 
 <template>
-  <div :class="s.threadCard">
-    <div :class="s.row">
-      <span :class="s.rowStart" style="min-width: 0">
-        <span :class="s.pinDot">{{ thread.n }}</span>
-        <span :class="[s.muted, s.small]" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ thread.target }}</span>
+  <div
+    class="flex min-w-0 flex-col gap-3 rounded-xl border border-default bg-default p-3"
+    :class="floating && 'shadow-lg'"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <span class="flex min-w-0 items-center gap-2">
+        <span class="grid size-5 shrink-0 place-items-center rounded-full rounded-bl-sm bg-info text-[11px] font-semibold text-white">
+          {{ thread.n }}
+        </span>
+        <span class="truncate text-xs text-muted">{{ thread.target }}</span>
       </span>
-      <span :class="s.rowStart" style="gap: 0">
-        <span :class="[s.button, s.ghost, s.iconButton]" style="width: 26px; height: 26px" title="Resolve"><Icon name="circle-check" :size="15" /></span>
+      <span class="flex shrink-0 items-center">
+        <UTooltip text="Resolve">
+          <UButton icon="i-lucide-circle-check" color="neutral" variant="ghost" size="xs" aria-label="Resolve" @click.stop />
+        </UTooltip>
         <template v-if="floating">
-          <button
-            type="button"
-            :class="[s.button, s.ghost, s.iconButton]"
-            style="width: 26px; height: 26px"
-            title="Open in Comments"
-            aria-label="Open in Comments"
-            @click.stop="$emit('panel', thread.n)"
-          >
-            <Icon name="panel-right" :size="15" />
-          </button>
-          <button
-            type="button"
-            :class="[s.button, s.ghost, s.iconButton]"
-            style="width: 26px; height: 26px"
-            title="Close"
-            aria-label="Close comment"
-            @click.stop="$emit('close')"
-          >
-            <Icon name="x" :size="15" />
-          </button>
+          <UTooltip text="Open in Comments">
+            <UButton
+              icon="i-lucide-panel-right"
+              color="neutral"
+              variant="ghost"
+              size="xs"
+              aria-label="Open in Comments"
+              @click.stop="$emit('panel', thread.n)"
+            />
+          </UTooltip>
+          <UButton icon="i-lucide-x" color="neutral" variant="ghost" size="xs" aria-label="Close comment" @click.stop="$emit('close')" />
         </template>
       </span>
     </div>
-    <div :class="s.message">
+    <div class="flex gap-2.5">
       <Avatar :who="thread.who" />
-      <div>
-        <span :class="s.messageMeta"><b>{{ thread.who }}</b> <span :class="[s.muted, s.small]">{{ thread.when }}</span></span>
-        {{ thread.text }}
+      <div class="flex min-w-0 flex-col gap-0.5">
+        <span class="flex items-baseline gap-1.5">
+          <span class="text-sm font-semibold text-highlighted">{{ thread.who }}</span>
+          <span class="text-xs text-muted">{{ thread.when }}</span>
+        </span>
+        <span class="text-sm text-default">{{ thread.text }}</span>
       </div>
     </div>
-    <span v-if="thread.replies && !compact" :class="[s.muted, s.small]" style="padding-left: 32px">
+    <span v-if="thread.replies && !compact" class="ps-8 text-xs text-muted">
       {{ thread.replies }} earlier {{ thread.replies === 1 ? 'reply' : 'replies' }}
     </span>
-    <div v-for="(reply, i) in compact ? replies.slice(-1) : replies" :key="i" :class="s.message">
-      <span v-if="reply.from === 'claude'" :class="s.claudeMark"><Icon name="sparkles" :size="13" /></span>
+    <div v-for="(reply, i) in compact ? replies.slice(-1) : replies" :key="i" class="flex gap-2.5">
+      <ClaudeMark v-if="reply.from === 'claude'" />
       <Avatar v-else who="You" />
-      <div>
-        <span :class="s.messageMeta"><b>{{ reply.from === 'claude' ? 'Claude' : 'You' }}</b> <span :class="[s.muted, s.small]">now</span></span>
-        {{ reply.text }}
+      <div class="flex min-w-0 flex-col gap-0.5">
+        <span class="flex items-baseline gap-1.5">
+          <span class="text-sm font-semibold text-highlighted">{{ reply.from === 'claude' ? 'Claude' : 'You' }}</span>
+          <span class="text-xs text-muted">now</span>
+        </span>
+        <span class="text-sm text-default">{{ reply.text }}</span>
       </div>
     </div>
-    <span v-if="busy" :class="s.working" style="font-size: 12px"><Icon name="loader" :size="14" :class="s.spin" /> Claude is working on this…</span>
-    <div v-if="!compact" :class="s.rowStart" style="gap: 6px">
-      <input
+    <span v-if="busy" class="flex items-center gap-2 text-xs text-muted">
+      <UIcon name="i-lucide-loader-circle" class="size-3.5 animate-spin text-primary motion-reduce:animate-none" />
+      Claude is working on this…
+    </span>
+    <div v-if="!compact" class="flex items-center gap-1.5">
+      <UInput
         v-model="draft"
-        :class="s.input"
-        style="flex: 1; min-width: 0"
-        :placeholder="replies.some((r) => r.from === 'claude') ? 'Reply to Claude…' : 'Reply…'"
+        class="min-w-0 flex-1"
+        size="sm"
+        :placeholder="toClaude ? 'Ask Claude…' : 'Reply…'"
         aria-label="Reply"
         @click.stop
         @keydown.enter="send"
       />
-      <button v-if="draft.trim()" type="button" :class="[s.button, s.primary, s.iconButton]" aria-label="Send" @click.stop="send">
-        <Icon name="arrow-up" />
-      </button>
-      <button v-else type="button" :class="s.button" @click.stop="$emit('claude', thread.n)">
-        <Icon name="sparkles" :style="{ color: 'var(--claude)' }" /> Ask Claude
-      </button>
+      <UTooltip :text="toClaude ? 'Claude is on for this message' : 'Also send to Claude'">
+        <UButton
+          icon="i-lucide-sparkles"
+          :color="toClaude ? 'primary' : 'neutral'"
+          :variant="toClaude ? 'soft' : 'ghost'"
+          size="sm"
+          aria-label="Send to Claude"
+          :aria-pressed="toClaude"
+          @click.stop="toClaude = !toClaude"
+        />
+      </UTooltip>
+      <UButton
+        icon="i-lucide-arrow-up"
+        size="sm"
+        aria-label="Send"
+        :disabled="!draft.trim() && !toClaude"
+        @click.stop="send"
+      />
     </div>
   </div>
 </template>

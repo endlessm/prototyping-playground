@@ -1,0 +1,30 @@
+{
+  "order": [
+    "4hjttge19syvddpt",
+    "cch6zbn2f2vtpm8x",
+    "manwqgzn45h558sv",
+    "yh1r8cfxmys541az",
+    "9v6rgstgjg6fbk3c",
+    "wtpy8d4fyxfbc5tx",
+    "05s0hgqvjvee283h",
+    "ey7at8h5zv8n0v7w"
+  ],
+  "direction": {
+    "4hjttge19syvddpt": "Folders: one folder per domain, its name on the tab, holding its skill cards and short lessons from Onboarding Flows, with whole programs below. Picking pieces builds Your path beside them: a custom course with its pieces, total time and what you'd make, each piece removable.",
+    "cch6zbn2f2vtpm8x": "Route map: the same pieces as stops on a map of orthogonal lines, one colour per domain. Picking stops draws your own line through them, and it redraws when a stop is removed.",
+    "manwqgzn45h558sv": "Two ways: a switch between Specialize and Branch out deals the same cards again: one domain in depth, or a course mixed from three. Any card can be swapped.",
+    "9v6rgstgjg6fbk3c": "Two calm lanes: the 13 skills as sheets of their domain's paper, origami standing out of each, drifting past in two level lanes that ease to a stop under the pointer, where the card tells what you make.",
+    "wtpy8d4fyxfbc5tx": "The wall: the heading stays on the left while, on one flat butter wall to its right, three columns of white sheets of different heights drift up and down past the section's edges, each stopping under the pointer.",
+    "05s0hgqvjvee283h": "The wheel: one very large paper disc carries the 13 origami pieces on its rim and turns one skill at a time to the top, where the piece is largest and its name, domain and what you make are set big under it; the disc takes that domain's colour.\n\nLanes, cards only: v01 again without what sat below the lanes (the hint, the pause button and Your path). The 13 skill cards slide past in the same two tilted lanes, just to be seen: nothing to pick, and pointing at them doesn't stop them."
+  },
+  "status": {
+    "05s0hgqvjvee283h": "rejected",
+    "wtpy8d4fyxfbc5tx": "rejected",
+    "9v6rgstgjg6fbk3c": "rejected",
+    "manwqgzn45h558sv": "rejected",
+    "ey7at8h5zv8n0v7w": "picked",
+    "yh1r8cfxmys541az": "rejected",
+    "cch6zbn2f2vtpm8x": "rejected",
+    "4hjttge19syvddpt": "rejected"
+  }
+}

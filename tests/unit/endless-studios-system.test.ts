@@ -186,6 +186,10 @@ describe('context, skills and agent guidance', () => {
         { path: 'educator-roles.md', title: 'Educator Roles' },
         { path: 'iconography.md', title: 'Iconography' },
         { path: 'learning-model.md', title: 'Learning Model' },
+        {
+          path: 'mission-and-product-direction.md',
+          title: 'Mission and Product Direction',
+        },
         { path: 'partner-delivery.md', title: 'Partner Delivery' },
         { path: 'personas.md', title: 'Personas' },
         { path: 'platform-model.md', title: 'Platform Model' },

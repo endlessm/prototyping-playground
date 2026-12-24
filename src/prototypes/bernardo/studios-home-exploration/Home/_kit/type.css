@@ -1,0 +1,8 @@
+/* The page's type, in one place: Figtree for titles, Inter for everything else. Each section's root and the top bar
+   take this class, since the system sets Allo for both. The Site builder's font switch passes other fonts through
+   --home-title and --home-body. */
+.home-type {
+  --font-heading: var(--home-title, 'Figtree Variable', 'Figtree', sans-serif);
+  --font-sans: var(--home-body, 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--font-sans);
+}

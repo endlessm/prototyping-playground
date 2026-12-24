@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { earlier, incoming, type Update } from '../_data/updates'
-import Icon from './Icon.vue'
 import UpdateCard from './UpdateCard.vue'
-import s from './hifi.module.css'
 
 // The changelog: every shared change that came into this app, newest first, grouped by day, each as
 // the same card the updates button shows. Updates not brought in yet aren't here.
 const props = defineProps<{ pulled: boolean }>()
-defineEmits<{ close: [] }>()
+const open = defineModel<boolean>('open', { required: true })
 
 const groups = computed(() => {
   const all: Update[] = [...(props.pulled ? incoming : []), ...earlier]
@@ -22,16 +20,12 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <aside :class="s.changelog">
-    <div :class="s.row">
-      <span :class="s.rowStart"><Icon name="history" :size="18" /><span :class="s.popoverTitle">Changelog</span></span>
-      <button type="button" :class="[s.button, s.ghost, s.iconButton]" aria-label="Close" @click="$emit('close')">
-        <Icon name="x" />
-      </button>
-    </div>
-    <section v-for="[day, updates] in groups" :key="day" :class="s.section">
-      <span :class="s.overline">{{ day }}</span>
-      <UpdateCard v-for="update in updates" :key="update.title" :update="update" />
-    </section>
-  </aside>
+  <USlideover v-model:open="open" title="Changelog" description="Everything shared with you, newest first." :ui="{ body: 'flex flex-col gap-5' }">
+    <template #body>
+      <section v-for="[day, updates] in groups" :key="day" class="flex flex-col gap-2">
+        <span class="text-xs font-medium text-muted">{{ day }}</span>
+        <UpdateCard v-for="update in updates" :key="update.title" :update="update" />
+      </section>
+    </template>
+  </USlideover>
 </template>

@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "zeh2ewnhk1qe8y2s",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Make your first game · Lesson 2\"",
+    "at": {
+      "x": 0.2375,
+      "y": 0.732
+    },
+    "selector": "div.hl-chrome:nth-of-type(1)",
+    "tag": "div",
+    "path": ".kit-container > .h1-stage > .hl-place > .hl-window > .hl-chrome",
+    "text": "Make your first game · Lesson 2",
+    "box": {
+      "left": 252,
+      "top": 656,
+      "width": 1118,
+      "height": 40,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:29.677Z",
+  "messages": [
+    {
+      "id": "d5yp6dg9fxps6brt",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Isso aqui pode ter uma altura menor",
+      "createdAt": "2026-12-22T13:41:05.986Z"
+    },
+    {
+      "id": "2tj53fcfertpjhte",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "The window's top strip is much lower in Hero v04. v05 and v06 have no window at all.",
+      "createdAt": "2026-12-22T22:32:21.923Z"
+    }
+  ]
+}

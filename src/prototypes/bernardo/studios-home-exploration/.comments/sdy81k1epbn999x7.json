@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "sdy81k1epbn999x7",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Chapters\"",
+    "at": {
+      "x": 0.0055,
+      "y": 0.1572
+    },
+    "selector": "div.hl-chapters:nth-of-type(3)",
+    "tag": "div",
+    "path": ".h1-stage > .hl-place > .hl-window > .hl-body > .hl-chapters",
+    "text": "Make your first game7 lessonsPlay a mini-game, then pull it apart5 min2Draw your hero8 min3Give your hero a friend6 min…",
+    "box": {
+      "left": 1098,
+      "top": 696,
+      "width": 272,
+      "height": 542,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:26.953Z",
+  "messages": [
+    {
+      "id": "vpzh9s6bphnr9wnc",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Mais passos, deixa mais bonito, com animação",
+      "createdAt": "2026-12-22T13:40:23.513Z"
+    },
+    {
+      "id": "1yzdq2sf9hjwmcsg",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Hero v04 has 12 steps beside the canvas, with a moving progress line: each step draws one more part of the character. Click any step to go there.",
+      "createdAt": "2026-12-22T22:32:19.860Z"
+    }
+  ]
+}

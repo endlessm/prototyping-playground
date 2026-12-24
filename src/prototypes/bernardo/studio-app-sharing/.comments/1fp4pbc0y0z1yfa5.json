@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "id": "1fp4pbc0y0z1yfa5",
+  "artifact": "aph1hpmcsctyj4jd",
+  "artifactTitle": "7 Version from Ana",
+  "anchor": {
+    "kind": "header",
+    "label": "Header \"BCv02Bernardo · Dec 9Picked\"",
+    "at": {
+      "x": 0.5942,
+      "y": 0.4194
+    },
+    "selector": "header.flex.items-center",
+    "tag": "header",
+    "path": ".relative > .flex > .grid > .flex > .flex",
+    "text": "BCv02Bernardo · Dec 9Picked",
+    "box": {
+      "left": 324,
+      "top": 178,
+      "width": 916,
+      "height": 62,
+      "viewport": 2236
+    }
+  },
+  "status": "open",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T16:21:14.317Z"
+  },
+  "messages": [
+    {
+      "id": "jwxvgcs8wnvkvcpm",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "acho que esses headers de comparação podem subir para o top-bar. talvez um v02 -> v03 dentro do badge que fica do lado do nome da view.",
+      "createdAt": "2026-12-15T16:21:14.317Z"
+    },
+    {
+      "id": "pzj4jhxwgs25zp1c",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/CompareView.vue, _hifi/AppWindow.vue and 7 Version from Ana.vue: the two header cards are gone, and while comparing the badge beside Home in the top bar reads \"v02 → v03\" (back to \"v02\" after Stop comparing). The mode tabs and Stop comparing stay above the screens; who made each version and its status remain in the Versions strip below.",
+      "createdAt": "2026-12-15T16:22:29.320Z"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "nr1zrs145660565n",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "navigation",
+    "label": "Navigation \"Site\"",
+    "at": {
+      "x": 0.3946,
+      "y": 0.8889
+    },
+    "selector": "nav.kit-bar-choices",
+    "tag": "nav",
+    "path": "div > .kit-bar-wrap > .kit-bar > .kit-bar-row > .kit-bar-choices",
+    "text": "LearnTeachPlayContribute",
+    "box": {
+      "left": 347,
+      "top": 14,
+      "width": 848,
+      "height": 36,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:22.956Z",
+  "messages": [
+    {
+      "id": "dy0yzvks79atbw79",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Esse menu é desnecessário aqui em cima",
+      "createdAt": "2026-12-22T13:39:52.876Z"
+    },
+    {
+      "id": "myrfewv4bxbcapeb",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed. The new top bar has only The Workshop's name, Log in and Create free account. The Site builder uses it now.",
+      "createdAt": "2026-12-22T22:32:18.310Z"
+    }
+  ]
+}

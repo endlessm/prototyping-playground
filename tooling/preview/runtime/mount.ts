@@ -350,7 +350,12 @@ export function mountPreview({ create, views }: MountOptions) {
     // A state's props stay reactive, so its newest props apply in place.
     const props = reactive<Record<string, unknown>>({})
     const exports = latestExports.get(view.file) ?? module
-    const system = systemOptions(exports, view.state)
+    const system = {
+      ...systemOptions(exports, view.state),
+      previewTopNavigation:
+        view.prototype === '5z1bnd2vq3tsr58m' &&
+        new URLSearchParams(location.search).get('homeNav') === 'top',
+    }
     if (view.state !== null) {
       const found = stateProps(exports.states, view.state)
       if (!found) {
@@ -433,7 +438,7 @@ export function mountPreview({ create, views }: MountOptions) {
       file: view.file,
       state: view.state,
       props,
-      options: optionsKey(system),
+      options: optionsKey(systemOptions(exports, view.state)),
       playground: view.playground,
     }
     box.hidden = false

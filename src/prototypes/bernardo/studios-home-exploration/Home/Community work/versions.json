@@ -1,0 +1,28 @@
+{
+  "order": [
+    "jz4xq52924cmxmnx",
+    "x0g1gsbj1w7hba0j",
+    "y1511m1hea3b2b0r",
+    "bgp0yy3q51sktnnh",
+    "h08w47vp7ry2s80r",
+    "m217tfy2chryt10x",
+    "89dntbhwy7dwzmyf"
+  ],
+  "direction": {
+    "jz4xq52924cmxmnx": "One game across the whole width, its cover large in the middle of a band of its own colours, with a strip of every cover below to choose from.",
+    "x0g1gsbj1w7hba0j": "The games as boxes standing on a shelf, spines out. The chosen one comes forward, turns to show its cover and opens beside it to tell who made it.",
+    "bgp0yy3q51sktnnh": "The exhibition wall: every work hangs on one long white wall along a shared eye line. The chosen one hangs large beside its wall label (name, maker, story, Play Threadbare); choosing another slides the wall and brings it forward.",
+    "h08w47vp7ry2s80r": "The opening gallery: one row of eight tall slices of the covers. The chosen slice opens wide, its character large on its own ground and its story in large type beside it; the others close to slivers that still show their character.",
+    "m217tfy2chryt10x": "Story first: the story sentence is the display type and the character stands large beside it, cut out of its cover onto the section's ground, which takes the work's paper colour and changes with each. A cast of all eight characters, standing on one line below, chooses.",
+    "y1511m1hea3b2b0r": "Bernardo's note on v03: only simplify the gallery. A plain gallery of the eight games, each a thumbnail with its name, who made it and its story. No grid behind the section."
+  },
+  "status": {
+    "x0g1gsbj1w7hba0j": "rejected",
+    "jz4xq52924cmxmnx": "rejected",
+    "y1511m1hea3b2b0r": "rejected",
+    "bgp0yy3q51sktnnh": "rejected",
+    "h08w47vp7ry2s80r": "rejected",
+    "m217tfy2chryt10x": "rejected",
+    "89dntbhwy7dwzmyf": "picked"
+  }
+}

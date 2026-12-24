@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "nyzggddz7n8wb003",
+  "artifact": "nkvz5v8p91f2wt5w",
+  "artifactTitle": "Next build · v01",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:40.668Z",
+  "messages": [
+    {
+      "id": "kek5mvght2rp1g91",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Exemplos de Bento Grid https://21st.dev/community/components?q=bento+grid",
+      "createdAt": "2026-12-22T14:28:03.536Z"
+    },
+    {
+      "id": "1rfmn901k6mb2k5y",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Looked at them. Next build v04 is a bento with one big field and four small ones, v05 joins the five with one route, and v06 leaves the grid for a large list with a stage.",
+      "createdAt": "2026-12-22T22:32:24.902Z"
+    }
+  ]
+}

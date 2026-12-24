@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "00gpp283fpw3rqdk",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Log in\"",
+    "at": {
+      "x": 0.3716,
+      "y": 0.75
+    },
+    "selector": "button.font-medium.inline-flex:nth-of-type(1)",
+    "tag": "button",
+    "path": ".kit-bar-wrap > .kit-bar > .kit-bar-row > .kit-bar-end > .rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]",
+    "text": "Log in",
+    "box": {
+      "left": 1218,
+      "top": 116,
+      "width": 40,
+      "height": 32,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:18.060Z",
+  "messages": [
+    {
+      "id": "w2hnzr1zgtjk4kv8",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "usa botão variante  ghost",
+      "createdAt": "2026-12-22T13:39:28.295Z"
+    },
+    {
+      "id": "dxj0h829n15m4gs6",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in the new top bar: Log in is a ghost button. You see it in the Site builder and in Hero v04 to v06.",
+      "createdAt": "2026-12-22T22:32:16.770Z"
+    }
+  ]
+}

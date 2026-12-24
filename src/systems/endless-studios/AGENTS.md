@@ -2,6 +2,8 @@
 
 This system renders the Endless Studios frontend's own Vue code: Nuxt UI 4 with the app's `app.config` customization and stylesheets. Follow the repository's working context.
 
+Before designing or reviewing a screen, flow or copy for Endless Studios, read [Mission and product direction](context/mission-and-product-direction.md) and apply its design test where relevant.
+
 When a screen, flow or copy is for a specific kind of user, read [User types](context/user-types.md): the type's section in Part 1 and the overlap matrix in Part 3. If a learner under 18 can see the work, also read Safeguarding in Part 2. The tags show how strong the evidence is; Team or Desk alone is a hypothesis, so label designs that rest on one as assumptions. A `Field` tag marks what happened when a program ran. Where sources disagree, follow "Source conflicts" in Part 2.
 
 When a screen, flow or copy needs a concrete person to design or write for (setting, devices, language, messaging, channels), or a feature must be prioritized, read [Personas](context/personas.md): the persona's card and its decision test. Weigh each test by the persona's confidence, and never quote a placeholder as something a user said. "Learner demographics" holds two datasets that disagree on ages, the learner surveys and the 2025 Impact Report: name the one a view uses.
@@ -28,7 +30,7 @@ Programs, Skills and recognition, Platform model, Threadbare, Learning model and
 
 When a view needs a string the app's locale files lack, or its copy is reviewed, read [Voice and tone](context/voice-and-tone.md): "Before writing a string", then Voice, Casing and Words, and Spanish when the view has an `es` state.
 
-When generating, auditing or commissioning 3D icons, subdomain badges or spot illustrations, read [Iconography](context/iconography.md): build the prompt from the Master Prompt Template with the subdomain's row in the Subdomain Catalog, and accept an asset only when it passes every gate of the 7-Gate QA Checklist.
+When creating, commissioning or reviewing 3D icons, badges, illustrations or other clay artwork, read [Iconography](context/iconography.md) for the tactile finish. Let the brief guide the subject and composition.
 
 When a view or named state needs a particular signed-in user, store state or GraphQL responses, or the console reports an `[Endless Studios]` gap, follow [Write sample data](skills/write-sample-data/SKILL.md).
 

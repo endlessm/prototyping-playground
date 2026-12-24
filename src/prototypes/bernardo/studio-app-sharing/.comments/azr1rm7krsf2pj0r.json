@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "azr1rm7krsf2pj0r",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Share\"",
+    "at": {
+      "x": 0.5421,
+      "y": 0.7726
+    },
+    "selector": "#reka-popover-trigger-v-5",
+    "tag": "button",
+    "path": ".grid > .relative > .flex > .flex > button#reka-popover-trigger-v-5",
+    "text": "Share",
+    "box": {
+      "left": 2136,
+      "top": 44,
+      "width": 82,
+      "height": 35,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T15:40:32.963Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T15:20:27.686Z"
+  },
+  "messages": [
+    {
+      "id": "fqrfyh77dbq57gt0",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Esse botão deve ser neutral",
+      "createdAt": "2026-12-15T15:20:27.686Z"
+    },
+    {
+      "id": "8xxxtgacmcygnzsr",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/AppWindow.vue: the Share button is now neutral in every state (solid while sharing, outline once shared), across all the views.",
+      "createdAt": "2026-12-15T15:21:11.658Z"
+    }
+  ]
+}
