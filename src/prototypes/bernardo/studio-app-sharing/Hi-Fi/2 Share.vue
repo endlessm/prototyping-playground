@@ -2,42 +2,54 @@
 <!-- First share: what goes out and, only if wanted, a note for colleagues. The summary of what changed is written for them (it goes with the review request), so the note is for anything extra. No branch, commit or push words. -->
 <script setup lang="ts">
 import { ref } from 'vue'
-import { PrototypeLink } from '#studio/prototype'
 import AppWindow from '../_hifi/AppWindow.vue'
 import ChangeMark from '../_hifi/ChangeMark.vue'
-import Icon from '../_hifi/Icon.vue'
-import s from '../_hifi/hifi.module.css'
+import LinkButton from '../_hifi/LinkButton.vue'
 
 const noting = ref(false)
+const goes = [
+  { label: '3 views', icon: 'i-lucide-app-window' },
+  { label: '1 canvas', icon: 'i-lucide-pen-tool' },
+  { label: '1 document', icon: 'i-lucide-file-text' },
+]
 </script>
 
 <template>
-  <AppWindow share="never" :marks="{ Home: 'new', 'Program details': 'new', 'Join a cohort': 'new', 'Flow.excalidraw': 'new', Brief: 'new' }">
-    <div :class="s.popover">
-      <div :class="s.popoverHead">
-        <span :class="s.popoverTitle">Share Program discovery</span>
-        <span :class="s.hint">Colleagues get a link that opens in any browser.</span>
+  <AppWindow
+    share="never"
+    :marks="{ Home: 'new', 'Program details': 'new', 'Join a cohort': 'new', 'Flow.excalidraw': 'new', Brief: 'new' }"
+  >
+    <template #popover>
+      <div class="flex flex-col gap-1">
+        <h2 class="font-heading text-base font-semibold text-highlighted">Share Program discovery</h2>
+        <p class="text-sm text-muted">Colleagues get a link that opens in any browser.</p>
       </div>
-      <div :class="s.section">
-        <span :class="s.label">What goes out</span>
-        <ul :class="s.list">
-          <li><Icon name="view" /><span>3 views</span><ChangeMark mark="new" /></li>
-          <li><Icon name="canvas" /><span>1 canvas</span><ChangeMark mark="new" /></li>
-          <li><Icon name="document" /><span>1 document</span><ChangeMark mark="new" /></li>
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-medium text-highlighted">What goes out</span>
+        <ul class="divide-y divide-default rounded-lg border border-default">
+          <li v-for="item in goes" :key="item.label" class="flex items-center gap-2 px-3 py-2 text-sm text-default">
+            <UIcon :name="item.icon" class="size-4 text-muted" />
+            {{ item.label }}
+            <ChangeMark mark="new" />
+          </li>
         </ul>
       </div>
-      <div v-if="noting" :class="s.section">
-        <span :class="s.label">Note for colleagues</span>
-        <textarea :class="s.textarea" aria-label="Note for colleagues" placeholder="Anything to look at first, open questions…" autofocus />
-        <span :class="s.hint">What changed is summarized for you.</span>
+      <UFormField v-if="noting" label="Note for colleagues" help="What changed is summarized for you.">
+        <UTextarea placeholder="Anything to look at first, open questions…" :rows="3" autofocus class="w-full" />
+      </UFormField>
+      <div class="flex items-center justify-end gap-2">
+        <UButton
+          v-if="!noting"
+          icon="i-lucide-message-square-plus"
+          label="Add a note"
+          color="neutral"
+          variant="ghost"
+          class="me-auto"
+          @click="noting = true"
+        />
+        <LinkButton to="Hi-Fi/1 Working" color="neutral" variant="outline">Cancel</LinkButton>
+        <LinkButton to="Hi-Fi/3 Sharing" icon="i-lucide-send">Share</LinkButton>
       </div>
-      <div :class="s.footer">
-        <button v-if="!noting" type="button" :class="[s.button, s.ghost]" style="margin-right: auto" @click="noting = true">
-          <Icon name="comment-plus" /> Add a note
-        </button>
-        <PrototypeLink to="Hi-Fi/1 Working" :class="[s.button, s.ghost]">Cancel</PrototypeLink>
-        <PrototypeLink to="Hi-Fi/3 Sharing" :class="[s.button, s.primary]"><Icon name="send" /> Share</PrototypeLink>
-      </div>
-    </div>
+    </template>
   </AppWindow>
 </template>

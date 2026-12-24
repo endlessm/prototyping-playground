@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "xfq8sevng9pb191g",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"New\"",
+    "at": {
+      "x": 0.9,
+      "y": 0.3
+    },
+    "selector": "span.font-medium.inline-flex:nth-of-type(2)",
+    "tag": "span",
+    "path": ".grid > .grid > .flex > .flex > .rounded-(--ui-badge-radius)",
+    "text": "New",
+    "box": {
+      "left": 251,
+      "top": 136,
+      "width": 20,
+      "height": 20,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T15:40:32.789Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T15:19:50.462Z"
+  },
+  "messages": [
+    {
+      "id": "nnx6s0d4c86pbhbr",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Usa um UChip pequeno",
+      "createdAt": "2026-12-15T15:19:50.462Z"
+    },
+    {
+      "id": "z7c8w7csrk2rasyv",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/ChangeMark.vue: the mark is now a small standalone UChip (size sm), green for new and amber for edited, with the word in the tooltip and for screen readers. Applies in the file tree, Share and New changes.",
+      "createdAt": "2026-12-15T15:20:40.697Z"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import Icon from './Icon.vue'
-import s from './hifi.module.css'
+import ClaudeMark from './ClaudeMark.vue'
 
 // Claude beside the screen. It knows what is open (the chip in the composer: prototype, view and
 // version) and works the studio's way: it never overwrites the open version; it makes the next one.
@@ -47,42 +46,71 @@ defineExpose({ run })
 </script>
 
 <template>
-  <aside :class="s.chat">
-    <div v-if="props.header" :class="s.chatHead">
-      <span :class="s.rowStart">
-        <span :class="s.claudeMark"><Icon name="sparkles" :size="13" /></span>
-        <span :class="s.strong">Claude</span>
-      </span>
-      <span :class="s.rowStart" style="gap: 0">
-        <span :class="[s.button, s.ghost, s.iconButton]" title="New chat"><Icon name="square-pen" /></span>
-        <span :class="[s.button, s.ghost, s.iconButton]" title="Close"><Icon name="x" /></span>
+  <aside class="flex min-h-0 flex-col bg-default" :class="props.header && 'border-s border-default'">
+    <div v-if="props.header" class="flex h-[52px] shrink-0 items-center justify-between border-b border-default px-4">
+      <span class="flex items-center gap-2 text-sm font-semibold text-highlighted"><ClaudeMark /> Claude</span>
+      <span class="flex items-center">
+        <UButton icon="i-lucide-square-pen" color="neutral" variant="ghost" aria-label="New chat" />
+        <UButton icon="i-lucide-x" color="neutral" variant="ghost" aria-label="Close Claude" />
       </span>
     </div>
-    <div :class="s.messages">
+    <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-4">
       <template v-for="(message, i) in messages" :key="i">
-        <div v-if="message.from === 'you'" :class="s.bubbleYou">{{ message.text }}</div>
-        <div v-else :class="s.bubbleClaude">
-          <span :class="s.claudeMark"><Icon name="sparkles" :size="13" /></span>
-          <div>
+        <div
+          v-if="message.from === 'you'"
+          class="max-w-[85%] self-end rounded-2xl rounded-br-md bg-elevated px-3 py-2 text-sm text-default"
+        >
+          {{ message.text }}
+        </div>
+        <div v-else class="flex gap-2.5">
+          <ClaudeMark />
+          <div class="flex min-w-0 flex-col items-start gap-2 text-sm text-default">
             <span>{{ message.text }}</span>
-            <span v-if="message.result" :class="s.button"><Icon name="arrow-up-right" /> {{ message.result }}</span>
+            <UButton
+              v-if="message.result"
+              :label="message.result"
+              trailing-icon="i-lucide-arrow-up-right"
+              color="neutral"
+              variant="outline"
+              size="xs"
+            />
           </div>
         </div>
       </template>
-      <span v-if="working" :class="s.working"><Icon name="loader" :class="s.spin" /> Working on Home…</span>
-    </div>
-    <button v-if="suggestion" type="button" :class="s.suggestion" @click="addressComments">
-      <Icon name="comment" :size="14" /> Address the 2 open comments
-    </button>
-    <div :class="s.composer">
-      <span :class="s.contextChips">
-        <span :class="s.badge"><Icon name="view" :size="12" /> Program discovery · Home v03</span>
-        <span v-for="n in props.attached" :key="n" :class="[s.badge, s.badgeSolid]"><Icon name="comment" :size="12" /> Comment {{ n }}</span>
+      <span v-if="working" class="flex items-center gap-2 text-sm text-muted">
+        <UIcon name="i-lucide-loader-circle" class="size-4 animate-spin text-primary motion-reduce:animate-none" />
+        Working on Home…
       </span>
-      <span :class="s.placeholder">Ask Claude about this screen…</span>
-      <div :class="s.row">
-        <span :class="[s.button, s.ghost]" style="height: 28px; padding: 0 6px; color: var(--muted)"><Icon name="paperclip" :size="14" /> Attach</span>
-        <span :class="s.sendButton"><Icon name="arrow-up" :size="15" :stroke="2.2" /></span>
+    </div>
+    <div class="flex shrink-0 flex-col gap-2 p-3">
+      <UButton
+        v-if="suggestion"
+        icon="i-lucide-message-square"
+        label="Address the 2 open comments"
+        color="neutral"
+        variant="outline"
+        size="sm"
+        class="self-start"
+        @click="addressComments"
+      />
+      <div class="flex flex-col gap-2 rounded-xl border border-default p-2">
+        <span class="flex flex-wrap gap-1">
+          <UBadge icon="i-lucide-app-window" label="Program discovery · Home v03" color="neutral" variant="soft" size="sm" />
+          <UBadge
+            v-for="n in props.attached"
+            :key="n"
+            icon="i-lucide-message-square"
+            :label="`Comment ${n}`"
+            color="primary"
+            variant="soft"
+            size="sm"
+          />
+        </span>
+        <UTextarea placeholder="Ask Claude about this screen…" variant="none" :rows="2" autoresize aria-label="Message Claude" />
+        <div class="flex items-center justify-between">
+          <UButton icon="i-lucide-paperclip" label="Attach" color="neutral" variant="ghost" size="xs" />
+          <UButton icon="i-lucide-arrow-up" size="sm" aria-label="Send" />
+        </div>
       </div>
     </div>
   </aside>

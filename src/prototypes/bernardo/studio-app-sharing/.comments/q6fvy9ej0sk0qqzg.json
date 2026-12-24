@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "q6fvy9ej0sk0qqzg",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element <span.rounded-full>",
+    "at": {
+      "x": 0.4286,
+      "y": 0.3571
+    },
+    "selector": "span.rounded-full.ring",
+    "tag": "span",
+    "path": ".grid > .flex > .flex > .relative > .rounded-full",
+    "text": "",
+    "box": {
+      "left": 264,
+      "top": 143,
+      "width": 7,
+      "height": 7,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T15:40:34.477Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T15:20:50.033Z"
+  },
+  "messages": [
+    {
+      "id": "xddr19gdjfgscycx",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode colocar o menor tamanho que tiver",
+      "createdAt": "2026-12-15T15:20:50.033Z"
+    },
+    {
+      "id": "v1aa6zgx6qkg5kre",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _hifi/ChangeMark.vue: the UChip now uses the smallest size, 3xs.",
+      "createdAt": "2026-12-15T15:21:28.860Z"
+    }
+  ]
+}

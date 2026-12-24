@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "zmjm3070jb26gj2s",
+  "artifact": "tgcvhvzwsr3s687t",
+  "artifactTitle": "2 Share",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"New\"",
+    "at": {
+      "x": 0.75,
+      "y": 0.877
+    },
+    "selector": "span:nth-of-type(4) > span:nth-of-type(2)",
+    "tag": "span",
+    "path": "._window_11lqb_35 > ._studio_11lqb_107 > ._tree_11lqb_144 > ._treeItem_11lqb_177 > ._changeMark_11lqb_1258",
+    "text": "New",
+    "box": {
+      "left": 261,
+      "top": 154,
+      "width": 8,
+      "height": 8,
+      "viewport": 2236
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-15T15:19:35.064Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-15T14:57:47.616Z"
+  },
+  "messages": [
+    {
+      "id": "jss8s2pb2vm5ag1e",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode deixar esse chip menor",
+      "createdAt": "2026-12-15T14:57:47.616Z"
+    },
+    {
+      "id": "thj0hc1x7nq0qacv",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in hifi.module.css: the dot is now 6px (was 8px), everywhere it shows.",
+      "createdAt": "2026-12-15T15:02:10.270Z"
+    }
+  ]
+}

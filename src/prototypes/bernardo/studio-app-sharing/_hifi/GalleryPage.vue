@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { people } from '../_data/people'
+import AppWindow from './AppWindow.vue'
 import Avatar from './Avatar.vue'
 import Changelog from './Changelog.vue'
-import Icon from './Icon.vue'
 import UpdatesButton from './UpdatesButton.vue'
-import s from './hifi.module.css'
 
-// The Prototypes page in the desktop app, as the studio's gallery looks today plus this flow's
-// additions: one section per author (you first), people chips beside the search (All, or several
-// people at once), Prototypes and Component versions as separate tabs, the updates button and the
-// changelog. Items marked new stay out until Get updates (`pulled: false`). Everything here works.
+// The Prototypes page in the desktop app: one section per author (you first), people chips beside
+// the search (All, or several people at once), Prototypes and Component versions as separate tabs,
+// the updates button and the changelog. Items marked new stay out until Get updates
+// (`pulled: false`). Everything here works.
 const props = withDefaults(
   defineProps<{
     only?: string[]
@@ -70,10 +69,11 @@ const componentAuthors: { name: Author; items: readonly Item[] }[] = [
   { name: 'Jo', items: [] },
 ]
 
-const tints = ['#ede9fe', '#fce7f3', '#dbeafe', '#dcfce7', '#fef3c7', '#e0f2fe', '#f3e8ff', '#ffe4e6']
+// Thumbnail tints are content, so they come from the palette.
+const tints = ['bg-cornflower-100', 'bg-orange-100', 'bg-rose-100', 'bg-lime-100', 'bg-amber-100', 'bg-sky-100', 'bg-violet-100', 'bg-slate-200']
 
 const chosen = ref<string[]>([...props.only])
-const current = ref(props.tab)
+const current = ref<string>(props.tab)
 const pulled = ref(props.pulled)
 const changelogOpen = ref(props.changelog)
 
@@ -92,135 +92,98 @@ const shown = computed(() =>
     .filter((a) => a.items.length && (!chosen.value.length || chosen.value.includes(a.name))),
 )
 const count = (list: typeof authors) => list.reduce((n, a) => n + visible(a.items).length, 0)
+const tabs = computed(() => [
+  { label: 'Prototypes', value: 'prototypes', badge: { label: String(count(authors)), color: 'neutral' as const, variant: 'soft' as const } },
+  {
+    label: 'Component versions',
+    value: 'components',
+    badge: { label: String(count(componentAuthors)), color: 'neutral' as const, variant: 'soft' as const },
+  },
+])
 const tint = (title: string) => tints[[...title].reduce((n, c) => n + c.charCodeAt(0), 0) % tints.length]
 </script>
 
 <template>
-  <div :class="s.page">
-    <div :class="s.window">
-      <div :class="s.titleBar">
-        <span :class="s.appName">
-          <span :class="s.appMark"><Icon name="prototypes" :size="11" :stroke="2.2" /></span>
-          Endless Prototyping Playground
-        </span>
-        <span :class="s.windowButtons">
-          <span><Icon name="minus" :size="14" :stroke="1.5" /></span>
-          <span><Icon name="square" :size="12" :stroke="1.5" /></span>
-          <span><Icon name="x" :size="14" :stroke="1.5" /></span>
-        </span>
-      </div>
-      <div :class="s.studio" style="grid-template-columns: 48px minmax(0, 1fr)">
-        <div :class="s.rail">
-          <span :class="s.railButton"><Icon name="panel-left" :size="18" /></span>
-          <span
-            v-for="icon in ['search', 'prototypes', 'shapes', 'flask', 'book']"
-            :key="icon"
-            :class="[s.railButton, icon === 'prototypes' && s.railButtonActive]"
-          >
-            <Icon :name="icon" :size="18" />
-          </span>
-          <span :class="s.railSpacer" />
-          <span :class="s.railButton"><Icon name="users" :size="18" /></span>
-          <span :class="s.railButton"><Icon name="settings" :size="18" /></span>
+  <AppWindow>
+    <template #page>
+      <div class="flex min-h-0 flex-col gap-5 overflow-auto bg-muted px-8 py-7">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-heading text-2xl font-semibold text-highlighted">Prototypes</h1>
+            <p class="text-sm text-muted">Explore ideas, build interactive prototypes, and document your thinking.</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <UButton icon="i-lucide-history" label="Changelog" color="neutral" variant="outline" @click="changelogOpen = true" />
+            <UpdatesButton :state="updates" :pulled="pulled" :hover="hover" @pulled="pulled = true" />
+            <UButton icon="i-lucide-plus" label="New prototype" />
+          </div>
         </div>
-        <div :class="s.gallery">
-          <div :class="s.row" style="align-items: flex-start">
-            <span style="display: flex; flex-direction: column; gap: 2px">
-              <span :class="s.pageTitle">Prototypes</span>
-              <span :class="s.muted">Explore ideas, build interactive prototypes, and document your thinking.</span>
-            </span>
-            <span :class="s.actions">
-              <button type="button" :class="[s.button, changelogOpen ? s.pressed : s.ghost]" @click="changelogOpen = !changelogOpen">
-                <Icon name="history" /> Changelog
-              </button>
-              <UpdatesButton :state="updates" :pulled="pulled" :hover="hover" @pulled="pulled = true" />
-              <span :class="[s.button, s.primary]"><Icon name="plus" /> New prototype</span>
-            </span>
-          </div>
-          <div :class="s.tabs" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="current === 'prototypes'"
-              :class="[s.tab, current === 'prototypes' && s.tabOn]"
-              @click="current = 'prototypes'"
+        <UTabs v-model="current" :items="tabs" :content="false" variant="link" class="w-full" />
+        <div class="flex items-center gap-3">
+          <UInput icon="i-lucide-search" placeholder="Search" class="w-56" aria-label="Search" />
+          <div class="flex items-center gap-1.5" role="group" aria-label="People">
+            <UButton
+              label="All"
+              color="neutral"
+              :variant="!chosen.length ? 'solid' : 'outline'"
+              size="sm"
+              :aria-pressed="!chosen.length"
+              @click="chosen = []"
+            />
+            <UButton
+              v-for="author in authors"
+              :key="author.name"
+              color="neutral"
+              :variant="chosen.includes(author.name) ? 'solid' : 'outline'"
+              size="sm"
+              :aria-pressed="chosen.includes(author.name)"
+              @click="toggle(author.name)"
             >
-              Prototypes <span :class="s.tabCount">{{ count(authors) }}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="current === 'components'"
-              :class="[s.tab, current === 'components' && s.tabOn]"
-              @click="current = 'components'"
-            >
-              Component versions <span :class="s.tabCount">{{ count(componentAuthors) }}</span>
-            </button>
+              <Avatar :who="author.name" small /> {{ author.name }}
+            </UButton>
           </div>
-          <div :class="s.rowStart">
-            <span :class="s.input" style="width: 220px; color: var(--dimmed)"><Icon name="search" :size="15" /> Search</span>
-            <span :class="s.peopleFilter">
-              <button
-                type="button"
-                :class="[s.personChip, s.allChip, !chosen.length && s.personChipOn]"
-                :aria-pressed="!chosen.length"
-                @click="chosen = []"
-              >
-                All
-              </button>
-              <button
-                v-for="author in authors"
-                :key="author.name"
-                type="button"
-                :class="[s.personChip, chosen.includes(author.name) && s.personChipOn]"
-                :aria-pressed="chosen.includes(author.name)"
-                @click="toggle(author.name)"
-              >
-                <Avatar :who="author.name" small /> {{ author.name }}
-              </button>
-            </span>
-            <span style="flex: 1" />
-            <span :class="[s.button, s.iconButton]" title="Filters"><Icon name="filter" /></span>
-            <span :class="[s.button, s.iconButton, s.pressed]" title="Grid"><Icon name="grid" /></span>
-            <span :class="[s.button, s.ghost, s.iconButton]" title="List"><Icon name="list" /></span>
-          </div>
-          <span v-if="!shown.length" :class="s.muted" style="padding: 24px 0">
-            No {{ current === 'prototypes' ? 'prototypes' : 'component versions' }} by {{ chosen.join(' or ') }} yet.
-          </span>
-          <section v-for="author in shown" :key="author.name" :class="s.authorSection">
-            <div :class="s.authorHead">
-              <Avatar :who="author.name" />
-              {{ author.name === 'You' ? 'You' : people[author.name].name }}
-              <span :class="s.tabCount">{{ author.items.length }}</span>
-            </div>
-            <div :class="s.cardGrid">
-              <div v-for="item in author.items" :key="item[0]" :class="s.protoCard">
-                <div :class="s.protoThumb" :style="{ background: tint(item[0]) }">
-                  <span v-if="item[2]" :class="[s.badge, s.badgeNew]">New</span>
-                  <div :class="s.protoScreen">
-                    <span :class="s.thumbLine" style="width: 45%; height: 6px; margin-top: 0; background: #d4d4d4" />
-                    <span :class="s.thumbLine" style="width: 80%" />
-                    <span :class="s.thumbBlock" />
-                  </div>
-                </div>
-                <div :class="s.protoBody">
-                  <span :class="s.protoTitle">{{ item[0] }}</span>
-                  <span :class="[s.updateMeta]">
-                    <template v-if="current === 'components'">
-                      {{ item[1] }} · <span style="color: var(--strong); font-weight: 500">Open in Lab</span>
-                      <Icon name="arrow-up-right" :size="12" />
-                    </template>
-                    <template v-else>
-                      <Avatar :who="author.name" small /> {{ people[author.name].name }} · {{ item[1] }}
-                    </template>
-                  </span>
+          <span class="flex-1" />
+          <UButton icon="i-lucide-list-filter" color="neutral" variant="ghost" aria-label="Filters" />
+          <UButton icon="i-lucide-layout-grid" color="neutral" variant="soft" aria-label="Grid" />
+          <UButton icon="i-lucide-list" color="neutral" variant="ghost" aria-label="List" />
+        </div>
+        <UCard v-if="!shown.length" variant="soft" :ui="{ body: 'py-6 text-center text-sm text-muted' }">
+          No {{ current === 'prototypes' ? 'prototypes' : 'component versions' }} by {{ chosen.join(' or ') }} yet.
+        </UCard>
+        <section v-for="author in shown" :key="author.name" class="flex flex-col gap-3">
+          <h2 class="flex items-center gap-2 text-sm font-semibold text-highlighted">
+            <Avatar :who="author.name" />
+            {{ author.name === 'You' ? 'You' : people[author.name].name }}
+            <UBadge :label="String(author.items.length)" color="neutral" variant="soft" size="sm" />
+          </h2>
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
+            <UCard v-for="item in author.items" :key="item[0]" :ui="{ body: 'p-0 sm:p-0' }" class="overflow-hidden">
+              <div class="relative grid aspect-[16/10] place-items-center p-5" :class="tint(item[0])">
+                <UBadge v-if="item[2]" label="New" color="success" variant="soft" size="sm" class="absolute start-2 top-2" />
+                <div class="flex h-full w-full flex-col gap-1.5 rounded-md bg-default p-3 shadow-sm">
+                  <span class="h-1.5 w-2/5 rounded-full bg-accented" />
+                  <span class="h-1 w-4/5 rounded-full bg-elevated" />
+                  <span class="flex-1 rounded bg-elevated" />
                 </div>
               </div>
-            </div>
-          </section>
-        </div>
+              <div class="flex flex-col gap-1 p-3">
+                <span class="truncate text-sm font-semibold text-highlighted">{{ item[0] }}</span>
+                <span class="flex items-center gap-1.5 text-xs text-muted">
+                  <template v-if="current === 'components'">
+                    {{ item[1] }} ·
+                    <span class="font-medium text-secondary">Open in Lab</span>
+                    <UIcon name="i-lucide-arrow-up-right" class="size-3 text-secondary" />
+                  </template>
+                  <template v-else>
+                    <Avatar :who="author.name" small /> {{ people[author.name].name }} · {{ item[1] }}
+                  </template>
+                </span>
+              </div>
+            </UCard>
+          </div>
+        </section>
       </div>
-      <Changelog v-if="changelogOpen" :pulled="pulled" @close="changelogOpen = false" />
-    </div>
-  </div>
+      <Changelog v-model:open="changelogOpen" :pulled="pulled" />
+    </template>
+  </AppWindow>
 </template>

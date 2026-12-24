@@ -1,28 +1,28 @@
 <!-- @studio-id f9p8b55pjv44hs89 -->
 <!-- While it goes out: three plain steps, a time estimate, and the person keeps working. Sharing opens a review request on GitHub, and Railway builds a preview of it. -->
 <script setup lang="ts">
-import { PrototypeLink } from '#studio/prototype'
 import AppWindow from '../_hifi/AppWindow.vue'
-import Icon from '../_hifi/Icon.vue'
-import s from '../_hifi/hifi.module.css'
+import LinkButton from '../_hifi/LinkButton.vue'
 </script>
 
 <template>
   <AppWindow share="busy">
-    <div :class="s.popover">
-      <div :class="s.popoverHead">
-        <span :class="s.popoverTitle">Sharing Program discovery</span>
-        <span :class="s.hint">About 3 minutes. You can keep working.</span>
+    <template #popover>
+      <div class="flex flex-col gap-1">
+        <h2 class="font-heading text-base font-semibold text-highlighted">Sharing Program discovery</h2>
+        <p class="text-sm text-muted">About 3 minutes. You can keep working.</p>
       </div>
-      <div :class="s.progress"><span style="width: 72%" /></div>
-      <div :class="s.steps">
-        <span :class="s.step"><Icon name="circle-check" :size="18" :class="s.stepDone" /> Saved your changes</span>
-        <span :class="s.step"><Icon name="circle-check" :size="18" :class="s.stepDone" /> Sent for review</span>
-        <span :class="s.step"><Icon name="loader" :size="18" :class="s.spin" /> Making a preview link</span>
+      <UProgress :model-value="72" size="sm" />
+      <ul class="flex flex-col gap-2.5 text-sm text-default">
+        <li class="flex items-center gap-2"><UIcon name="i-lucide-circle-check" class="size-5 text-success" /> Saved your changes</li>
+        <li class="flex items-center gap-2"><UIcon name="i-lucide-circle-check" class="size-5 text-success" /> Sent for review</li>
+        <li class="flex items-center gap-2">
+          <UIcon name="i-lucide-loader-circle" class="size-5 animate-spin text-primary motion-reduce:animate-none" /> Making a preview link
+        </li>
+      </ul>
+      <div class="flex justify-end">
+        <LinkButton to="Hi-Fi/4 Shared" color="neutral" variant="ghost" trailing-icon="i-lucide-arrow-right">Next</LinkButton>
       </div>
-      <div :class="s.footer">
-        <PrototypeLink to="Hi-Fi/4 Shared" :class="[s.button, s.ghost]">Next <Icon name="arrow-right" /></PrototypeLink>
-      </div>
-    </div>
+    </template>
   </AppWindow>
 </template>
