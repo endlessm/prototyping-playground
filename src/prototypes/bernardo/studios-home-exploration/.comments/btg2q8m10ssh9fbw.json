@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "btg2q8m10ssh9fbw",
+  "artifact": "nkvz5v8p91f2wt5w",
+  "artifactTitle": "Next build · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element <span.nb1-icon>",
+    "at": {
+      "x": 0.7875,
+      "y": 0.8961
+    },
+    "selector": "li.nb1-cell.nb1-pathways:nth-of-type(2) > div.nb1-text:nth-of-type(1) > span.nb1-icon",
+    "tag": "span",
+    "path": ".kit-container > .nb1-grid > .nb1-cell > .nb1-text > .nb1-icon",
+    "text": "",
+    "box": {
+      "left": 852,
+      "top": 286,
+      "width": 40,
+      "height": 40,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:36.505Z",
+  "messages": [
+    {
+      "id": "0yb8ak1wvnp8a0d1",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "remove esses icones de todos os titulos dessa sessão",
+      "createdAt": "2026-12-22T13:55:18.456Z"
+    },
+    {
+      "id": "4ny0v5khztv7wnmg",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "No icons beside the titles in Next build v04 to v06.",
+      "createdAt": "2026-12-22T22:32:23.386Z"
+    }
+  ]
+}

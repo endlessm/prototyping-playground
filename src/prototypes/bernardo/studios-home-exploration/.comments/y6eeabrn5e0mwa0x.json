@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "y6eeabrn5e0mwa0x",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "paragraph",
+    "label": "Paragraph \"Ages 13+\"",
+    "at": {
+      "x": 0.2754,
+      "y": 0.7141
+    },
+    "selector": "p.hcp-meta:nth-of-type(1)",
+    "tag": "p",
+    "path": ".kit-body > .kit-container > .h1-head > .hcp-copy > .hcp-meta",
+    "text": "Ages 13+",
+    "box": {
+      "left": 783,
+      "top": 535,
+      "width": 56,
+      "height": 20,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:26.426Z",
+  "sentToAgent": {
+    "by": {
+      "contributor": "ma1xykkc2j3d2x24"
+    },
+    "at": "2026-12-22T13:40:10.451Z"
+  },
+  "messages": [
+    {
+      "id": "mqrfek5ry6r0eygz",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode remover",
+      "createdAt": "2026-12-22T13:40:10.451Z"
+    },
+    {
+      "id": "1x8jvshndsrsr7h8",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed in Hero v04 to v06, also from the program list.",
+      "createdAt": "2026-12-22T22:32:19.347Z"
+    }
+  ]
+}

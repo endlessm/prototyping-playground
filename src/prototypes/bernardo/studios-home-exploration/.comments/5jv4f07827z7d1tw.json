@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "5jv4f07827z7d1tw",
+  "artifact": "1v89y4zmpn9xr1nh",
+  "artifactTitle": "Next build · v07",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Create free account\"",
+    "at": {
+      "x": 0.1427,
+      "y": 0.3012
+    },
+    "selector": "div.kit-actions.kit-actions-start:nth-of-type(2)",
+    "tag": "div",
+    "path": "div > .kit-section > .kit-body > .kit-container > .kit-actions",
+    "text": "Create free account",
+    "box": {
+      "left": 462,
+      "top": 964,
+      "width": 1216,
+      "height": 36,
+      "viewport": 2154
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "8m9rk0t8y504zwyj",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Pode remover isso",
+      "createdAt": "2026-12-23T21:56:07.904Z"
+    },
+    {
+      "id": "tn9f6w0ad44s4ysz",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in Next build/v07.vue: removed the Create free account button from the end of the section. Other versions and sections keep theirs.",
+      "createdAt": "2026-12-23T21:58:43.557Z"
+    }
+  ]
+}

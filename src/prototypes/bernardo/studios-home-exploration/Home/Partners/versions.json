@@ -1,0 +1,24 @@
+{
+  "order": [
+    "fe0wdnr3acwz2wzp",
+    "kzmza1x9qgqgadpq",
+    "vpd0g760zkhgz6m4",
+    "3mkpskg3cd0wzwg5",
+    "cshs7b9faj820zv3",
+    "8vabtz01gdj338m8"
+  ],
+  "direction": {
+    "fe0wdnr3acwz2wzp": "Two slow lanes of the same logos, moving in opposite directions.",
+    "kzmza1x9qgqgadpq": "Divided cells grouped by kind: universities, schools and nonprofits, games industry.",
+    "3mkpskg3cd0wzwg5": "The ruler: one calm lane of all 23 logos slides past a reading point; the logo at the centre is ink and named under the lane.",
+    "cshs7b9faj820zv3": "Three kinds: the section is one cobalt sheet with three white lanes, universities, schools and nonprofits, games industry, each drifting at its own pace beside its still name.",
+    "8vabtz01gdj338m8": "The board: a still board of places on one butter sheet; every few seconds one place folds over like origami paper and shows the next partner, one place at a time."
+  },
+  "status": {
+    "kzmza1x9qgqgadpq": "picked",
+    "vpd0g760zkhgz6m4": "rejected",
+    "3mkpskg3cd0wzwg5": "rejected",
+    "cshs7b9faj820zv3": "rejected",
+    "8vabtz01gdj338m8": "rejected"
+  }
+}

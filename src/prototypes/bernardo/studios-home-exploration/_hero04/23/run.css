@@ -1,0 +1,442 @@
+.day-run {
+  container-type: inline-size;
+  color: #221d33;
+  background: #fffaf5;
+  font: 400 16px/1.55 var(--font-sans, Inter, sans-serif);
+}
+.day-run :is(h1, h2, h3, p, small, figure) {
+  margin: 0;
+}
+.day-run :is(h1, h2, h3, figcaption) {
+  font-family: var(--font-heading, Figtree, sans-serif);
+  font-weight: 850;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.day-run :is(a, button) {
+  cursor: pointer;
+}
+.day-run :is(a, button):focus-visible {
+  outline: 3px solid #7150ce;
+  outline-offset: 4px;
+}
+.canyon {
+  background:
+    radial-gradient(ellipse at 80% 35%, #534576, transparent 70%), #272347;
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+.canyon-inner {
+  width: min(95%, 1510px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3.8fr) minmax(0, 6.2fr);
+  gap: 0;
+  position: relative;
+  align-items: center;
+}
+.canyon-inner header {
+  position: relative;
+  z-index: 2;
+  padding: clamp(25px, 4cqw, 61px) 0 clamp(30px, 9cqw, 141px)
+    clamp(12px, 2.5cqw, 40px);
+  margin-right: -3.2cqw;
+}
+.eyebrow,
+.practice,
+.charge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  line-height: 1.25;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-weight: 780;
+}
+.eyebrow {
+  color: #ffd695;
+}
+.canyon h1 {
+  font-size: clamp(46px, 6.6cqw, 101px);
+  margin: 10px 0 15px;
+  text-wrap: wrap;
+}
+.canyon h1 em {
+  display: block;
+  color: #ffd393;
+}
+.canyon header p {
+  max-width: 25em;
+  color: #f4ecff;
+  font-size: clamp(16px, 1.6cqw, 21px);
+  text-wrap: pretty;
+}
+.canyon header small {
+  display: block;
+  color: #fff0cf;
+  font-size: 13px;
+  margin-top: 13px;
+}
+.map-side {
+  padding-bottom: 20px;
+  min-width: 0;
+  position: relative;
+}
+.map-art {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+}
+.map-art > :deep(svg.terrain) {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 16%,
+    #000 84%,
+    transparent
+  );
+  width: min(calc(100% + 5cqw), 966px);
+  max-width: none;
+  margin-inline: -2.5cqw 0;
+}
+.map-art::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(0deg, #272347, transparent 14%);
+  pointer-events: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 7%,
+    #000 21%,
+    #000 86%,
+    transparent
+  );
+}
+.practice,
+.charge {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid #ffffff44;
+  border-radius: 9px;
+  padding: 6px 9px;
+  max-width: 53%;
+  color: #fff;
+  background: #241a41dd;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.practice > :first-child,
+.charge > :first-child {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+}
+.practice {
+  top: 8%;
+  left: 7%;
+}
+.charge {
+  top: 8%;
+  right: 2%;
+  color: #fff0bc;
+}
+.charge.over {
+  color: #ffd7cb;
+  border-color: #e2896d;
+  background: #552836;
+}
+.controls {
+  margin: 2px 1% 0 2%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+.controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.controls legend {
+  font-size: 12px;
+  color: #f2deff;
+  font-weight: 670;
+  margin-bottom: 5px;
+  padding: 0;
+}
+.controls fieldset button {
+  background: #352b51;
+  border: 1px solid #a390bf;
+  border-radius: 10px;
+  min-width: 0;
+  color: white;
+  font-size: 12px;
+  line-height: 1.13;
+  font-weight: 650;
+  padding: 6px 4px;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.controls fieldset button[aria-pressed='true'] {
+  color: #321b33;
+  background: #ffe6b8;
+  border-color: #ffe6b8;
+}
+.controls fieldset span {
+  display: block;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.canyon :is(button, a):focus-visible {
+  outline-color: #ffde8e;
+}
+.canyon .run-button {
+  color: #2d1705;
+  background: #ff6900;
+  padding: 0 15px;
+  min-height: 48px;
+  font-weight: 780;
+  white-space: nowrap;
+}
+.canyon .feedback {
+  color: #f0e8fd;
+  text-align: center;
+  margin: 13px auto 0;
+  font-size: 13px;
+  min-height: 2.7em;
+  padding-inline: 10px;
+}
+.canyon .notes {
+  display: table;
+  margin: auto;
+  color: #ffe1ab;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 43px;
+}
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(17px, 5cqw, 70px);
+  align-items: center;
+  position: relative;
+  width: min(88%, 1180px);
+  margin-inline: auto;
+  padding: clamp(28px, 5cqw, 70px) 0;
+}
+.proof figure {
+  transform: rotate(-3deg);
+  background: #fff;
+  border: 1px solid #e1d7df;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px #4a235526;
+  padding: 8px;
+}
+.game-art {
+  aspect-ratio: 2.4;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f6dbbc;
+  overflow: hidden;
+}
+.game-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.fallback {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-weight: 750;
+  color: #5a3446;
+}
+.fallback span:first-child {
+  width: 36px;
+  height: 36px;
+}
+.proof figcaption {
+  font-size: clamp(18px, 2.2cqw, 26px);
+  text-align: start;
+  padding: 10px 7px 7px;
+}
+.proof figcaption span {
+  font: 600 13px/1.4 var(--font-sans, Inter, sans-serif);
+  color: #5b4a66;
+  letter-spacing: 0;
+  margin-left: 8px;
+}
+.proof .eyebrow {
+  color: #774071;
+}
+.proof h2 {
+  font-size: clamp(29px, 4cqw, 49px);
+  margin: 8px 0 12px;
+  text-wrap: pretty;
+}
+.proof p {
+  font-size: 15px;
+  color: #584963;
+}
+.proof a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+  color: #623590;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 4px 15px 0 0;
+}
+.clay-tool {
+  position: absolute;
+  pointer-events: none;
+  left: -5%;
+  top: 4%;
+  width: clamp(70px, 12cqw, 155px);
+  mix-blend-mode: multiply;
+  transform: rotate(-10deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .canyon .run-button:hover {
+    background: #ff8529;
+  }
+  .controls fieldset button:hover {
+    box-shadow: inset 0 0 0 2px #ddaa65;
+  }
+  .day-run a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .controls fieldset button {
+    transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .controls fieldset button:active {
+    transform: scale(0.96);
+  }
+}
+@container (max-width:990px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+  .canyon .run-button {
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+  .map-art > :deep(svg.terrain) {
+    margin-top: 4px;
+  }
+  .canyon-inner header {
+    margin-right: -2.5cqw;
+  }
+}
+@container (max-width:670px) {
+  .canyon-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+  }
+  .canyon-inner header {
+    margin: 0;
+    padding: 27px 15px 0;
+    text-align: center;
+  }
+  .canyon h1 {
+    font-size: clamp(38px, 11.2cqw, 57px);
+    margin: 9px 0 7px;
+  }
+  .canyon h1 em {
+    display: inline;
+  }
+  .canyon header p {
+    font-size: 15px;
+    max-width: 32em;
+    margin: 0 auto;
+  }
+  .canyon header small {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .map-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+  .map-art > :deep(svg.terrain) {
+    width: 100%;
+    margin: 0;
+    max-height: 285px;
+    mask-image: linear-gradient(0deg, #000 80%, transparent);
+    margin-inline: auto;
+  }
+  .map-art:after {
+    mask-image: none;
+  }
+  .practice,
+  .charge {
+    font-size: 9px;
+    padding: 4px 5px;
+    top: 8%;
+  }
+  .practice {
+    left: 4%;
+  }
+  .charge {
+    right: 4%;
+  }
+  .controls {
+    width: 93%;
+    margin: -2px auto 0;
+    position: relative;
+    gap: 7px;
+  }
+  .controls legend {
+    font-size: 11px;
+  }
+  .controls fieldset button {
+    font-size: 11px;
+    min-height: 44px;
+  }
+  .canyon .run-button {
+    min-height: 44px;
+  }
+  .canyon .feedback {
+    margin-top: 7px;
+    min-height: 2.7em;
+    font-size: 12px;
+    max-width: 34em;
+  }
+  .proof {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .proof figure {
+    max-width: 380px;
+    width: 93%;
+    margin: auto;
+  }
+}
+@media (forced-colors: active) {
+  .controls fieldset button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}

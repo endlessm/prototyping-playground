@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "id": "ep1f77pgxttqjt1t",
+  "artifact": "dafpsjmcyhddd0gj",
+  "artifactTitle": "Site builder",
+  "anchor": {
+    "kind": "section",
+    "label": "Section \"Student quotes\"",
+    "at": {
+      "x": 0.4885,
+      "y": 0.0321
+    },
+    "selector": "section.sq7.sq7-wide",
+    "tag": "section",
+    "path": ".sb-frame > .sb-page > main#home-main > div#sb-student-quotes > .sq7",
+    "text": "United StatesMexicoEl SalvadorPeruNigeriaSouth AfricaKenyaJordanUnited Arab EmiratesJoin 20,000+ other learnersOur prog…",
+    "box": {
+      "left": 0,
+      "top": 2507,
+      "width": 2139,
+      "height": 896,
+      "viewport": 2154
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "mas2hctx360fj1sf",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Aumente o espaço entre uma sessão e outra",
+      "createdAt": "2026-12-23T22:04:11.937Z"
+    }
+  ]
+}

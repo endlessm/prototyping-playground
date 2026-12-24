@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "323g7wzvy3tn0eb8",
+  "artifact": "qe8n0kqdz3hbmswg",
+  "artifactTitle": "Footer · v07",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"LearnPrograms for learners (opens in a …\"",
+    "at": {
+      "x": 0.8556,
+      "y": 0.1354
+    },
+    "selector": "div.kit-body",
+    "tag": "div",
+    "path": "div#app > div > .kit-section > .kit-body",
+    "text": "LearnPrograms for learners (opens in a new tab)Workshop tools (opens in a new tab)Live streams (opens in a new tab)Teac…",
+    "box": {
+      "left": 0,
+      "top": 0,
+      "width": 2154,
+      "height": 687,
+      "viewport": 2154
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "vw3phw3mmmms7n99",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "background cinza claro",
+      "createdAt": "2026-12-23T21:58:25.281Z"
+    },
+    {
+      "id": "mewzn1nbg1239tgq",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in Footer/v07.vue: the footer's background is now a light grey (#f3f4f6) instead of white, on desktop and phone. The links and the name keep their colours.",
+      "createdAt": "2026-12-23T22:00:08.992Z"
+    }
+  ]
+}

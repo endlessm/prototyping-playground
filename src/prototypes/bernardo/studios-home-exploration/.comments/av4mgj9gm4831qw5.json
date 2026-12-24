@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "av4mgj9gm4831qw5",
+  "artifact": "y1511m1hea3b2b0r",
+  "artifactTitle": "Community work · v03",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:53.314Z",
+  "messages": [
+    {
+      "id": "h9hjbr991ebr47he",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "faz uma galeria ao invés de uma estante de livros. gostei muito da parte que mostra uma descrição da história!",
+      "createdAt": "2026-12-22T14:30:21.367Z"
+    },
+    {
+      "id": "q026wws5tabf1k3a",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "No bookshelf any more. Community work v04 is a gallery wall and v05 is a row of slices that open; both keep the story beside the picture. v06 makes the story the headline.",
+      "createdAt": "2026-12-22T22:32:28.572Z"
+    }
+  ]
+}

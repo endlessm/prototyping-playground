@@ -1,0 +1,21 @@
+{
+  "order": [
+    "cwp7r35v8f07cwc1",
+    "4fse5ze5g7q1yth7",
+    "k0ahgq5whbbxj481",
+    "85mccgnbkn5qk3n6",
+    "0hmb9c8t3j3mqwtj",
+    "0tpjfqm0cq0zv93m"
+  ],
+  "direction": {
+    "cwp7r35v8f07cwc1": "A schedule by date: one row per episode, the next one open with its picture and details, past ones ready to open and watch. The four kinds of episode sit as a legend above the list.",
+    "4fse5ze5g7q1yth7": "The next episode as one big poster: the date in huge type, the title, the villagers' scene and the four kinds of episode as the poster's line-up. Past episodes sit in a strip of covers below.",
+    "85mccgnbkn5qk3n6": "The programme: type only, like a good festival programme. The next date set enormous in one colour, the subject large beside it, then past episodes as rows; pointing at one with a video brings its still out beside it.",
+    "0hmb9c8t3j3mqwtj": "The big screen: one cinema-wide still from a past episode on a large flat blue sheet, with only its title, length and Watch. Two small frames below choose what plays; the next event is one line above.",
+    "0tpjfqm0cq0zv93m": "The ticket: the next event as one large paper ticket in a strong flat colour, with a single tear line, the folded corner and the origami megaphone on its stub. The past episodes are two smaller stubs beside it, each still a link to watch."
+  },
+  "status": {
+    "k0ahgq5whbbxj481": "rejected",
+    "cwp7r35v8f07cwc1": "picked"
+  }
+}

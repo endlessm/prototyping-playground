@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "h9dsmacr7h1rkf9s",
+  "artifact": "1v89y4zmpn9xr1nh",
+  "artifactTitle": "Next build · v07",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Learning PathwaysPick skills from five …\"",
+    "at": {
+      "x": 0.6386,
+      "y": 0.9038
+    },
+    "selector": "div.nb7-grid:nth-of-type(1)",
+    "tag": "div",
+    "path": "div > .kit-section > .kit-body > .kit-container > .nb7-grid",
+    "text": "Learning PathwaysPick skills from five domains and make the route your own.XP & SkillsEvery task earns XP in its skills…",
+    "box": {
+      "left": 462,
+      "top": 257,
+      "width": 1216,
+      "height": 667,
+      "viewport": 2154
+    }
+  },
+  "status": "open",
+  "messages": [
+    {
+      "id": "e8t0w30ztrh8v6tv",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Pode diminuir um pouco essa sombra",
+      "createdAt": "2026-12-23T21:56:23.409Z"
+    },
+    {
+      "id": "1kew330r2y9cmrqh",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in Next build/v07.vue: the four cards' shadow is smaller and lighter (0 6px 16px -12px at 18%, was 0 10px 24px -14px at 25%).",
+      "createdAt": "2026-12-23T21:58:44.273Z"
+    }
+  ]
+}

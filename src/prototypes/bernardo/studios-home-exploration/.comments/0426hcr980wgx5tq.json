@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "0426hcr980wgx5tq",
+  "artifact": "e9d579h1xwrrq7sw",
+  "artifactTitle": "Footer · v02",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:44:02.367Z",
+  "messages": [
+    {
+      "id": "r0k66n4c7cqtnq86",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "O Nome da plata forma é The Workshop",
+      "createdAt": "2026-12-22T14:15:15.649Z"
+    },
+    {
+      "id": "11wn21q9arp3dr46",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Footer v04 to v06 say The Workshop, very large. Endless Studios stays small, as the maker.",
+      "createdAt": "2026-12-22T22:32:31.025Z"
+    }
+  ]
+}

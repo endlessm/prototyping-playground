@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "8j3p4jj988sxner0",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"See all lessons\"",
+    "at": {
+      "x": 0.619,
+      "y": 0.632
+    },
+    "selector": "div.kit-actions.kit-actions-center > button.font-medium.inline-flex:nth-of-type(2)",
+    "tag": "button",
+    "path": ".kit-container > .h1-head > .hcp-copy > .kit-actions > .rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]",
+    "text": "See all lessons",
+    "box": {
+      "left": 853,
+      "top": 481,
+      "width": 109,
+      "height": 40,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:20.402Z",
+  "messages": [
+    {
+      "id": "tqy59rj2a0v1q21k",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "usa botão variante  ghost",
+      "createdAt": "2026-12-22T13:39:30.423Z"
+    },
+    {
+      "id": "yfat9zs7tt2vg35m",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in Hero v04 to v06: whatever stands beside the main button is ghost.",
+      "createdAt": "2026-12-22T22:32:17.288Z"
+    }
+  ]
+}

@@ -16,7 +16,11 @@ const hrefOf = usePrototypeArtifactHref()
 const src = computed(() => {
   const href = hrefOf(props.view).split(/[?#]/)[0]!
   const artifact = href.slice(href.lastIndexOf('/') + 1)
-  return `${window.location.pathname}?artifact=${artifact}`
+  const query = new URLSearchParams({ artifact })
+  if (new URLSearchParams(window.location.search).get('homeNav') === 'top') {
+    query.set('homeNav', 'top')
+  }
+  return `${window.location.pathname}?${query}`
 })
 
 const frame = ref<HTMLIFrameElement>()

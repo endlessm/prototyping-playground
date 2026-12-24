@@ -373,3 +373,69 @@ export const events = [
   { title: 'Game jam kickoff', month: 'Dec', day: '13', time: '1:00 PM' },
   { title: 'Pixel art workshop', month: 'Dec', day: '17', time: '5:00 PM' },
 ]
+
+export type ProgramId = 'core-threadbare' | 'explore-threadbare' | 'explore-godot'
+
+/**
+ * Where Ana stands in each program while she is learning, for the program-shaped progress widgets. Shapes,
+ * milestones, workshops, domains and session questions come from the Programs context; Ana's place in each,
+ * her level's name and the dates are samples.
+ */
+export const journeys = {
+  'core-threadbare': {
+    program: 'Core: Threadbare',
+    banner: bannerCore,
+    heading: `Session ${enrollment.session} · ${enrollment.milestone}`,
+    percent: enrollment.percent,
+    count: { label: 'Sessions', value: `${enrollment.session} of ${enrollment.sessions}` },
+    milestones: [
+      { name: 'Ideation', sessions: '1–3' },
+      { name: 'Intro & Outro', sessions: '4–5' },
+      { name: 'Mini-game', sessions: '6–13' },
+      { name: 'Playtesting', sessions: '14–16' },
+      { name: 'Launch', sessions: '17–18' },
+    ],
+    current: 2,
+    tasks: [
+      { title: 'Redesign placeholder tilemap', done: true },
+      { title: 'Connect scene-to-scene', done: true },
+      { title: 'Add narrative text', done: false },
+      { title: 'Design and replace character(s)', done: false },
+      { title: 'Create and replace art assets', done: false },
+    ],
+  },
+  'explore-threadbare': {
+    program: 'Explore: Threadbare',
+    banner: bannerExplore,
+    heading: 'Workshop · QA & Playtesting',
+    percent: 40,
+    count: { label: 'Workshops', value: '2 of 5' },
+    domains: [
+      { name: 'Art', color: 'bg-yellow-400', soft: 'bg-yellow-50', icon: 'i-lucide-palette', done: 'Animation & Effects' },
+      { name: 'Game Design', color: 'bg-purple-500', soft: 'bg-purple-50', icon: 'i-lucide-puzzle', done: 'Narrative & Storytelling' },
+      { name: 'Engineering', color: 'bg-orange-500', soft: 'bg-orange-50', icon: 'i-lucide-code-xml' },
+      { name: 'Management & Production', color: 'bg-blue-500', soft: 'bg-blue-50', icon: 'i-lucide-clipboard-check', next: 'QA & Playtesting' },
+      { name: 'Go-To-Market', color: 'bg-red-500', soft: 'bg-red-50', icon: 'i-lucide-megaphone' },
+    ],
+    contributions: 2,
+  },
+  'explore-godot': {
+    program: 'Explore: Godot',
+    banner: bannerGodot,
+    heading: 'Session 6 · Build and playtest',
+    percent: 55,
+    count: { label: 'Sessions', value: '6 of 10' },
+    level: 'Lantern Leap',
+    session: 6,
+    sessions: 10,
+    question: 'What makes a level good? What makes it great?',
+    dates: 'Oct 20 – Dec 22',
+    steps: [
+      { title: 'Play and mod Pong', session: 1, done: true },
+      { title: 'Level playable start to finish', session: 5, done: true },
+      { title: 'Playtested by two people', session: 7, done: false },
+      { title: 'Pitch deck', session: 8, done: false },
+      { title: 'Finished level uploaded as a .zip', session: 10, done: false },
+    ],
+  },
+} as const

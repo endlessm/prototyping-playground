@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "sh7xax7smaawgbwg",
+  "artifact": "kzmza1x9qgqgadpq",
+  "artifactTitle": "Partners · v02",
+  "anchor": {
+    "kind": "button",
+    "label": "Button \"Pause the logos\"",
+    "at": {
+      "x": 0.776,
+      "y": 0.5544
+    },
+    "selector": "button.font-medium.inline-flex",
+    "tag": "button",
+    "path": ".kit-section > .kit-body > .pl-lanes > .pl-control > .rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]",
+    "text": "Pause the logos",
+    "box": {
+      "left": 756,
+      "top": 515,
+      "width": 123,
+      "height": 27,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:53.061Z",
+  "messages": [
+    {
+      "id": "g2vfvewbxpdk9gpx",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode remover esse botão",
+      "createdAt": "2026-12-22T14:12:58.905Z"
+    },
+    {
+      "id": "rh6cfezrp44wq0y8",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed in Partners v04 to v06. The logos stop when pointed at or focused.",
+      "createdAt": "2026-12-22T22:32:28.035Z"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Threadbare | The Elder's storybook
+Endless Access and the contributing learner teams
+Source and program credits: https://access.endlessstudios.com/games/threadbare
+These are the four unmodified WebP previews from the official showcase. The projects are StoryQuests in Threadbare, not standalone titles.
+
+sq-hilo-lino.webp | El Hilo Que No Tejí | @Nox871 and team, Universidad Tecnológica del Perú
+https://cdn.prod.website-files.com/6a98b214af5d735514945d7c/6b0e89a633db0a34deecc3eb_sq-hilo-lino.webp
+
+sq-abrigo.webp | El Abrigo | Explore and Core program learners
+https://cdn.prod.website-files.com/6a98b214af5d735514945d7c/6b0e89a7855ecbf5f4c175d1_sq-abrigo.webp
+
+sq-renya.webp | Renya: Beyond Sorrow | Universidad Tecnológica del Perú program learners
+https://cdn.prod.website-files.com/6a98b214af5d735514945d7c/6b0e89a6855ecbf5f4c17514_sq-renya.webp
+
+sq-nora.webp | Nora and the Impossible Homework | Explore and Core program learners
+https://cdn.prod.website-files.com/6a98b214af5d735514945d7c/6b0e89a7fc0f235834fbf969_sq-nora.webp
+
+Licensing: https://github.com/endlessm/threadbare#license
+Original Threadbare game assets: Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/).
+Third-party material has separate licenses. The showcase does not specify a separate license for these web previews. Local design reference only; confirm individual rights and full credits before public reuse.

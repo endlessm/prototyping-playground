@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "3e199qy916x8c3j6",
+  "artifact": "nkvz5v8p91f2wt5w",
+  "artifactTitle": "Next build · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"QuestA whole programSidequestA short le…\"",
+    "at": {
+      "x": 0.7906,
+      "y": 0.4801
+    },
+    "selector": "dl.nb1-key",
+    "tag": "dl",
+    "path": ".kit-container > .nb1-grid > .nb1-cell > .nb1-text > .nb1-key",
+    "text": "QuestA whole programSidequestA short lesson, any time",
+    "box": {
+      "left": 236,
+      "top": 591,
+      "width": 265,
+      "height": 58,
+      "viewport": 1636
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:34.607Z",
+  "messages": [
+    {
+      "id": "q7scxg8p9bvf8es7",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "pode remover isso",
+      "createdAt": "2026-12-22T13:54:39.430Z"
+    },
+    {
+      "id": "eg5d21m71wf83hbc",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Removed in Next build v04, v05 and v06.",
+      "createdAt": "2026-12-22T22:32:22.905Z"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 <!-- @studio-state 22ges6myc31z95ja In a program -->
 <!-- @studio-state 1avr21tf7szxj3jz Program completed -->
 <!-- @studio-state y7dgp5vn41matz8q Contributor -->
+<!-- @studio-state q1ght3v6gcgm3nwx In Explore: Threadbare -->
+<!-- @studio-state 6p7421421r487rh2 In Explore: Godot -->
 <!--
   Alternative C, "Desk": the home is the learner's workbench. A row of numbers, then a main column with whatever
   needs them now (a session, tasks, a certificate, bounties) and a side column where other members' games keep
@@ -13,12 +15,16 @@
 import AppSimplePage from '~/components/App/AppSimplePage.vue'
 import EventsCard from '../_home/EventsCard.vue'
 import GameRow from '../_home/GameRow.vue'
+import CoreThreadbareProgress from '../_home/progress/CoreThreadbareProgress.vue'
+import ExploreGodotProgress from '../_home/progress/ExploreGodotProgress.vue'
+import ExploreThreadbareProgress from '../_home/progress/ExploreThreadbareProgress.vue'
 import {
   art,
   at,
   enrollment,
   gamesFor,
   helpWanted,
+  journeys,
   kindIcons,
   myBounties,
   openBounties,
@@ -26,12 +32,22 @@ import {
   programs,
   recognition,
   tasks,
+  type ProgramId,
   type Stage,
 } from '../_home/world'
 
-const props = withDefaults(defineProps<{ stage?: Stage }>(), { stage: 'learning' })
+const props = withDefaults(defineProps<{ stage?: Stage; program?: ProgramId }>(), {
+  stage: 'learning',
+  program: 'core-threadbare',
+})
 
 const games = computed(() => gamesFor(props.stage))
+const journey = computed(() => journeys[props.program])
+const progressWidgets = {
+  'core-threadbare': CoreThreadbareProgress,
+  'explore-threadbare': ExploreThreadbareProgress,
+  'explore-godot': ExploreGodotProgress,
+}
 
 const paths = [
   { title: 'Learn to make games', image: art.pathLearn, tint: 'from-rose-700/90' },
@@ -50,7 +66,7 @@ const numbers = computed(() => {
     ],
     learning: [
       { label: 'XP', value: '1,250', icon: 'i-lucide-zap' },
-      { label: 'Sessions', value: `${enrollment.session} of ${enrollment.sessions}`, icon: 'i-lucide-graduation-cap' },
+      { label: journey.value.count.label, value: journey.value.count.value, icon: 'i-lucide-graduation-cap' },
       { label: 'Tasks open', value: '3', icon: 'i-lucide-list-checks' },
       { label: 'Contributions', value: '0', icon: 'i-lucide-hand-helping' },
     ],
@@ -69,8 +85,6 @@ const numbers = computed(() => {
   }
   return byStage[props.stage]
 })
-
-const milestones = ['Ideation', 'Intro & outro', 'Mini-game', 'Playtesting', 'Launch']
 
 const checklist = [
   { label: 'Create your account', done: true },
@@ -124,6 +138,8 @@ export const states = [
   { title: 'Guest', props: { stage: 'guest' }, system: { user: null } },
   { title: 'New member', props: { stage: 'new' } },
   { title: 'In a program', props: { stage: 'learning' } },
+  { title: 'In Explore: Threadbare', props: { stage: 'learning', program: 'explore-threadbare' } },
+  { title: 'In Explore: Godot', props: { stage: 'learning', program: 'explore-godot' } },
   { title: 'Program completed', props: { stage: 'graduate' } },
   { title: 'Contributor', props: { stage: 'contributor' } },
 ]
@@ -236,55 +252,22 @@ export const states = [
           <template v-if="stage === 'learning'">
             <UCard :ui="{ body: 'p-0 sm:p-0' }" class="overflow-hidden">
               <div class="flex items-stretch">
-                <img :src="enrollment.banner" alt="" class="w-56 shrink-0 object-cover object-left" />
+                <img :src="journey.banner" alt="" class="w-56 shrink-0 object-cover object-left" />
                 <div class="flex flex-1 items-center justify-between gap-6 p-6">
                   <div class="min-w-0">
                     <UBadge color="success" variant="soft" icon="i-lucide-radio">{{ enrollment.nextSession }}</UBadge>
-                    <h2 class="mt-3 font-heading text-2xl font-semibold text-highlighted">
-                      Session {{ enrollment.session }} · {{ enrollment.milestone }}
-                    </h2>
-                    <p class="mt-1 text-sm text-muted">{{ enrollment.program }} · {{ enrollment.percent }}%</p>
-                    <UProgress :model-value="enrollment.percent" class="mt-3 w-72" />
+                    <h2 class="mt-3 font-heading text-2xl font-semibold text-highlighted">{{ journey.heading }}</h2>
+                    <p class="mt-1 text-sm text-muted">{{ journey.program }} · {{ journey.percent }}%</p>
+                    <UProgress :model-value="journey.percent" class="mt-3 w-72" />
                   </div>
                   <UButton size="xl" icon="i-lucide-play" class="shrink-0">Resume</UButton>
                 </div>
               </div>
             </UCard>
 
-            <UCard v-if="games.mine" variant="bordered">
-              <div class="flex items-center gap-4">
-                <img :src="games.mine.art" alt="" class="size-16 shrink-0 rounded-xl object-cover" />
-                <div class="min-w-0 flex-1">
-                  <p class="text-sm text-muted">Your game</p>
-                  <h2 class="truncate font-heading text-xl font-semibold text-highlighted">{{ games.mine.title }}</h2>
-                </div>
-                <UButton color="neutral" variant="outline" class="shrink-0">Open my game</UButton>
-              </div>
-              <ol class="mt-5 grid grid-cols-5 gap-2">
-                <li v-for="(milestone, index) in milestones" :key="milestone">
-                  <div
-                    class="h-1.5 rounded-full"
-                    :class="
-                      index < enrollment.milestoneNumber - 1
-                        ? 'bg-success'
-                        : index === enrollment.milestoneNumber - 1
-                          ? 'bg-primary'
-                          : 'bg-accented'
-                    "
-                  />
-                  <p
-                    class="mt-2 truncate text-xs"
-                    :class="
-                      index === enrollment.milestoneNumber - 1 ? 'font-semibold text-highlighted' : 'text-muted'
-                    "
-                  >
-                    {{ milestone }}
-                  </p>
-                </li>
-              </ol>
-            </UCard>
+            <component :is="progressWidgets[program]" />
 
-            <UCard variant="bordered" :ui="{ body: 'p-0 sm:p-0' }">
+            <UCard v-if="program === 'core-threadbare'" variant="bordered" :ui="{ body: 'p-0 sm:p-0' }">
               <div class="flex items-center justify-between px-4 pb-2 pt-4">
                 <h2 class="font-heading text-xl font-semibold text-highlighted">Your tasks</h2>
                 <UButton color="neutral" variant="ghost" size="sm" trailing-icon="i-lucide-arrow-right">

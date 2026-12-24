@@ -1,0 +1,20 @@
+{
+  "order": [
+    "kt980qrg774da3rc",
+    "1ta1mk1wwawyg5kf",
+    "b3dxbdjg35334wns",
+    "qt79fwnhzzd94etg",
+    "bm7knksddr0mg8ck",
+    "ryzeshkz2e20arce"
+  ],
+  "direction": {
+    "kt980qrg774da3rc": "Sort the questions by the hero's four choices, Learn, Teach, Play and Contribute, in their colours, following the hero's choice; questions everyone asks shown once beside them.",
+    "1ta1mk1wwawyg5kf": "Every answer open at once in a grid of cards, nothing to click, each with a small drawing of its answer.",
+    "qt79fwnhzzd94etg": "Two quiet lists: the title large across the width, then the two groups of four questions side by side as hairline lists whose answers open in place; type and spacing are the whole design.",
+    "bm7knksddr0mg8ck": "The card file: the eight questions are flat paper cards overlapping in one file, two papers for the two groups; the card you pull slides out toward a large sheet in its group's colour, where its answer stands open in large type. On a phone the same cards open in place.",
+    "ryzeshkz2e20arce": "Ask it: the eight questions are one paragraph of large type, each question a phrase you can press; its answer opens right inside the paragraph on a flat berry sheet in quiet type, pushing the rest gently down. Playful, all type, no boxes until you ask."
+  },
+  "status": {
+    "kt980qrg774da3rc": "picked"
+  }
+}

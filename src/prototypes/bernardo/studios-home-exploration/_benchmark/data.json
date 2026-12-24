@@ -1,0 +1,648 @@
+{
+  "title": "Community benchmark",
+  "subtitle": "Thirteen places where people learn by making, and three that stopped. Two models from Matt\u2019s Phase II memo, and eleven more of different sizes, for inspiration.",
+  "meta": "Endless Studios platform \u00b7 15 December 2026 \u00b7 Public pages only, except where a caption says \u201cMatt\u2019s folder\u201d",
+  "patterns": [
+    {
+      "title": "A clear start",
+      "source": "From the memo",
+      "description": "One obvious first step. Nobody wonders where to begin."
+    },
+    {
+      "title": "Bite-sized lessons",
+      "source": "From the memo",
+      "description": "Short, self-serve, any time. You make something in the first one."
+    },
+    {
+      "title": "Paths to choose",
+      "source": "From the memo",
+      "description": "After the basics, branches you want to go down."
+    },
+    {
+      "title": "Share the process",
+      "source": "From the memo",
+      "description": "Members show how they made it, not only the result."
+    },
+    {
+      "title": "Portfolio that gets work",
+      "source": "From the memo",
+      "description": "Finished pieces build a name, and can get you hired."
+    },
+    {
+      "title": "Open to under-18s",
+      "source": "Ours",
+      "description": "Built for, or safe for, people under 18."
+    },
+    {
+      "title": "Build together",
+      "source": "Ours",
+      "description": "People make one thing as a team, not side by side."
+    }
+  ],
+  "legendNote": "A first read from public pages, to be checked signed in.",
+  "columns": [
+    "Community",
+    "Size",
+    "Costs",
+    "A clear start",
+    "Bite-sized lessons",
+    "Paths to choose",
+    "Share the process",
+    "Portfolio that gets work",
+    "Open to under-18s",
+    "Build together"
+  ],
+  "cards": [
+    {
+      "id": "2:353",
+      "name": "GenHQ",
+      "description": "A creator-led school for AI films and ads, run on Skool.",
+      "chips": ["Model from the memo", "Small \u00b7 under 100k"],
+      "facts": {
+        "For": "Adults who want paid creative work",
+        "Costs": "$97 a month",
+        "Size": "1.6k members. Skool page, Dec 2026"
+      },
+      "points": [
+        "One loop on the front page: make the work, get feedback, make it better, get paid.",
+        "Live calls 4 to 5 times a week, with Feedback Friday on members\u2019 own work.",
+        "A $100 weekly challenge: a reason to finish, and a piece for the portfolio."
+      ],
+      "watch": "Adults only, expensive, and nobody builds together.",
+      "site": "genhq.io",
+      "row": [
+        "GenHQ",
+        "1.6k members",
+        "$97 a month",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes",
+        "No",
+        "No"
+      ],
+      "screens": [
+        { "id": "2:393", "file": "genhq-1.png", "caption": "Public page" },
+        { "id": "2:396", "file": "genhq-2.png", "caption": "Skool page" },
+        {
+          "id": "2:399",
+          "file": "m-08a.png",
+          "caption": "Classroom, signed in (Matt\u2019s folder)"
+        },
+        {
+          "id": "2:402",
+          "file": "m-17a.png",
+          "caption": "Levels and leaderboards (Matt\u2019s folder)"
+        }
+      ]
+    },
+    {
+      "id": "2:404",
+      "name": "Higgsfield Academy",
+      "description": "The school inside an AI video tool. It teaches the product so people buy credits.",
+      "chips": ["Model from the memo", "Mid \u00b7 100k+"],
+      "facts": {
+        "For": "Anyone new to AI video",
+        "Costs": "Free (the tool sells credits)",
+        "Size": "100k+ learners. Academy page. The tool itself: 40M+ users (Higgsfield blog)"
+      },
+      "points": [
+        "The promise has numbers: 7 lessons, 90 minutes, your first video in lesson one.",
+        "Homework after every lesson, and a certificate to post at the end.",
+        "Creators show how each piece was made."
+      ],
+      "watch": "Each person works alone. The talk happens on Discord.",
+      "site": "higgsfield.ai/academy",
+      "row": [
+        "Higgsfield Academy",
+        "100k+ learners",
+        "Free (the tool sells credits)",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Partly",
+        "No",
+        "No"
+      ],
+      "screens": [
+        { "id": "2:444", "file": "higgsfield-1.png", "caption": "Academy" },
+        { "id": "2:447", "file": "higgsfield-2.png", "caption": "Courses" },
+        {
+          "id": "2:450",
+          "file": "m-13a.png",
+          "caption": "Community (Matt\u2019s folder)"
+        },
+        {
+          "id": "2:453",
+          "file": "m-13c.png",
+          "caption": "How it was made (Matt\u2019s folder)"
+        }
+      ]
+    },
+    {
+      "id": "2:458",
+      "name": "Roblox Creator Hub",
+      "description": "Where people who play Roblox start making for it.",
+      "chips": ["Giant \u00b7 100M+"],
+      "facts": {
+        "For": "Teens and up who already play",
+        "Costs": "Free. Creators earn a share",
+        "Size": "138M daily users. Roblox docs"
+      },
+      "points": [
+        "The first tutorial rebuilds a small platformer: a finished game, not a concept.",
+        "Tutorials climb in three steps: get started, intermediate by craft, advanced paths.",
+        "Talent: a place to find collaborators for scripting and modelling."
+      ],
+      "watch": "Earning is the main hook, and child safety there is under public scrutiny.",
+      "site": "create.roblox.com",
+      "row": [
+        "Roblox Creator Hub",
+        "138M daily users",
+        "Free. Creators earn a share",
+        "Yes",
+        "Partly",
+        "Yes",
+        "Partly",
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "screens": [
+        {
+          "id": "2:496",
+          "file": "roblox-1.png",
+          "caption": "Creator Hub home"
+        },
+        { "id": "2:499", "file": "roblox-2.png", "caption": "Tutorials" }
+      ]
+    },
+    {
+      "id": "2:501",
+      "name": "Scratch",
+      "description": "A nonprofit playground where kids make and share games, stories and animations.",
+      "chips": ["Giant \u00b7 100M+"],
+      "facts": {
+        "For": "Kids, 8 to 16",
+        "Costs": "Free, paid by donations",
+        "Size": "135M registered. Scratch statistics. 164M projects shared"
+      },
+      "points": [
+        "\u201cNew to Scratch? Start here!\u201d leads the Ideas page.",
+        "Every project opens to show its code, and can be remixed.",
+        "Doors for parents and for educators, right on the home."
+      ],
+      "watch": "No route from here to professional work.",
+      "site": "scratch.mit.edu",
+      "row": [
+        "Scratch",
+        "135M registered",
+        "Free, paid by donations",
+        "Yes",
+        "Yes",
+        "Partly",
+        "Yes",
+        "No",
+        "Yes",
+        "Partly"
+      ],
+      "screens": [
+        { "id": "2:539", "file": "scratch-1.png", "caption": "Home" },
+        { "id": "2:542", "file": "scratch-2.png", "caption": "Ideas" }
+      ]
+    },
+    {
+      "id": "8:2",
+      "name": "BandLab",
+      "description": "A free music studio in the browser and on the phone, with a social network around it.",
+      "chips": ["Giant \u00b7 100M+"],
+      "facts": {
+        "For": "Anyone who makes music, 13 and up",
+        "Costs": "Free. Paid membership",
+        "Size": "100M+ creators and fans. Its own site"
+      },
+      "points": [
+        "Up to 50 people work on one project.",
+        "Forking: open someone\u2019s track, change it, publish your own version.",
+        "Opportunities: labels, sync and festivals post openings, and members apply."
+      ],
+      "watch": "A tool first. Lessons live on YouTube, and Opportunities come with the paid membership.",
+      "site": "bandlab.com",
+      "row": [
+        "BandLab",
+        "100M+ creators and fans",
+        "Free. Paid membership",
+        "Partly",
+        "Partly",
+        "No",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "screens": [
+        { "id": "8:40", "file": "bandlab-3.png", "caption": "Studio" },
+        { "id": "8:43", "file": "bandlab-2.png", "caption": "Opportunities" }
+      ]
+    },
+    {
+      "id": "2:544",
+      "name": "Exercism",
+      "description": "Free practice in 86 programming languages, with volunteer mentors.",
+      "chips": ["Large \u00b7 1M+"],
+      "facts": {
+        "For": "Adults learning to code",
+        "Costs": "Free, nonprofit, paid by donations",
+        "Size": "3.2M students. Exercism impact page"
+      },
+      "points": [
+        "Volunteers mentor learners: 418k mentoring discussions so far.",
+        "Each track shows how many people are on it.",
+        "\u201cContribute\u201d sits in the main menu, beside Learn and Community."
+      ],
+      "watch": "All text. Nothing made here can be shown to a friend.",
+      "site": "exercism.org",
+      "row": [
+        "Exercism",
+        "3.2M students",
+        "Free, nonprofit, paid by donations",
+        "Partly",
+        "Yes",
+        "Yes",
+        "Partly",
+        "No",
+        "No",
+        "Partly"
+      ],
+      "screens": [
+        { "id": "2:582", "file": "exercism-1.png", "caption": "Home" },
+        {
+          "id": "2:585",
+          "file": "exercism-2.png",
+          "caption": "Language tracks"
+        }
+      ]
+    },
+    {
+      "id": "2:587",
+      "name": "Cod\u00e9dex",
+      "description": "Learning to code as a pixel-art adventure, for Gen Z.",
+      "chips": ["Large \u00b7 1M+"],
+      "facts": {
+        "For": "Teens and young adults, beginners",
+        "Costs": "Free tier. Club subscription",
+        "Size": "2M users. Cod\u00e9dex blog, Q2 2026"
+      },
+      "points": [
+        "Four words run the site: Learn, Practice, Build, Community.",
+        "Paths are picked by goal, not by topic.",
+        "Builds: projects made on the platform, shown to everyone."
+      ],
+      "watch": "Each learner works alone.",
+      "site": "codedex.io",
+      "row": [
+        "Cod\u00e9dex",
+        "2M users",
+        "Free tier. Club subscription",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Partly",
+        "Partly",
+        "No"
+      ],
+      "screens": [
+        { "id": "2:625", "file": "codedex-1.png", "caption": "Home" },
+        { "id": "2:628", "file": "codedex-2.png", "caption": "Community" }
+      ]
+    },
+    {
+      "id": "2:630",
+      "name": "Frontend Mentor",
+      "description": "Real projects to build from professional designs, then reviewed by peers.",
+      "chips": ["Large \u00b7 1M+"],
+      "facts": {
+        "For": "Adults becoming web developers",
+        "Costs": "Free. Pro adds reviews and design files",
+        "Size": "1.2M developers. Its home page"
+      },
+      "points": [
+        "The lesson is a brief: build this, to this design.",
+        "Every finished project is public, with feedback under it.",
+        "Five levels of difficulty across 134 challenges."
+      ],
+      "watch": "The hiring side is still a waitlist.",
+      "site": "frontendmentor.io",
+      "row": [
+        "Frontend Mentor",
+        "1.2M developers",
+        "Free. Pro adds reviews and design files",
+        "Yes",
+        "Partly",
+        "Yes",
+        "Yes",
+        "Partly",
+        "No",
+        "No"
+      ],
+      "screens": [
+        { "id": "2:668", "file": "frontendmentor-1.png", "caption": "Home" },
+        {
+          "id": "2:671",
+          "file": "frontendmentor-2.png",
+          "caption": "Solutions feed"
+        }
+      ]
+    },
+    {
+      "id": "2:673",
+      "name": "itch.io",
+      "description": "The open shelf for indie games, and the home of online game jams.",
+      "chips": ["Mid \u00b7 100k+"],
+      "facts": {
+        "For": "Anyone who makes games",
+        "Costs": "Free. Makers set their own price",
+        "Size": "640k jam games. itch.io jams page. Number of people not published"
+      },
+      "points": [
+        "Anyone can host a jam, and one calendar shows them all.",
+        "Developer Logs sit in the main menu: process, in public.",
+        "Every game gets a page of its own."
+      ],
+      "watch": "No start point and no teaching. Not curated for minors.",
+      "site": "itch.io",
+      "row": [
+        "itch.io",
+        "640k jam games",
+        "Free. Makers set their own price",
+        "No",
+        "No",
+        "No",
+        "Yes",
+        "Partly",
+        "No",
+        "Partly"
+      ],
+      "screens": [
+        { "id": "2:711", "file": "itch-1.png", "caption": "Home" },
+        { "id": "2:714", "file": "itch-2.png", "caption": "Game jams" }
+      ]
+    },
+    {
+      "id": "2:716",
+      "name": "GDevelop",
+      "description": "An open-source, no-code game engine with its own arcade.",
+      "chips": ["Mid \u00b7 100k+"],
+      "facts": {
+        "For": "Beginners, schools, hobbyists",
+        "Costs": "Free. Paid plans",
+        "Size": "~400k monthly creators. Its Play Store listing, quoted by a third party. Not checked"
+      },
+      "points": [
+        "gd.games: community games play in the browser, no download.",
+        "The arcade shows who is playing right now.",
+        "\u201cStart your game now\u201d is the first button."
+      ],
+      "watch": "A small live audience: 217 players online when captured.",
+      "site": "gdevelop.io",
+      "row": [
+        "GDevelop",
+        "~400k monthly creators",
+        "Free. Paid plans",
+        "Yes",
+        "Partly",
+        "Partly",
+        "Partly",
+        "Partly",
+        "Partly",
+        "Partly"
+      ],
+      "screens": [
+        { "id": "2:754", "file": "gdevelop-1.png", "caption": "Home" },
+        {
+          "id": "2:757",
+          "file": "gdevelop-2.png",
+          "caption": "gd.games arcade"
+        }
+      ]
+    },
+    {
+      "id": "2:759",
+      "name": "GDQuest",
+      "description": "The best-known Godot teachers, with free interactive lessons.",
+      "chips": ["Mid \u00b7 100k+"],
+      "facts": {
+        "For": "Beginners who want Godot",
+        "Costs": "Free apps. Courses $84 to $216, paid once",
+        "Size": "300k+ subscribers. GDQuest site"
+      },
+      "points": [
+        "Learn GDScript From Zero runs in the browser, with no login.",
+        "A guided tour that runs inside the Godot editor.",
+        "Projects sold as \u201cin just one sitting\u201d."
+      ],
+      "watch": "A school more than a community: no showcase on the site.",
+      "site": "gdquest.com",
+      "row": [
+        "GDQuest",
+        "300k+ subscribers",
+        "Free apps. Courses $84 to $216, paid once",
+        "Yes",
+        "Yes",
+        "Partly",
+        "No",
+        "No",
+        "Partly",
+        "No"
+      ],
+      "screens": [
+        { "id": "2:797", "file": "gdquest-1.png", "caption": "Home" },
+        { "id": "2:800", "file": "gdquest-2.png", "caption": "Courses" }
+      ]
+    },
+    {
+      "id": "2:802",
+      "name": "Blender Studio",
+      "description": "The team behind Blender\u2019s open movies, sharing everything it makes.",
+      "chips": ["Small \u00b7 under 100k"],
+      "facts": {
+        "For": "Intermediate 3D artists",
+        "Costs": "\u20ac11.50 a month",
+        "Size": "~5.2k subscribers. Creative Bloq, Jul 2026"
+      },
+      "points": [
+        "Weekly production logs of the film being made right now.",
+        "Every production file is open to subscribers.",
+        "The subscription pays for the open project."
+      ],
+      "watch": "Not for beginners. The studio makes the films; members watch.",
+      "site": "studio.blender.org",
+      "row": [
+        "Blender Studio",
+        "~5.2k subscribers",
+        "\u20ac11.50 a month",
+        "No",
+        "Partly",
+        "Partly",
+        "Yes",
+        "No",
+        "No",
+        "Partly"
+      ],
+      "screens": [
+        { "id": "2:840", "file": "blender-1.png", "caption": "Home" },
+        { "id": "2:843", "file": "blender-2.png", "caption": "Films" }
+      ]
+    },
+    {
+      "id": "2:845",
+      "name": "Full Time Game Dev",
+      "description": "One indie developer\u2019s course and community on making a game that pays.",
+      "chips": ["Small \u00b7 under 100k"],
+      "facts": {
+        "For": "Adults who want to go indie",
+        "Costs": "$797, paid once",
+        "Size": "5,000+ students. Its enroll page"
+      },
+      "points": [
+        "One roadmap with one goal.",
+        "A workbook built around your own game.",
+        "A wall of member results, shown as chat screenshots."
+      ],
+      "watch": "Sells an income dream, to adults working alone.",
+      "site": "fulltimegamedev.com",
+      "row": [
+        "Full Time Game Dev",
+        "5,000+ students",
+        "$797, paid once",
+        "Yes",
+        "Partly",
+        "No",
+        "Yes",
+        "Partly",
+        "No",
+        "No"
+      ],
+      "screens": [
+        {
+          "id": "2:883",
+          "file": "ftgd-1.png",
+          "caption": "The creator\u2019s site"
+        },
+        { "id": "2:886", "file": "ftgd-2.png", "caption": "Enroll page" }
+      ]
+    }
+  ],
+  "closedSubtitle": "Three that mixed under-18s, making together and a reward for makers. They carry no dots: their pages are gone, so the seven criteria could not be checked.",
+  "closed": [
+    {
+      "id": "8:71",
+      "name": "Rec Room",
+      "description": "A social game world where players made rooms and games, and could cash out what they earned.",
+      "chips": ["Closed \u00b7 June 2026"],
+      "facts": {
+        "Ran": "Closed on 1 June 2026",
+        "Size": "150M+ players and creators over its life (The Verge)"
+      },
+      "points": [
+        "Teens of 13 to 17 could cash out with a parent\u2019s permission. That part worked.",
+        "150 million people did not pay for it."
+      ],
+      "why": "\u201cOur costs always ended up overwhelming the revenue we brought in.\u201d",
+      "credit": "Rec Room, quoted by GamesIndustry.biz",
+      "screens": [
+        {
+          "id": "8:101",
+          "file": "recroom-5c.png",
+          "caption": "The Verge, 2026"
+        },
+        {
+          "id": "8:104",
+          "file": "recroom-2.png",
+          "caption": "recroom.com today"
+        }
+      ]
+    },
+    {
+      "id": "8:106",
+      "name": "Crayta",
+      "description": "A free tool for building multiplayer games together, and sharing them.",
+      "chips": ["Closed \u00b7 March 2023"],
+      "facts": {
+        "Ran": "1 July 2020 to 3 March 2023",
+        "Size": "Not published"
+      },
+      "points": [
+        "It launched on Google Stadia, and closed weeks after Stadia did.",
+        "A home on someone else\u2019s platform ends when that platform ends."
+      ],
+      "why": "\u201cWe\u2019ve unfortunately not seen quite enough growth for us to justify continuing.\u201d",
+      "credit": "Unit 2 Games",
+      "screens": [
+        {
+          "id": "8:136",
+          "file": "crayta-1.png",
+          "caption": "The farewell message"
+        },
+        {
+          "id": "8:139",
+          "file": "crayta-2.png",
+          "caption": "GamesIndustry.biz, 2023"
+        }
+      ]
+    },
+    {
+      "id": "8:141",
+      "name": "Dreams",
+      "description": "A PlayStation game for making games, music and art, and playing what others made.",
+      "chips": ["Support ended \u00b7 Sept 2023"],
+      "facts": {
+        "Ran": "Out since 14 February 2020. Still playable, with no more updates or events",
+        "Size": "1.8M registered users in March 2022 (GamesIndustry.biz, read second-hand)"
+      },
+      "points": [
+        "Tutorials sit inside the game, in a mode of their own.",
+        "$19.99 on one console: a paywall before the first try."
+      ],
+      "why": "\u201c\u2026to shift our focus to an exciting new project.\u201d",
+      "credit": "Media Molecule",
+      "screens": [
+        {
+          "id": "8:171",
+          "file": "dreams-1c.png",
+          "caption": "indreams.me today"
+        },
+        {
+          "id": "8:174",
+          "file": "dreams-4c.png",
+          "caption": "The announcement, 2023"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Not checked yet",
+      "items": [
+        "Sizes are what each place says about itself, or the source named beside the number.",
+        "Only public pages were seen. Signed-in screens exist only for the two models, from Matt\u2019s folder.",
+        "The dots are a first read, not a test with real accounts.",
+        "Mobbin was not used: it could not be connected in this session.",
+        "A NotebookLM report rated Replit, HitRecord, Hackster.io and MLH Fellowship 7 of 7. A check found each misses at least one criterion."
+      ]
+    },
+    {
+      "title": "Next candidates",
+      "items": [
+        "Unity Learn: guided pathways into a professional engine.",
+        "Kaggle: short courses, competitions and five ranks, with 16M+ people.",
+        "Webflow: a school, a gallery of sites you can clone, and a community of 300k+.",
+        "Curious Refuge: the closest relative of GenHQ.",
+        "Hack Club and Pillowfort: already in Matt\u2019s folder."
+      ]
+    }
+  ]
+}

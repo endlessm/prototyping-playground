@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "mp6rrryer7eazav1",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"I want toLearnTeachPlayContribute\"",
+    "at": {
+      "x": 0.0729,
+      "y": 0.8478
+    },
+    "selector": "div.hs-switch",
+    "tag": "div",
+    "path": ".kit-body > .kit-container > .h1-head > .hs-place > .hs-switch",
+    "text": "I want toLearnTeachPlayContribute",
+    "box": {
+      "left": 871,
+      "top": 178,
+      "width": 397,
+      "height": 46,
+      "viewport": 2154
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-23T21:55:55.995Z",
+  "messages": [
+    {
+      "id": "5pafwwhjqyydkkfg",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Esse seletor precisa ser mais interessante e ficar mais pra cima na tela.",
+      "createdAt": "2026-12-22T23:50:44.780Z"
+    }
+  ]
+}

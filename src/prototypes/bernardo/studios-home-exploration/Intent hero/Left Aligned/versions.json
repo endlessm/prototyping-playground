@@ -1,0 +1,35 @@
+{
+  "order": [
+    "mdcqcpxf7yp51e1x",
+    "pbb7tswjq5134m6d",
+    "y4kcb6wh1hyhxyz3",
+    "av8t3p66f7rtmt6c",
+    "mxb82ze7d0jx8cxq",
+    "g22pb8zg40b27t1p",
+    "c0314j02m4y45mvp",
+    "1y3gv1tcahxnwy7e",
+    "5vdyhaw7adf02vqc",
+    "93jmqgmr0n7wgj8a",
+    "b4dd2bszw2ztr8xd"
+  ],
+  "direction": {
+    "mdcqcpxf7yp51e1x": "A hero at least 1440px wide. Learn shows the 13 skills as portrait cards (art on top, then the name) in three vertical belts, with less on each card. Every skill uses the subdomain illustration picked in Subdomain Illustrations.",
+    "pbb7tswjq5134m6d": "Origami, for a more grown-up look (17 Dec check-in): the Learn cards use the Origami subdomain illustrations, every corner and button is sharp, and the type is Figtree.",
+    "y4kcb6wh1hyhxyz3": "Slot: show the hero's choice as one sentence, \"I want to ___\", whose word rolls like a slot reel (click it for the next one), with four small chips under it to pick directly.",
+    "av8t3p66f7rtmt6c": "Index: show the hero's choice as a numbered list (01 Play, 02 Learn…). The picked row opens in place with its line and button; the others stay one line.",
+    "mxb82ze7d0jx8cxq": "Hotbar: show the hero's choice as four tiles in a row, like a game's hotbar, numbered 1 to 4. The headline finishes the sentence with the picked word, and keys 1 to 4 pick from anywhere.",
+    "g22pb8zg40b27t1p": "Kami: from v05, each choice is a strip of origami paper. The picked strip unfolds from its crease and shows the paper's coloured side, in that choice's colour, with its line and button on it.",
+    "c0314j02m4y45mvp": "Stitch: from v05, the choices hang on a running stitch down the left, like Threadbare's fabric. Words are light; the picked one swells to heavy and a row of stitches sews itself under it, then its line and button.",
+    "1y3gv1tcahxnwy7e": "Card index: from v05, the choices are ruled index cards in a file, each with a tab at its own place along the top. Clicking a tab pulls its card to the front, showing the word, its line and its button on the card's rules.",
+    "5vdyhaw7adf02vqc": "From v08: no stitches. The vertical line is solid, thinner, and fades out at its ends. One outlined circle rides the line, slides up and down to the picked choice and takes its colour, then a ring grows out of it. No line under the picked word.",
+    "93jmqgmr0n7wgj8a": "From v10: the open skill card keeps its shape but uses its room better. Smaller text, more white space around it, a bigger illustration, and no shadows on the illustrations (the cut-off shadows are gone)."
+  },
+  "status": {
+    "mdcqcpxf7yp51e1x": "rejected",
+    "g22pb8zg40b27t1p": "rejected",
+    "av8t3p66f7rtmt6c": "rejected",
+    "5vdyhaw7adf02vqc": "rejected",
+    "c0314j02m4y45mvp": "rejected",
+    "1y3gv1tcahxnwy7e": "rejected"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "1bp5q4zs9qmmpmfy",
+  "artifact": "c8pdmgy5jeny82y3",
+  "artifactTitle": "Closing CTA · v03",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:59.263Z",
+  "messages": [
+    {
+      "id": "mfsfb96kf8sy29av",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Eu gostei muito desse disposição. Não gostei dos ícones entrando no livro. faz algo diferente e lindo.",
+      "createdAt": "2026-12-22T14:31:43.150Z"
+    },
+    {
+      "id": "pamdtt8azjqbfke4",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "The layout stays, the book is gone. In Closing CTA v04 a square of paper folds itself into one origami piece after another. v06 brings all 13 pieces together.",
+      "createdAt": "2026-12-22T22:32:30.541Z"
+    }
+  ]
+}

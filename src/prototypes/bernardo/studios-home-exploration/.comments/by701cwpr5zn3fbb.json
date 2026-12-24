@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "by701cwpr5zn3fbb",
+  "artifact": "gdrvznypmvpccpce",
+  "artifactTitle": "Hero · v01",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-23T21:55:52.166Z",
+  "messages": [
+    {
+      "id": "tvcczjdyycdydt64",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "seria muito legal se esse background de grid fizesse parte da navegação de alguma maneira. Queria que ele fosse interativo junto com o conteúdo do site.",
+      "createdAt": "2026-12-22T23:49:11.788Z"
+    }
+  ]
+}

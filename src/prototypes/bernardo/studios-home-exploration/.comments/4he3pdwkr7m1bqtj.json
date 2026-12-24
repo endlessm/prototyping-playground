@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "4he3pdwkr7m1bqtj",
+  "artifact": "ed79k5whx17t732a",
+  "artifactTitle": "Closing CTA · v01",
+  "anchor": {
+    "kind": "artifact"
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-22T23:43:57.330Z",
+  "messages": [
+    {
+      "id": "012h995rfh3e2e7e",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "nao podemos usar referencias de threadbare pra criar o layout do site. Essa é uma plataforma que abriga vários jogos e não só o Threadbare.",
+      "createdAt": "2026-12-22T13:36:26.498Z"
+    },
+    {
+      "id": "mcbp1kqrev8x1jwz",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "The new versions of every section have no Threadbare art or metaphor in their layout. It appears only as content: a game, a program or a learner's work.",
+      "createdAt": "2026-12-22T22:32:30.038Z"
+    }
+  ]
+}
