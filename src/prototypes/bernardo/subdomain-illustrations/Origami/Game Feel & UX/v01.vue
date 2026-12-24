@@ -1,0 +1,34 @@
+<!-- @studio-id va367jxarzt01bkd -->
+<script setup lang="ts">
+import artwork from '../_assets/game-feel-ux-origami-v01.png'
+</script>
+
+<template>
+  <main class="stage">
+    <img
+      class="art"
+      :src="artwork"
+      width="1254"
+      height="1254"
+      alt="A cream folded-paper pointer pressing a blue key with yellow feedback marks"
+    />
+  </main>
+</template>
+
+<style scoped>
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(16px, 4vmin, 48px);
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.art {
+  display: block;
+  width: min(100%, 85vmin, 760px);
+  height: auto;
+}
+</style>
