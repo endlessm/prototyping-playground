@@ -47,6 +47,7 @@ const env = {
 }
 
 const REVIEW = 'rvw0000000000c01'
+const BOARD = 'b0ard0000000c001'
 const FULL = 'sta0000000000c01'
 const CARDS = 'vv00000000000001'
 const CARD_V04 = 'vvc4000000000001'
@@ -570,6 +571,40 @@ describe('viewport size: comments, on the dev server', () => {
     await expect
       .poll(() => new URL(page.url()).searchParams.get('viewport'), WAIT)
       .not.toBe('390x844')
+  }, 300_000)
+
+  test('[VP-59] a comment that opens another view keeps the size', async () => {
+    seed(INVITE, 'Carry the size.', 1)
+    const page = await newPage()
+    await page.setViewportSize({ width: 1600, height: 1100 })
+    await page.goto(
+      address(studio, BOARD, `?viewport=${PHONE.width}x${PHONE.height}`),
+    )
+    await sized(page, PHONE, BOARD)
+    await expect.poll(() => commentButton(page).isEnabled(), WAIT).toBe(true)
+    await toolbar(page)
+      .getByRole('button', { name: /^All comments/ })
+      .click()
+    await page
+      .getByRole('complementary', { name: 'Comments' })
+      .getByRole('listitem')
+      .filter({ hasText: 'Carry the size.' })
+      .getByRole('button')
+      .first()
+      .click()
+    await expect
+      .poll(() => new URL(page.url()).pathname.split('/artifacts/')[1], WAIT)
+      .toBe(FULL)
+    const query = new URL(page.url()).searchParams
+    expect(query.get('viewport')).toBe(`${PHONE.width}x${PHONE.height}`)
+    expect(query.get('comment')).toMatch(/^5eed/)
+    await sized(page, PHONE)
+    await expect
+      .poll(
+        () => pinOffset(page, 1, '[data-testid="invite"]', PHONE.width),
+        WAIT,
+      )
+      .toBeLessThan(3)
   }, 300_000)
 })
 

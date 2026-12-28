@@ -73,13 +73,51 @@ flowchart LR
   A --> B
 `,
 )
+writeFileSync(
+  path.join(folder, 'Broken.vue'),
+  `<!-- @studio-id vvbr000000000001 -->
+<script setup lang="ts">
+throw new Error('The broken view has no soil.')
+</script>
+
+<template>
+  <main>
+    <h1>Broken</h1>
+  </main>
+</template>
+`,
+)
+writeFileSync(
+  path.join(folder, 'Board.excalidraw'),
+  `${JSON.stringify(
+    {
+      type: 'excalidraw',
+      version: 2,
+      studioVersion: 1,
+      studioId: 'vvcv000000000001',
+      elements: [],
+      appState: { viewBackgroundColor: '#ffffff' },
+      files: {},
+    },
+    null,
+    2,
+  )}\n`,
+)
 const meta = JSON.parse(readFileSync(path.join(folder, 'meta.json'), 'utf8'))
 writeFileSync(
   path.join(folder, 'meta.json'),
   JSON.stringify(
     {
       ...meta,
-      order: [...meta.order, 'Size.vue', 'Blank.vue', 'Brief.md', 'Flow.mmd'],
+      order: [
+        ...meta.order,
+        'Size.vue',
+        'Blank.vue',
+        'Brief.md',
+        'Flow.mmd',
+        'Broken.vue',
+        'Board.excalidraw',
+      ],
     },
     null,
     2,
@@ -134,6 +172,8 @@ const BLANK = 'vvbk000000000001'
 const BRIEF = 'vvdc000000000001'
 const FLOW = 'vvdg000000000001'
 const AWAY = 'vvaw000000000001'
+const BROKEN = 'vvbr000000000001'
+const CANVAS = 'vvcv000000000001'
 const WAIT = { timeout: 60_000 }
 const LIVE = { timeout: 120_000 }
 const PRESETS = [
@@ -475,6 +515,57 @@ function sharedScenarios(
       }, LIVE)
       .toEqual([390, 844])
     await sees(page, 390, 844)
+  }, 240_000)
+
+  test('[VP-57] a canvas has no Viewport size and carries the size to the next view', async () => {
+    const page = await newPage()
+    await page.goto(address(studio(), CANVAS, '?viewport=390x844'))
+    await expect
+      .poll(() => page.locator('.excalidraw').count(), LIVE)
+      .toBeGreaterThan(0)
+    expect(await trigger(page).count()).toBe(0)
+    expect(await fit(page).count()).toBe(0)
+    expect(viewportOf(page.url())).toBe('390x844')
+    await row(page, 'Notes').click()
+    await opens(page, NOTES)
+    await sees(page, 390, 844)
+    expect(viewportOf(page.url())).toBe('390x844')
+  }, 240_000)
+
+  test('[VP-58] a view’s error message stays at normal size in the full space while a size is on', async () => {
+    const page = await newPage()
+    await page.goto(address(studio(), BROKEN, '?viewport=390x844'))
+    const boundary = page.locator('[data-preview-session]').first()
+    const alert = boundary.getByRole('alert')
+    await expect
+      .poll(
+        () =>
+          alert
+            .getByText("This page couldn't load.", { exact: false })
+            .isVisible(),
+        LIVE,
+      )
+      .toBe(true)
+    expect(
+      await alert.getByText('The broken view has no soil.').isVisible(),
+    ).toBe(true)
+    const space = (await boundary.boundingBox())!
+    const message = (await alert.boundingBox())!
+    expect(message.width).toBeGreaterThan(390)
+    expect(Math.abs(message.x - space.x)).toBeLessThan(1)
+    expect(
+      await page.locator('[data-viewport-stage] [role="alert"]').count(),
+    ).toBe(0)
+    // Drawn at the studio's own size, not shrunk.
+    expect(
+      await alert.evaluate(
+        (element) =>
+          element.getBoundingClientRect().width /
+          (element as HTMLElement).offsetWidth,
+      ),
+    ).toBeCloseTo(1, 2)
+    expect(await viewFrame(page).isVisible()).toBe(false)
+    expect(viewportOf(page.url())).toBe('390x844')
   }, 240_000)
 }
 
