@@ -85,6 +85,8 @@ Named states are turned off in this studio: make separate views for each state (
 
 ## Iterating with versions
 
+Edit the view, or the version the person is working on, in place. Make a new version only when they ask for one; when a change seems significant enough to keep the current one, ask whether they want a new version before editing.
+
 A view can keep successive attempts at one screen as versions (`<view>/v01.vue`, `v02.vue`, … beside a `versions.json`). To make a view versioned, make its next version, write directions or change a version's status, follow [iterate-versions](../iterate-versions/SKILL.md).
 
 ## Check it

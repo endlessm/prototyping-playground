@@ -46,6 +46,8 @@ describe('the Prototypes module’s agent skills', () => {
       'Make versioned',
       'only when the person asks',
       'Never copy a version file yourself',
+      'Make a new version only when the person asks for one',
+      'ask before editing whether they want a new version',
       'yarn studio identity-audit',
     ])
       expect(text).toContain(topic)
@@ -56,6 +58,7 @@ describe('the Prototypes module’s agent skills', () => {
     const text = skill('build-prototype')
     expect(text).toContain('## Iterating with versions')
     expect(text).toContain('(../iterate-versions/SKILL.md)')
+    expect(text).toContain('Make a new version only when they ask for one')
   })
 
   test('[PR-166] organize-prototype covers rename, move, duplicate, archive, restore, the previewed delete command, and checking links', () => {

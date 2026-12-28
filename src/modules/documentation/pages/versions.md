@@ -42,6 +42,10 @@ Open the version, then use **Pick** or **Reject** on its card. The strip changes
 
 Rejecting never deletes anything. To delete a version, ask your agent: it removes the file and takes the version off the view's list, so the strip stays correct.
 
+## When does my agent make a new version?
+
+Only when you ask for one. Otherwise it changes the version you're working on. When a change looks big enough to keep the current version for comparison, it asks whether you want a new one first.
+
 ## How do I brief the next version?
 
 Ask your agent, for example "make the next version of Card: round the corners". It writes your direction, copies the picked version (or the newest, when nothing is picked) to v05, and changes the new version to follow your direction. The version it came from keeps the direction, as "Direction from v02". It doesn't pick or reject anything unless you ask.
