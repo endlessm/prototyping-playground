@@ -521,6 +521,50 @@ function sharedScenarios(
     await showsSize(page, 390, 844)
     expect(viewportOf(page.url())).toBe('390x844')
   }, 240_000)
+
+  test('[VP-29] a typed width left for Fit to window, the × or a preset gives way to that choice', async () => {
+    const page = await newPage()
+    await openNotes(page, studio())
+    const fitChoice = choice(page, 'Fit to window')
+    // The × is the other button with that name, outside the panel.
+    const close = page
+      .getByRole('button', { name: 'Fit to window', exact: true })
+      .and(page.locator(':not([data-viewport-choice])'))
+    /** The address and the top bar stay on `want` once writes settle. */
+    const settles = async (want: string | null) => {
+      await expect.poll(() => viewportOf(page.url()), WAIT).toBe(want)
+      await page.waitForTimeout(800)
+      expect(viewportOf(page.url())).toBe(want)
+    }
+
+    await trigger(page).click()
+    await field(page, 'Width').fill('500')
+    await fitChoice.click()
+    await settles(null)
+    await expect.poll(() => label(page), WAIT).toBe('')
+
+    await trigger(page).click()
+    await field(page, 'Width').fill('500')
+    await choice(page, 'Tablet').click()
+    await settles('820x1180')
+    await sees(page, 820, 1180)
+
+    await trigger(page).click()
+    await field(page, 'Width').fill('500')
+    await close.click()
+    await settles(null)
+
+    // The field left and the choice made in the same moment, while the
+    // first write is still on its way.
+    await trigger(page).click()
+    await field(page, 'Width').fill('500')
+    await panel(page).evaluate((element) => {
+      ;(document.activeElement as HTMLElement).blur()
+      element.querySelector<HTMLElement>('[data-viewport-choice]')!.click()
+    })
+    await settles(null)
+    await expect.poll(() => label(page), WAIT).toBe('')
+  }, 240_000)
 }
 
 describe('viewport size: custom sizes and dragging, on the dev server', () => {

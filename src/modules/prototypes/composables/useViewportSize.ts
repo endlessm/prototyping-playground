@@ -95,6 +95,13 @@ export function provideViewportSize() {
     { immediate: true },
   )
 
+  // Writes run one after another, each against the address the last one
+  // left, and one superseded before its turn is skipped: the last choice
+  // wins even while an earlier one, such as a typed width applied as its
+  // field loses focus to a click, is still on its way.
+  let wanted: { size: ViewportSize | null } | null = null
+  let writes: Promise<void> = Promise.resolve()
+
   const owner: ViewportSizeOwner = {
     shown,
     address,
@@ -106,10 +113,17 @@ export function provideViewportSize() {
     cancel() {
       live.value = null
     },
-    async set(size) {
+    set(size) {
       live.value = null
-      if (!sameViewport(size, address.value) || (!size && given.value))
-        await write(size)
+      const request = { size }
+      wanted = request
+      const turn = writes.then(async () => {
+        if (wanted !== request) return
+        if (!sameViewport(size, address.value) || (!size && given.value))
+          await write(size)
+      })
+      writes = turn.catch(() => {})
+      return turn
     },
   }
   provide(OWNER, owner)
