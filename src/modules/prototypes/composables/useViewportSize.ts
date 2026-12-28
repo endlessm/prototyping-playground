@@ -22,6 +22,13 @@ export interface ViewportSizeOwner {
    * before it is measured.
    */
   room: Readonly<Ref<ViewportSize | null>>
+  /**
+   * The Viewport size button, set by the control: focus goes there when
+   * what held it, an edge or the ×, goes away with the size.
+   */
+  button: Readonly<Ref<HTMLElement | null>>
+  /** Where the control says its button is, or null once it is gone. */
+  setButton: (element: HTMLElement | null) => void
   /** Shows a size without writing the address, such as during a drag. */
   preview: (size: ViewportSize | null) => void
   /** Drops a preview: the views show the address's size again. */
@@ -67,6 +74,7 @@ export function provideViewportSize() {
   const shown = computed(() => (live.value ? live.value.size : address.value))
   const scale = ref(1)
   const room = shallowRef<ViewportSize | null>(null)
+  const button = shallowRef<HTMLElement | null>(null)
 
   async function write(size: ViewportSize | null) {
     const query = { ...route.query }
@@ -107,6 +115,10 @@ export function provideViewportSize() {
     address,
     scale,
     room,
+    button,
+    setButton(element) {
+      button.value = element
+    },
     preview(size) {
       live.value = { size }
     },

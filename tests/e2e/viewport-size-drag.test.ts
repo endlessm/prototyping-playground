@@ -565,6 +565,38 @@ function sharedScenarios(
     await settles(null)
     await expect.poll(() => label(page), WAIT).toBe('')
   }, 240_000)
+
+  test('[VP-30] Enter on an edge or the × returns to Fit to window and leaves focus on the Viewport size button', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    const focusedName = () =>
+      page.evaluate(() => {
+        const active = document.activeElement
+        return active === document.body
+          ? 'body'
+          : (active?.getAttribute('aria-label') ?? active?.tagName)
+      })
+    for (const name of ['Viewport width', 'Viewport height']) {
+      await page.getByRole('separator', { name }).focus()
+      await page.keyboard.press('Enter')
+      await expect.poll(() => viewportOf(page.url()), WAIT).toBeNull()
+      await expect.poll(focusedName, WAIT).toBe('Viewport size')
+      await choose(page, 'Phone')
+      await page.keyboard.press('Escape')
+      await expect.poll(() => viewportOf(page.url()), WAIT).toBe('390x844')
+    }
+    const close = page
+      .getByRole('button', { name: 'Fit to window', exact: true })
+      .and(page.locator(':not([data-viewport-choice])'))
+    await close.focus()
+    await page.keyboard.press('Enter')
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBeNull()
+    await expect.poll(focusedName, WAIT).toBe('Viewport size')
+    // The button still works from there.
+    await page.keyboard.press('Enter')
+    await expect.poll(() => panel(page).isVisible(), WAIT).toBe(true)
+  }, 240_000)
 }
 
 describe('viewport size: custom sizes and dragging, on the dev server', () => {

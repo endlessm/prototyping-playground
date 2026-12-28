@@ -231,13 +231,23 @@ watch(
   },
 )
 
+// Back to Fit to window. The handles go with the size, so focus on one of
+// them moves to the Viewport size button rather than falling to the page.
+function fit() {
+  const viewport = props.viewport
+  if (!viewport) return
+  if (space.value?.contains(document.activeElement))
+    viewport.button.value?.focus()
+  void viewport.set(null)
+}
+
 function key(edge: ViewportEdge, event: KeyboardEvent) {
   const viewport = props.viewport
   const size = props.size
   if (!viewport || !size || end) return
   if (event.key === 'Enter') {
     event.preventDefault()
-    void viewport.set(null)
+    fit()
     return
   }
   const side = edge === 'right' ? 'width' : 'height'
@@ -308,7 +318,7 @@ const separators = {
         "
         :style="handle.at"
         @pointerdown="start(handle.edge, $event)"
-        @dblclick="viewport?.set(null)"
+        @dblclick="fit"
         @keydown="key(handle.edge, $event)"
       >
         <span
@@ -331,7 +341,7 @@ const separators = {
         }"
         :style="handle.at"
         @pointerdown="start(handle.edge, $event)"
-        @dblclick="viewport?.set(null)"
+        @dblclick="fit"
       >
         <span
           class="rounded-full bg-accented transition-colors group-hover:bg-inverted/50"

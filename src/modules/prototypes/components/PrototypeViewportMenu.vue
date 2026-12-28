@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PopoverProps } from '@nuxt/ui'
+import type { ComponentPublicInstance } from 'vue'
 import type { ViewportSizeOwner } from '../composables/useViewportSize'
 import {
   clampViewportSide,
@@ -133,6 +134,19 @@ function rotate() {
   const size = props.viewport.shown.value
   if (size) void props.viewport.set(rotateViewport(size))
 }
+
+// The button is where focus returns when the size's own controls go away
+// with it, the × included.
+const opener = useTemplateRef<ComponentPublicInstance>('opener')
+watchEffect(() => {
+  const element = opener.value?.$el
+  props.viewport.setButton(element instanceof HTMLElement ? element : null)
+})
+onBeforeUnmount(() => props.viewport.setButton(null))
+function fit() {
+  props.viewport.button.value?.focus()
+  void props.viewport.set(null)
+}
 </script>
 
 <template>
@@ -140,6 +154,7 @@ function rotate() {
     <UPopover v-model:open="open" :content="content">
       <UTooltip :text="t('viewport.label')" :disabled="!!label || open">
         <UButton
+          ref="opener"
           size="xs"
           color="neutral"
           variant="ghost"
@@ -241,7 +256,7 @@ function rotate() {
         variant="ghost"
         icon="i-lucide-x"
         :aria-label="t('viewport.fit')"
-        @click="viewport.set(null)"
+        @click="fit"
       />
     </UTooltip>
   </div>
