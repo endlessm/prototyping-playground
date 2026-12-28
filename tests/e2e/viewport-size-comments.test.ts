@@ -534,6 +534,43 @@ describe('viewport size: comments, on the dev server', () => {
       .poll(() => pinOffset(page, 1, 'h1', TABLET.width, CARD_V04), WAIT)
       .toBeLessThan(3)
   }, 300_000)
+
+  test('[VP-48] during a live drag, before release, a pin stays on its element', async () => {
+    seed(INVITE, 'Follow me.', 1)
+    const page = await newPage()
+    await page.setViewportSize({ width: 1600, height: 1100 })
+    await open(page, studio, `?viewport=${PHONE.width}x${PHONE.height}`)
+    await sized(page, PHONE)
+    const invite = '[data-testid="invite"]'
+    await expect
+      .poll(() => pinOffset(page, 1, invite, PHONE.width), WAIT)
+      .toBeLessThan(3)
+    const liveWidth = () =>
+      view(page)
+        .locator('html')
+        .evaluate(() => innerWidth)
+    const edge = (await page
+      .locator('[data-viewport-handle="right"]')
+      .first()
+      .boundingBox())!
+    const grip = { x: edge.x + edge.width / 2, y: edge.y + edge.height / 2 }
+    await page.mouse.move(grip.x, grip.y)
+    await page.mouse.down()
+    for (const reach of [40, 120, 260]) {
+      await page.mouse.move(grip.x + reach, grip.y, { steps: 4 })
+      await expect.poll(liveWidth, WAIT).toBeGreaterThan(PHONE.width + reach)
+      // Still held: the address hasn't changed, and the pin is on its
+      // element at the live width.
+      expect(new URL(page.url()).searchParams.get('viewport')).toBe('390x844')
+      await expect
+        .poll(async () => pinOffset(page, 1, invite, await liveWidth()), WAIT)
+        .toBeLessThan(3)
+    }
+    await page.mouse.up()
+    await expect
+      .poll(() => new URL(page.url()).searchParams.get('viewport'), WAIT)
+      .not.toBe('390x844')
+  }, 300_000)
 })
 
 /** Opens the composer on `selector` in comment mode, without posting. */
