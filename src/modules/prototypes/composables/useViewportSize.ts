@@ -17,14 +17,27 @@ export interface ViewportSizeOwner {
   address: Readonly<Ref<ViewportSize | null>>
   /** How much the page's own view is shrunk, 1 when it isn't. */
   scale: Readonly<Ref<number>>
+  /**
+   * The space the page's own view has inside the stage's margins, or null
+   * before it is measured.
+   */
+  room: Readonly<Ref<ViewportSize | null>>
   /** Shows a size without writing the address, such as during a drag. */
   preview: (size: ViewportSize | null) => void
+  /** Drops a preview: the views show the address's size again. */
+  cancel: () => void
   /** Shows a size and writes it to the address, replacing the entry. */
   set: (size: ViewportSize | null) => Promise<void>
 }
 
+/** What the page's own stage reports to the owner. */
+export interface ViewportReport {
+  scale: Ref<number>
+  room: Ref<ViewportSize | null>
+}
+
 const OWNER: InjectionKey<ViewportSizeOwner> = Symbol('viewport-size')
-const SCALE: InjectionKey<Ref<number> | null> = Symbol('viewport-scale')
+const SCALE: InjectionKey<ViewportReport | null> = Symbol('viewport-scale')
 
 /**
  * The artifact page's viewport size. Moving to another artifact of the
@@ -53,6 +66,7 @@ export function provideViewportSize() {
   const live = shallowRef<{ size: ViewportSize | null } | null>(null)
   const shown = computed(() => (live.value ? live.value.size : address.value))
   const scale = ref(1)
+  const room = shallowRef<ViewportSize | null>(null)
 
   async function write(size: ViewportSize | null) {
     const query = { ...route.query }
@@ -85,8 +99,12 @@ export function provideViewportSize() {
     shown,
     address,
     scale,
+    room,
     preview(size) {
       live.value = { size }
+    },
+    cancel() {
+      live.value = null
     },
     async set(size) {
       live.value = null
@@ -95,7 +113,7 @@ export function provideViewportSize() {
     },
   }
   provide(OWNER, owner)
-  provide(SCALE, scale)
+  provide(SCALE, { scale, room })
   return owner
 }
 
@@ -103,11 +121,11 @@ export function provideViewportSize() {
 export const useViewportSize = () => inject(OWNER, null)
 
 /**
- * Where a stage reports its scale. A frame that isn't the page's own view,
- * such as Compare's second one, gives its children a place that reports
- * nowhere.
+ * Where a stage reports its scale and room. A frame that isn't the page's
+ * own view, such as Compare's second one, gives its children a place that
+ * reports nowhere.
  */
-export function provideViewportScale(scale: Ref<number> | null) {
-  provide(SCALE, scale)
+export function provideViewportScale(report: ViewportReport | null) {
+  provide(SCALE, report)
 }
 export const useViewportScaleReport = () => inject(SCALE, null)

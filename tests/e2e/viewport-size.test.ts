@@ -160,8 +160,12 @@ const opens = (page: Page, id: string) =>
 
 const trigger = (page: Page) =>
   page.getByRole('button', { name: /^Viewport size/ })
+// The × beside the size, not the panel's choice of the same name, which
+// can still be fading out.
 const fit = (page: Page) =>
-  page.getByRole('button', { name: 'Fit to window', exact: true })
+  page
+    .getByRole('button', { name: 'Fit to window', exact: true })
+    .and(page.locator(':not([data-viewport-choice])'))
 const tree = (page: Page) =>
   page.getByRole('navigation', { name: 'Card Explorations' })
 const row = (page: Page, name: string) =>
@@ -172,10 +176,13 @@ const stage = (page: Page) => page.locator('[data-viewport-stage]').first()
 const viewFrame = (page: Page) =>
   page.locator('[data-preview-session] iframe[data-preview-frame]').first()
 
+const panel = (page: Page) =>
+  page.getByRole('dialog', { name: 'Viewport size' })
+
 async function choose(page: Page, name: string) {
   await trigger(page).click()
-  await page
-    .getByRole('menuitemcheckbox', { name: new RegExp(`^${name}\\b`) })
+  await panel(page)
+    .getByRole('button', { name: new RegExp(`^${name}\\b`) })
     .click()
 }
 
