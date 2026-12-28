@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "title": "New Home",
+  "created": "2026-12-28",
+  "studioId": "a84ya69qdajyze4z",
+  "ownerContributorId": "ma1xykkc2j3d2x24",
+  "systemId": "8x5spen6xtvp96a9",
+  "order": [
+    "Home.vue",
+    "Home mobile.vue",
+    "New sidebar",
+    "Elements/Sidebar",
+    "Elements/Hero"
+  ]
+}
