@@ -90,9 +90,18 @@ const hoverLabel = (page: Page) => page.locator('[data-comment-hover-label]')
 
 async function choose(page: Page, size: Size) {
   await trigger(page).click()
+  const name = new RegExp(`^${size.name}\\b`)
+  // The presets' menu, or the panel that replaces it with ticket 02.
   await page
-    .getByRole('menuitemcheckbox', { name: new RegExp(`^${size.name}\\b`) })
+    .getByRole('menuitemcheckbox', { name })
+    .or(
+      page
+        .getByRole('dialog', { name: 'Viewport size' })
+        .getByRole('button', { name }),
+    )
+    .first()
     .click()
+  await page.keyboard.press('Escape')
   await sized(page, size)
 }
 
