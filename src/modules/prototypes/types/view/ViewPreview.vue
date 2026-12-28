@@ -9,6 +9,7 @@ import {
   useViewportScaleReport,
   useViewportSize,
 } from '../../composables/useViewportSize'
+import type { ViewportSize } from '../../utils/viewportSize'
 import ViewEmpty from './ViewEmpty.vue'
 import ViewError from './ViewError.vue'
 import ViewStage from './ViewStage.vue'
@@ -82,12 +83,17 @@ const {
 const viewport = useViewportSize()
 const size = computed(() => viewport?.shown.value ?? null)
 const scale = ref(1)
+const room = shallowRef<ViewportSize | null>(null)
 const report = useViewportScaleReport()
 watchEffect(() => {
-  if (report) report.value = scale.value
+  if (!report) return
+  report.scale.value = scale.value
+  report.room.value = room.value
 })
 onBeforeUnmount(() => {
-  if (report) report.value = 1
+  if (!report) return
+  report.scale.value = 1
+  report.room.value = null
 })
 
 // Tools over the page, such as comments, read the document through this.
@@ -117,7 +123,9 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500, legacy: true })
   >
     <ViewStage
       v-model:scale="scale"
+      v-model:room="room"
       :size="size"
+      :viewport="viewport"
       :class="{ hidden: state === 'error' || state === 'empty' }"
     >
       <iframe

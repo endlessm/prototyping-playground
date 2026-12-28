@@ -252,6 +252,13 @@
     "size": "{width} × {height}",
     "scaled": "{size} · {percent}%",
     "fit": "Fit to window",
+    "custom": "Custom",
+    "widthField": "Width",
+    "heightField": "Height",
+    "rotate": "Rotate",
+    "width": "Viewport width",
+    "height": "Viewport height",
+    "resizeHint": "Drag to resize. Double-click to fit to window.",
     "sizes": {
       "smallPhone": "Small phone",
       "phone": "Phone",

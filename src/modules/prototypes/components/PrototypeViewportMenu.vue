@@ -1,18 +1,34 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { PopoverProps } from '@nuxt/ui'
 import type { ViewportSizeOwner } from '../composables/useViewportSize'
 import {
+  clampViewportSide,
   matchPreset,
+  readViewportSide,
+  rotateViewport,
   VIEWPORT_PRESETS,
   type ViewportSize,
 } from '../utils/viewportSize'
 
 // Viewport size, in a view's top bar: at Fit to window an icon, with a size
 // the size itself, its percentage when the view is shrunk, and an × back to
-// Fit to window. The menu lists Fit to window and the presets, the current
-// one marked; a turned preset still counts as that preset.
+// Fit to window. It opens a panel rather than a menu, because a menu takes
+// typed letters and arrow keys for itself and holds only items: the panel
+// has the choices (Fit to window, the presets, Custom), the current one
+// marked, then a width and a height field and Rotate. A turned preset still
+// counts as that preset.
 const props = defineProps<{ viewport: ViewportSizeOwner }>()
 const { t } = useI18n()
+const open = ref(false)
+// The panel is a dialog, named here: the content's own props don't list
+// attributes, which reach its element all the same.
+const content = computed(
+  () =>
+    ({
+      align: 'end',
+      'aria-label': t('viewport.label'),
+    }) as PopoverProps['content'],
+)
 
 const sizeLabel = ({ width, height }: ViewportSize) =>
   t('viewport.size', { width, height })
@@ -26,33 +42,103 @@ const label = computed(() => {
   return t('viewport.scaled', { size: sizeLabel(size), percent })
 })
 
-const items = computed<DropdownMenuItem[][]>(() => {
+const FIT = 'fit'
+const CUSTOM = 'custom'
+const current = computed(() => {
   const size = props.viewport.shown.value
-  const current = matchPreset(size)
-  return [
-    [
-      {
-        label: t('viewport.fit'),
-        type: 'checkbox',
-        checked: !size,
-        onSelect: () => props.viewport.set(null),
-      },
-    ],
-    VIEWPORT_PRESETS.map((preset) => ({
-      label: t(`viewport.sizes.${preset.id}`),
-      description: sizeLabel(preset.size),
-      type: 'checkbox',
-      checked: preset.id === current?.id,
-      onSelect: () => props.viewport.set(preset.size),
-    })),
-  ]
+  if (!size) return FIT
+  return matchPreset(size)?.id ?? CUSTOM
 })
+// Three groups: Fit to window, the presets, Custom.
+const choices = computed(() => [
+  { id: FIT, label: t('viewport.fit'), description: '', starts: false },
+  ...VIEWPORT_PRESETS.map((preset, index) => ({
+    id: preset.id as string,
+    label: t(`viewport.sizes.${preset.id}`),
+    description: sizeLabel(preset.size),
+    starts: index === 0,
+  })),
+  { id: CUSTOM, label: t('viewport.custom'), description: '', starts: true },
+])
+
+// What Custom starts from at Fit to window: the space inside the stage's
+// margins, so every edge is in reach at once.
+const roomSize = computed<ViewportSize>(() => {
+  const room = props.viewport.room.value
+  return room
+    ? {
+        width: clampViewportSide(room.width),
+        height: clampViewportSide(room.height),
+      }
+    : VIEWPORT_PRESETS[1].size
+})
+
+const widthField = useTemplateRef('widthField')
+async function choose(id: string) {
+  if (id === CUSTOM) {
+    if (!props.viewport.shown.value) await props.viewport.set(roomSize.value)
+    await nextTick()
+    const input = widthField.value?.inputRef
+    input?.focus()
+    input?.select()
+    return
+  }
+  open.value = false
+  const preset = VIEWPORT_PRESETS.find((each) => each.id === id)
+  await props.viewport.set(preset ? preset.size : null)
+}
+
+// Up and down arrows walk the choices; Tab leaves them for the fields.
+const list = useTemplateRef('list')
+function walk(event: KeyboardEvent) {
+  const buttons = [
+    ...(list.value?.querySelectorAll<HTMLElement>('[data-viewport-choice]') ??
+      []),
+  ]
+  const at = buttons.indexOf(document.activeElement as HTMLElement)
+  const next = {
+    ArrowDown: at + 1,
+    ArrowUp: at - 1,
+    Home: 0,
+    End: buttons.length - 1,
+  }[event.key]
+  if (next === undefined || at < 0) return
+  event.preventDefault()
+  buttons[(next + buttons.length) % buttons.length]?.focus()
+}
+
+// The fields hold what is typed until it applies: on Enter or on leaving
+// the field. Whatever can't be read returns to the current size.
+const drafts = reactive({ width: '', height: '' })
+function reset() {
+  const size = props.viewport.shown.value
+  drafts.width = size ? String(size.width) : ''
+  drafts.height = size ? String(size.height) : ''
+}
+watch(() => props.viewport.shown.value, reset, { immediate: true })
+watch(open, reset)
+
+async function apply(side: keyof ViewportSize) {
+  const value = readViewportSide(drafts[side])
+  const base = props.viewport.shown.value ?? roomSize.value
+  if (value === null) {
+    reset()
+    return
+  }
+  drafts[side] = String(value)
+  await props.viewport.set({ ...base, [side]: value })
+}
+
+function rotate() {
+  const size = props.viewport.shown.value
+  if (size) void props.viewport.set(rotateViewport(size))
+}
 </script>
 
 <template>
   <div class="flex shrink-0 items-center gap-0.5">
-    <UDropdownMenu :items="items" :content="{ align: 'end' }">
-      <UTooltip :text="t('viewport.label')" :disabled="!!label">
+    <UPopover v-model:open="open" :content="content">
+      <UTooltip :text="t('viewport.label')" :disabled="!!label || open">
         <UButton
           size="xs"
           color="neutral"
@@ -65,7 +151,89 @@ const items = computed<DropdownMenuItem[][]>(() => {
           class="tabular-nums"
         />
       </UTooltip>
-    </UDropdownMenu>
+      <template #content>
+        <div class="w-64 p-1">
+          <div
+            ref="list"
+            role="group"
+            :aria-label="t('viewport.label')"
+            class="flex flex-col"
+            @keydown="walk"
+          >
+            <template v-for="choice in choices" :key="choice.id">
+              <USeparator v-if="choice.starts" decorative class="my-1" />
+              <UButton
+                data-viewport-choice
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                block
+                class="justify-start"
+                :tabindex="choice.id === current ? 0 : -1"
+                :aria-pressed="choice.id === current"
+                @click="choose(choice.id)"
+              >
+                <span class="text-default">{{ choice.label }}</span>
+                <span class="ms-auto text-xs text-muted tabular-nums">{{
+                  choice.description
+                }}</span>
+                <UIcon
+                  name="i-lucide-check"
+                  class="size-4 shrink-0"
+                  :class="{ invisible: choice.id !== current }"
+                />
+              </UButton>
+            </template>
+          </div>
+          <USeparator class="my-1" />
+          <div class="flex items-end gap-2 p-1.5">
+            <UFormField
+              :label="t('viewport.widthField')"
+              size="xs"
+              class="w-20"
+            >
+              <UInput
+                ref="widthField"
+                v-model="drafts.width"
+                inputmode="numeric"
+                autocomplete="off"
+                :placeholder="String(roomSize.width)"
+                class="tabular-nums"
+                @keydown.enter.prevent="apply('width')"
+                @blur="apply('width')"
+              />
+            </UFormField>
+            <UFormField
+              :label="t('viewport.heightField')"
+              size="xs"
+              class="w-20"
+            >
+              <UInput
+                v-model="drafts.height"
+                inputmode="numeric"
+                autocomplete="off"
+                :placeholder="String(roomSize.height)"
+                class="tabular-nums"
+                @keydown.enter.prevent="apply('height')"
+                @blur="apply('height')"
+              />
+            </UFormField>
+            <UTooltip :text="t('viewport.rotate')">
+              <UButton
+                size="sm"
+                color="neutral"
+                variant="ghost"
+                icon="i-lucide-rotate-cw-square"
+                :aria-label="t('viewport.rotate')"
+                :disabled="!viewport.shown.value"
+                class="ms-auto"
+                @click="rotate"
+              />
+            </UTooltip>
+          </div>
+        </div>
+      </template>
+    </UPopover>
     <UTooltip v-if="label" :text="t('viewport.fit')">
       <UButton
         size="xs"
