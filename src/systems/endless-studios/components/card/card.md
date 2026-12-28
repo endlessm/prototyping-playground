@@ -11,8 +11,8 @@ Use a card to hold one piece of content on the page: a list, a form, a summary. 
 
 Pick the variant by how the card relates to its surroundings:
 
-- **Outline**, the default: Nuxt UI's own outline, a white card with a hairline ring.
-- **Shaded**: no ring and a soft wide shadow, as the app's own outline card looks. For content on the page background; choose it per card.
+- **Shaded**, the default: a hairline edge over a soft wide shadow. For content on the page background.
+- **Outline**: Nuxt UI's own outline, a white card with a hairline ring and no shadow.
 - **Bordered**: a hairline border and no shadow. For cards in a row or a grid, where shadows would pile up.
 - **Soft**: an inset panel on `bg-elevated` with tight padding, for grouping inside another card.
 - **Ghost** and **flat**: no border or shadow, for purely structural grouping.
@@ -22,7 +22,7 @@ Cards are rounder than controls (1rem). Size them with padding, not fixed height
 
 ## Parts
 
-A card has an optional header, a body and an optional footer, separated by dividers. `title` and `description` fill a simple header; pass `header` for anything else. The `ui` prop adds classes to a part, such as `ui={{ body: 'p-0 sm:p-0' }}` for a list that runs edge to edge.
+A card has an optional header, a body and an optional footer, set apart by space alone; `divider` draws a line between them. `title` and `description` fill a simple header; pass `header` for anything else. The `ui` prop adds classes to a part, such as `ui={{ body: 'p-0 sm:p-0' }}` for a list that runs edge to edge.
 
 Content inside a card renders in the app's own styles, so its classes use the app's vocabulary (`text-muted`, `text-highlighted`, `bg-elevated`).
 

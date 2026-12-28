@@ -2792,7 +2792,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/kit@npm:^4.7.0":
+"@nuxt/kit@npm:^4.7.0, @nuxt/kit@npm:^4.7.1":
   version: 4.7.1
   resolution: "@nuxt/kit@npm:4.7.1"
   dependencies:
@@ -2909,7 +2909,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/schema@npm:^4.7.0":
+"@nuxt/schema@npm:^4.7.1":
   version: 4.7.1
   resolution: "@nuxt/schema@npm:4.7.1"
   dependencies:
@@ -2939,9 +2939,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/ui@file:./vendor/nuxt-ui-4.13.1.tgz::locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios":
+"@nuxt/ui@file:./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz::locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios":
   version: 4.13.1
-  resolution: "@nuxt/ui@file:./vendor/nuxt-ui-4.13.1.tgz#./vendor/nuxt-ui-4.13.1.tgz::hash=c7e144&locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios"
+  resolution: "@nuxt/ui@file:./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz#./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz::hash=b590bf&locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios"
   dependencies:
     "@floating-ui/dom": "npm:^1.8.0"
     "@iconify/vue": "npm:^5.0.5"
@@ -2949,8 +2949,8 @@ __metadata:
     "@internationalized/number": "npm:^3.6.9"
     "@nuxt/fonts": "npm:^1.2.1"
     "@nuxt/icon": "npm:^2.6.3"
-    "@nuxt/kit": "npm:^4.7.0"
-    "@nuxt/schema": "npm:^4.7.0"
+    "@nuxt/kit": "npm:^4.7.1"
+    "@nuxt/schema": "npm:^4.7.1"
     "@nuxtjs/color-mode": "npm:^4.1.0"
     "@standard-schema/spec": "npm:^1.1.0"
     "@tailwindcss/postcss": "npm:^4.3.5"
@@ -3072,7 +3072,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/00711cb4edf1df6d983a5616a4ee21487b2ad5e181114f4e10cfea30594618c101276b1b08dc34b3a6419abc308b507cfbcef1ae5b469dc1b9e3f6f3eaef9002
+  checksum: 10c0/5416fadc2bb38849c8c4ddca577719dba8d2989f61210fa83c0f7c34b153df240444b8114792080177045cb63592312c43ad63317dcccab753c915b3232f2a4f
   languageName: node
   linkType: hard
 
@@ -4871,7 +4871,7 @@ __metadata:
     "@fontsource-variable/inter": "npm:^5.3.0"
     "@iconify-json/lucide": "npm:^1.2.145"
     "@iconify/vue": "npm:^5.0.3"
-    "@nuxt/ui": "file:./vendor/nuxt-ui-4.13.1.tgz"
+    "@nuxt/ui": "file:./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz"
     "@tailwindcss/typography": "npm:^0.5.16"
     "@tanstack/vue-table": "npm:^8.21.3"
     "@tiptap/extension-image": "npm:^3.32.0"
