@@ -70,11 +70,12 @@ describe('what each chapter answers', () => {
     ])
   })
 
-  test('[PR-150] Prototypes & systems: artifacts, previews, systems, creating, organizing, supporting artifacts, lo-fi and rebuild copies, archive and delete', () => {
+  test('[PR-150] Prototypes & systems: artifacts, previews, viewport sizes, systems, creating, organizing, supporting artifacts, lo-fi and rebuild copies, archive and delete', () => {
     expect(questions('prototypes')).toEqual([
       'What belongs in a prototype?',
       'What are named states?',
       'How do previews work?',
+      "How do I see a view at a phone's size?",
       'What belongs in a system?',
       'How do I create a prototype?',
       'How do I organize artifacts?',

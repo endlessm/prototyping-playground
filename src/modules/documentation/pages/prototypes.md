@@ -34,6 +34,12 @@ When you or the agent save a view, its preview updates in place and keeps its st
 
 Previews of views inside documents and canvases are pictures of the view at 1440 pixels wide. Open the view to interact with it.
 
+## How do I see a view at a phone's size?
+
+Choose **Viewport size** at the top of the view and pick a size: Small phone, Phone, Tablet, Laptop, Desktop, Large desktop or 4K. The view gets exactly that width and height, so its layout for that screen shows, centred on grey. A size larger than the space is shrunk to fit whole, and the button shows by how much ("3840 × 2160 · 25%"), so you don't judge text size by mistake. The view keeps its state when the size changes.
+
+The size stays while you move between the prototype's views and versions, follow links inside a view or reload, and a link you send carries it. Another prototype opens at the normal size. To go back, press **×** beside the size, or choose **Fit to window**. Documents, diagrams and canvases have no viewport size.
+
 ## What belongs in a system?
 
 A system supplies the foundation for many prototypes:

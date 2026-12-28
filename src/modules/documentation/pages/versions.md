@@ -33,7 +33,7 @@ The strip shows the count, then the **Next** card, then every version, newest fi
 
 - A rejected version folds to a narrow tab with its struck circle. **Unfold** it to see its picture, and **Fold** it again. The version you have open never folds.
 - The filter buttons, one per status with its icon and count, show one status at a time. Press the same button again to show every version.
-- **Newer version** and **Older version** at the top of the page step through the versions. On a card, the **Left** and **Right** arrow keys do the same.
+- On a card, the **Left** and **Right** arrow keys open the newer and older version. If the strip is hidden, show it first.
 - **Hide versions** at the top of the page hides the strip, for presenting the screen. **Show versions** brings it back. This browser remembers your choice.
 
 ## How do I pick or reject a version?

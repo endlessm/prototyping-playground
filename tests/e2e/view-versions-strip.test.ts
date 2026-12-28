@@ -180,22 +180,28 @@ function sharedScenarios(
     await order(page).toEqual(['next', 'v04', 'v03', 'v02', 'v01'])
   }, 180_000)
 
-  test('[VER-13] Newer and Older version, and the arrow keys in the strip, step through the versions', async () => {
+  test('[VER-13] the strip’s cards and arrow keys step through the versions; the top bar has no version arrows', async () => {
     const page = await newPage()
     await page.goto(address(studio(), CARD.v02))
-    const newer = page.getByRole('button', { name: 'Newer version' })
-    const older = page.getByRole('button', { name: 'Older version' })
-    await expect.poll(() => newer.isEnabled(), WAIT).toBe(true)
-    await newer.click()
-    await opens(page, CARD.v03)
-    await older.click()
-    await older.click()
-    await opens(page, CARD.v01)
-    expect(await older.isDisabled()).toBe(true)
-    // From a named state, the steps are its version's.
+    await expect.poll(() => card(page, 'v03').isVisible(), WAIT).toBe(true)
+    expect(
+      await page
+        .getByRole('button', { name: /^(Newer|Older) version$/ })
+        .count(),
+    ).toBe(0)
+    // From a named state, the strip marks its version and steps from it.
     await page.goto(address(studio(), FULL))
-    await expect.poll(() => newer.isEnabled(), WAIT).toBe(true)
-    await newer.click()
+    await expect
+      .poll(
+        () =>
+          card(page, 'v02')
+            .getByRole('link', { name: /v02/ })
+            .getAttribute('aria-current'),
+        WAIT,
+      )
+      .toBe('page')
+    await card(page, 'v02').getByRole('link').focus()
+    await page.keyboard.press('ArrowLeft')
     await opens(page, CARD.v03)
     await expect
       .poll(
@@ -206,9 +212,8 @@ function sharedScenarios(
         WAIT,
       )
       .toBe('page')
-    await newer.click()
+    await card(page, 'v04').getByRole('link').click()
     await opens(page, CARD.v04)
-    expect(await newer.isDisabled()).toBe(true)
 
     // In the strip, newest first: right is older, left is newer.
     await card(page, 'v04').getByRole('link').focus()

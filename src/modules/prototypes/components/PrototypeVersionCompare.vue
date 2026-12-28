@@ -6,6 +6,7 @@ import type {
 import type { ViewVersion } from '../../../../tooling/manifest/versions'
 import { provideArtifactSurface } from '../../../../app/composables/useArtifactSurface'
 import { useVersionCompare } from '../composables/useVersionCompare'
+import { provideViewportScale } from '../composables/useViewportSize'
 import ViewPage from '../types/view/ViewPage.vue'
 import PrototypeVersionMark from './PrototypeVersionMark.vue'
 
@@ -21,8 +22,10 @@ const props = defineProps<{
 const { t } = useI18n()
 const compare = useVersionCompare()
 // Its own surface slot, so the page's tools, such as comments, keep working
-// on the open version's frame and never on this one.
+// on the open version's frame and never on this one. Its frame takes the
+// page's viewport size but leaves the top bar's percentage to the open one.
 provideArtifactSurface()
+provideViewportScale(null)
 
 const version = computed(() => compare?.other.value)
 const artifact = computed(() =>

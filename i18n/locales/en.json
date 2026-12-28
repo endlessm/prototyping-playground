@@ -246,6 +246,22 @@
       "copy": "Copy prompt"
     }
   },
+  "viewport": {
+    "label": "Viewport size",
+    "named": "Viewport size {size}",
+    "size": "{width} × {height}",
+    "scaled": "{size} · {percent}%",
+    "fit": "Fit to window",
+    "sizes": {
+      "smallPhone": "Small phone",
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "laptop": "Laptop",
+      "desktop": "Desktop",
+      "largeDesktop": "Large desktop",
+      "fourK": "4K"
+    }
+  },
   "artifact": {
     "editSource": "Edit source",
     "viewSource": "View source",
@@ -1240,8 +1256,6 @@
     "filters": "Filter versions",
     "unfold": "Unfold {name}, {status}",
     "fold": "Fold {name}",
-    "newer": "Newer version",
-    "older": "Older version",
     "show": "Show versions",
     "hide": "Hide versions",
     "pick": "Pick",

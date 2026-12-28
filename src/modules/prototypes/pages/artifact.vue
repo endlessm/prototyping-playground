@@ -6,11 +6,13 @@ import AppFileBoundary from '../../../../app/components/AppFileBoundary.vue'
 import ArtifactUnavailable from '../components/ArtifactUnavailable.vue'
 import PrototypeVersionCompare from '../components/PrototypeVersionCompare.vue'
 import PrototypeVersions from '../components/PrototypeVersions.vue'
-import PrototypeVersionSteps from '../components/PrototypeVersionSteps.vue'
+import PrototypeVersionsSwitch from '../components/PrototypeVersionsSwitch.vue'
 import PrototypeViewer from '../components/PrototypeViewer.vue'
+import PrototypeViewportMenu from '../components/PrototypeViewportMenu.vue'
 import { findArtifact, usePrototype } from '../composables/usePrototype'
 import { provideVersionCompare } from '../composables/useVersionCompare'
 import { useVersionsShown } from '../composables/useVersionSteps'
+import { provideViewportSize } from '../composables/useViewportSize'
 import { provideArtifactSurface } from '../../../../app/composables/useArtifactSurface'
 
 // The page stays while the person moves between artifacts of a prototype.
@@ -70,6 +72,16 @@ const rendered = useTemplateRef<HTMLElement>('rendered')
 const { source, toggle } = useSourceMode(rendered)
 const versionsShown = useVersionsShown()
 const { on: comparing } = provideVersionCompare(() => artifact.value)
+// Every artifact of the prototype carries the size; only a view that can
+// render offers the control.
+const viewport = provideViewportSize()
+const sized = computed(
+  () =>
+    !source.value &&
+    artifact.value?.type === 'view' &&
+    !artifact.value.unavailable &&
+    !prototype.value?.systemMissing,
+)
 
 useHead({
   title: () =>
@@ -94,12 +106,13 @@ useHead({
         <p class="min-w-0 flex-1 truncate text-sm font-medium text-highlighted">
           {{ artifact?.title }}
         </p>
-        <PrototypeVersionSteps
-          v-if="prototype && artifact?.versionOf"
-          v-model:shown="versionsShown"
-          :prototype-id="prototype.id"
-          :artifact="artifact"
-        />
+        <div class="flex shrink-0 items-center gap-0.5">
+          <PrototypeViewportMenu v-if="sized" :viewport="viewport" />
+          <PrototypeVersionsSwitch
+            v-if="prototype && artifact?.versionOf"
+            v-model:shown="versionsShown"
+          />
+        </div>
         <div ref="toolbar" class="flex shrink-0 items-center" />
       </div>
       <!-- The rendered page stays alive, hidden and inert, while its source

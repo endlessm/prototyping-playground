@@ -232,6 +232,11 @@ const fraction = (value: number) => round(Math.min(1, Math.max(0, value)))
 export function createViewSurface(
   element: HTMLElement,
   frame: HTMLIFrameElement,
+  /**
+   * How much the stage shrinks the frame now (1 at Fit to window), read
+   * live. The positions below don't convert by it yet.
+   */
+  scale: () => number = () => 1,
 ): ArtifactSurface {
   const view = () => {
     try {
@@ -242,7 +247,8 @@ export function createViewSurface(
       return null
     }
   }
-  // Where the document's own coordinates start in the studio's window.
+  // Where the document's own coordinates start in the studio's window, and
+  // the stage's scale between the two.
   const origin = () => {
     const box = frame.getBoundingClientRect()
     return {
@@ -250,6 +256,7 @@ export function createViewSurface(
       top: box.top + frame.clientTop,
       width: frame.clientWidth,
       height: frame.clientHeight,
+      scale: scale(),
     }
   }
   const outward = (box: DOMRect | SurfaceBox): SurfaceBox => {

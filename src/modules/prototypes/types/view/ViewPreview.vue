@@ -5,8 +5,13 @@ import type {
   ManifestPrototype,
 } from '../../../../../app/composables/useManifest'
 import { usePreviewFrame } from '../../composables/usePreviewFrame'
+import {
+  useViewportScaleReport,
+  useViewportSize,
+} from '../../composables/useViewportSize'
 import ViewEmpty from './ViewEmpty.vue'
 import ViewError from './ViewError.vue'
+import ViewStage from './ViewStage.vue'
 import { createViewSurface } from './viewSurface'
 import { useArtifactSurfaceProvider } from '../../../../../app/composables/useArtifactSurface'
 
@@ -72,10 +77,23 @@ const {
   },
 })
 
+// The page's viewport size, shown on the stage. The page's own view reports
+// how much it is shrunk; a frame beside it, such as Compare's, doesn't.
+const viewport = useViewportSize()
+const size = computed(() => viewport?.shown.value ?? null)
+const scale = ref(1)
+const report = useViewportScaleReport()
+watchEffect(() => {
+  if (report) report.value = scale.value
+})
+onBeforeUnmount(() => {
+  if (report) report.value = 1
+})
+
 // Tools over the page, such as comments, read the document through this.
 const surface = computed(() =>
   frame.value && boundary.value
-    ? createViewSurface(boundary.value, frame.value)
+    ? createViewSurface(boundary.value, frame.value, () => scale.value)
     : null,
 )
 useArtifactSurfaceProvider(() => surface.value)
@@ -97,15 +115,21 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500, legacy: true })
     :data-preview-phase="phase"
     :data-preview-freshness="freshness"
   >
-    <iframe
-      ref="frame"
-      data-preview-frame
-      :src="src"
-      :title="artifact.title"
-      :data-preview-state="state"
-      class="min-h-0 w-full flex-1 bg-white"
+    <ViewStage
+      v-model:scale="scale"
+      :size="size"
       :class="{ hidden: state === 'error' || state === 'empty' }"
-    />
+    >
+      <iframe
+        ref="frame"
+        data-preview-frame
+        :src="src"
+        :title="artifact.title"
+        :data-preview-state="state"
+        class="min-h-0 w-full flex-1 bg-white"
+        :class="{ hidden: state === 'error' || state === 'empty' }"
+      />
+    </ViewStage>
     <ViewError v-if="state === 'error'" :detail="detail" />
     <ViewEmpty
       v-else-if="state === 'empty'"

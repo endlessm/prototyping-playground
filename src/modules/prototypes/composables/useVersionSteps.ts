@@ -10,8 +10,8 @@ export const versionAddress = (prototypeId: string, versionId: string) =>
   `/prototypes/${prototypeId}/artifacts/${versionId}`
 
 /**
- * The open version of a versioned view and the ones either side of it. A
- * named state's address counts as its version's.
+ * The open version's view and which of its versions is open. A named
+ * state's address counts as its version's.
  */
 export function useVersionSteps(artifact: () => OpenArtifact | undefined) {
   const view = computed(() => artifact()?.versionOf)
@@ -19,16 +19,5 @@ export function useVersionSteps(artifact: () => OpenArtifact | undefined) {
     const open = artifact()
     return open ? (open.state?.view ?? open.id) : undefined
   })
-  const index = computed(
-    () =>
-      view.value?.versions.findIndex(({ id }) => id === current.value) ?? -1,
-  )
-  // Versions are listed oldest first.
-  const newer = computed(() =>
-    index.value < 0 ? undefined : view.value?.versions[index.value + 1],
-  )
-  const older = computed(() =>
-    index.value < 1 ? undefined : view.value?.versions[index.value - 1],
-  )
-  return { view, current, newer, older }
+  return { view, current }
 }
