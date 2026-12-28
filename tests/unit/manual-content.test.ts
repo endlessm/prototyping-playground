@@ -76,6 +76,7 @@ describe('what each chapter answers', () => {
       'What are named states?',
       'How do previews work?',
       "How do I see a view at a phone's size?",
+      'How do I check a size no preset has?',
       'What belongs in a system?',
       'How do I create a prototype?',
       'How do I organize artifacts?',
@@ -85,6 +86,7 @@ describe('what each chapter answers', () => {
     ])
     expect(read('prototypes')).toMatch(/Make lo-fi/)
     expect(read('prototypes')).toMatch(/rebuild copy/)
+    expect(read('prototypes')).toMatch(/drag/)
   })
 
   test('[VER-60] Versions of a view: statuses, starting, the strip, pick and reject, the next version, compare, who can change, troubleshooting', () => {
