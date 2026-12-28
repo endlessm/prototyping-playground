@@ -222,6 +222,14 @@ function start(edge: ViewportEdge, event: PointerEvent) {
   style.userSelect = 'none'
 }
 onBeforeUnmount(() => end?.(false))
+// A size that goes away mid-drag, such as on Back to a view without one,
+// takes its handles with it, and the drag ends there.
+watch(
+  () => props.size,
+  (size) => {
+    if (!size) end?.(false)
+  },
+)
 
 function key(edge: ViewportEdge, event: KeyboardEvent) {
   const viewport = props.viewport
