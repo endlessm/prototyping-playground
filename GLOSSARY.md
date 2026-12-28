@@ -54,6 +54,10 @@ The example store state, handlers and query responses a stand-in uses for one de
 The isolated presentation of a view or system example within the studio.
 _Avoid_: Vue mount.
 
+**Viewport size**:
+The width and height a view believes its screen has, chosen by the person looking at it: a preset, a custom size, or Fit to window, where the view fills the space the studio gives it.
+_Avoid_: device (only the screen's size is simulated, not touch or a phone's keyboard), zoom (how much a size too large for the window is shrunk to fit).
+
 **Lab**:
 The studio's bench for one system component at a time, with its overview, its variants and a playground.
 
