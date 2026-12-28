@@ -22,6 +22,8 @@ import {
 const props = defineProps<{
   size: ViewportSize | null
   viewport?: ViewportSizeOwner | null
+  /** The version this frame shows while comparing, to name its edges. */
+  name?: string
 }>()
 /** How much the frame is shrunk now: 1 when it isn't, or at Fit to window. */
 const scale = defineModel<number>('scale', { default: 1 })
@@ -271,13 +273,13 @@ function key(edge: ViewportEdge, event: KeyboardEvent) {
 }
 
 const separators = {
-  right: { side: 'width', label: 'viewport.width', orientation: 'vertical' },
-  bottom: {
-    side: 'height',
-    label: 'viewport.height',
-    orientation: 'horizontal',
-  },
+  right: { side: 'width', label: 'width', orientation: 'vertical' },
+  bottom: { side: 'height', label: 'height', orientation: 'horizontal' },
 } as const
+const edgeName = (label: 'width' | 'height') =>
+  props.name
+    ? t(`viewport.${label}Of`, { name: props.name })
+    : t(`viewport.${label}`)
 </script>
 
 <template>
@@ -306,7 +308,7 @@ const separators = {
         role="separator"
         tabindex="0"
         :data-viewport-handle="handle.edge"
-        :aria-label="t(separators[handle.edge].label)"
+        :aria-label="edgeName(separators[handle.edge].label)"
         :aria-orientation="separators[handle.edge].orientation"
         :aria-valuenow="size?.[separators[handle.edge].side]"
         :aria-valuemin="VIEWPORT_MIN"

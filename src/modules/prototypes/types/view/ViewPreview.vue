@@ -5,6 +5,7 @@ import type {
   ManifestPrototype,
 } from '../../../../../app/composables/useManifest'
 import { usePreviewFrame } from '../../composables/usePreviewFrame'
+import { useVersionCompare } from '../../composables/useVersionCompare'
 import {
   useViewportScaleReport,
   useViewportSize,
@@ -95,6 +96,15 @@ onBeforeUnmount(() => {
   report.scale.value = 1
   report.room.value = null
 })
+// While comparing, both frames have edges: each is named for its version,
+// so a screen reader tells them apart.
+const compare = useVersionCompare()
+const versionName = computed(() => {
+  if (!compare?.on.value) return undefined
+  return [compare.open.value, compare.other.value].find(
+    (version) => version?.id === props.artifact.id,
+  )?.name
+})
 
 // Tools over the page, such as comments, read the document through this.
 const surface = computed(() =>
@@ -126,6 +136,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500, legacy: true })
       v-model:room="room"
       :size="size"
       :viewport="viewport"
+      :name="versionName"
       :class="{ hidden: state === 'error' || state === 'empty' }"
     >
       <iframe

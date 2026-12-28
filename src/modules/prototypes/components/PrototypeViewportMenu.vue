@@ -63,13 +63,14 @@ const choices = computed(() => [
 ])
 
 // What Custom starts from at Fit to window: the space inside the stage's
-// margins, so every edge is in reach at once.
+// margins, so every edge is in reach at once. Rounded down, since a half of
+// Compare can have a fraction of a pixel that rounding up would overflow.
 const roomSize = computed<ViewportSize>(() => {
   const room = props.viewport.room.value
   return room
     ? {
-        width: clampViewportSide(room.width),
-        height: clampViewportSide(room.height),
+        width: clampViewportSide(Math.floor(room.width)),
+        height: clampViewportSide(Math.floor(room.height)),
       }
     : VIEWPORT_PRESETS[1].size
 })

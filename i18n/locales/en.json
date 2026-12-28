@@ -258,6 +258,8 @@
     "rotate": "Rotate",
     "width": "Viewport width",
     "height": "Viewport height",
+    "widthOf": "Viewport width of {name}",
+    "heightOf": "Viewport height of {name}",
     "resizeHint": "Drag to resize. Double-click to fit to window.",
     "sizes": {
       "smallPhone": "Small phone",

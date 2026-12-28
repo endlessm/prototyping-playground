@@ -124,7 +124,7 @@ useHead({
         :inert="source || undefined"
         class="relative min-h-0 flex-1 outline-none"
         :class="{
-          'grid grid-cols-2 grid-rows-[auto_minmax(0,1fr)] [&>:first-child]:col-start-1 [&>:first-child]:row-start-2':
+          'grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] [&>:first-child]:col-start-1 [&>:first-child]:row-start-2':
             comparing,
         }"
       >

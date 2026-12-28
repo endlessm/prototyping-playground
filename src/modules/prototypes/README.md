@@ -284,7 +284,7 @@ The command and the handler's `new-version` share one function, `viewVersions(op
 
 - The second version is the one chosen, else the picked one, else the nearest newer one that isn't rejected, else the nearest older one that isn't, else any other (`utils/compare.ts`); never the open one. While comparing, a card in the strip puts its version on the right instead of opening it (a click with a modifier key still opens it): the card tells the strip (`choose`), which keeps working under any filter. The compared card has a dashed outline, folded or not.
 - Stepping the open version (the arrow keys on its card) keeps comparing; another view opens without it. Compare again, or **Stop comparing** over the right frame (there even when the strip is hidden), leaves it.
-- With a viewport size on, both frames take it, each shrunk to its own half; only the open version's frame sets the top bar's percentage.
+- With a viewport size on, both frames take it, each shrunk to its own half. The rule between the halves is a grid column of its own (a decorative `USeparator`), so both halves have the same room and the same scale, level with each other, and the top bar's percentage, set by the open version's frame, is true for both. Both frames have edges, and dragging either changes both, each against its own half's centre; Escape restores both. While comparing, the edges are named for their version ("Viewport width of v02"). Custom, chosen at Fit to window, starts from a half's room, rounded down.
 - The state lives in `composables/useVersionCompare.ts`, provided by the artifact page. The right frame has its own surface, so the page's tools, such as comments, stay on the open version.
 
 ### The handler

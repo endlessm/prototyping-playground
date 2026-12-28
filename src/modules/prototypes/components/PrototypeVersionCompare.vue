@@ -14,7 +14,9 @@ import PrototypeVersionMark from './PrototypeVersionMark.vue'
 // its name and status over it and a way out of Compare that stays when the
 // strip is hidden. The open version's name and status sit over the page's
 // own frame, at the same height, so both frames start level: the stage lays
-// them out as two columns, a row of names over a row of frames.
+// them out as two columns, a row of names over a row of frames. The rule
+// between them is a column of its own, so both halves get the same room and
+// a viewport size shrinks both to the same scale.
 const props = defineProps<{
   prototype: ManifestPrototype
   artifacts: ManifestArtifact[]
@@ -47,9 +49,14 @@ const captions = computed<(ViewVersion | undefined)[]>(() => [
         <span class="font-medium text-highlighted">{{ captions[0].name }}</span>
       </template>
     </div>
+    <USeparator
+      orientation="vertical"
+      decorative
+      class="col-start-2 row-span-2 row-start-1"
+    />
     <section
       :aria-label="t('versions.compared', { name: version.name })"
-      class="col-start-2 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col border-l border-default"
+      class="col-start-3 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col"
     >
       <div
         class="flex h-8 shrink-0 items-center gap-1.5 border-b border-default px-3 text-xs"
