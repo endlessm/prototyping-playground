@@ -2939,9 +2939,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/ui@file:./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz::locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios":
+"@nuxt/ui@file:./vendor/nuxt-ui-4.13.1-664a3169a.tgz::locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios":
   version: 4.13.1
-  resolution: "@nuxt/ui@file:./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz#./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz::hash=b590bf&locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios"
+  resolution: "@nuxt/ui@file:./vendor/nuxt-ui-4.13.1-664a3169a.tgz#./vendor/nuxt-ui-4.13.1-664a3169a.tgz::hash=a7a14b&locator=%40studio-system%2F8x5spen6xtvp96a9%40workspace%3Asrc%2Fsystems%2Fendless-studios"
   dependencies:
     "@floating-ui/dom": "npm:^1.8.0"
     "@iconify/vue": "npm:^5.0.5"
@@ -3072,7 +3072,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/5416fadc2bb38849c8c4ddca577719dba8d2989f61210fa83c0f7c34b153df240444b8114792080177045cb63592312c43ad63317dcccab753c915b3232f2a4f
+  checksum: 10c0/fc8d35a860148a4588f37298bcfb0552e3919c36c9608bca0c438b48dc62038888331af1bc8b5033dea4622b29d6174481a295bd5bea28c984adfdd646a07f31
   languageName: node
   linkType: hard
 
@@ -4871,7 +4871,7 @@ __metadata:
     "@fontsource-variable/inter": "npm:^5.3.0"
     "@iconify-json/lucide": "npm:^1.2.145"
     "@iconify/vue": "npm:^5.0.3"
-    "@nuxt/ui": "file:./vendor/nuxt-ui-4.13.1-89aceaa8f.tgz"
+    "@nuxt/ui": "file:./vendor/nuxt-ui-4.13.1-664a3169a.tgz"
     "@tailwindcss/typography": "npm:^0.5.16"
     "@tanstack/vue-table": "npm:^8.21.3"
     "@tiptap/extension-image": "npm:^3.32.0"
