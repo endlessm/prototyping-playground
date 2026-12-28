@@ -15,6 +15,8 @@ The platform's modals follow one shape:
 - The content in `#body`, usually a `UForm`.
 - The buttons in `#footer`, aligned right with `:ui="{ footer: 'justify-end' }"`: a neutral Cancel, then the main action.
 
+Space alone sets the three apart; `divider` draws a line between them.
+
 A **confirmation** hides the close button (`:close="false"`) so people pick one of the two buttons, and puts focus on Cancel, so Enter never confirms a destructive action by accident. The app opens these with `useOverlay()` from code; a screen can also bind `v-model:open`.
 
 ## Accessibility
