@@ -701,6 +701,116 @@ function sharedScenarios(
     expect(await field(page, 'Height').inputValue()).toBe('844')
   }, 240_000)
 
+  test('[VP-66] a move and a release before the next frame keep the final movement', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    const right = await centreOf(page, 'right')
+    await page.mouse.move(right.x, right.y)
+    await page.mouse.down()
+    // Both in one task, so no animation frame runs between them.
+    await handle(page, 'right').evaluate((element, x) => {
+      const at = { clientX: x, clientY: 0, bubbles: true, pointerId: 1 }
+      const box = element.getBoundingClientRect()
+      at.clientY = box.top + box.height / 2
+      element.dispatchEvent(new PointerEvent('pointermove', at))
+      element.dispatchEvent(new PointerEvent('pointerup', at))
+    }, right.x + 60)
+    await page.mouse.up()
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('510x844')
+    await sees(page, 510, 844)
+  }, 240_000)
+
+  test('[VP-67] the edges come right after the top bar in the tab order, with a visible ring, a value in pixels and a hint naming the keys', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    await expect
+      .poll(() => trigger(page).getAttribute('aria-label'), WAIT)
+      .toMatch(/^Viewport size, 390 by 844(, shown at \d+%)?$/)
+    const width = page.getByRole('separator', { name: 'Viewport width' })
+    expect(await width.getAttribute('aria-valuetext')).toBe('390 pixels')
+    expect(
+      await page
+        .getByRole('separator', { name: 'Viewport height' })
+        .getAttribute('aria-valuetext'),
+    ).toBe('844 pixels')
+    expect(await width.getAttribute('title')).toMatch(/arrow keys/i)
+    expect(await width.getAttribute('title')).toMatch(/Enter/)
+
+    await trigger(page).focus()
+    let presses = 0
+    const focusedIsWidth = () =>
+      width.evaluate((element) => element === document.activeElement)
+    while (!(await focusedIsWidth()) && presses < 12) {
+      await page.keyboard.press('Tab')
+      presses++
+    }
+    expect(await focusedIsWidth()).toBe(true)
+    // Only the top bar's own controls come between, never the view's.
+    expect(presses).toBeLessThanOrEqual(8)
+    expect(
+      await width.evaluate((element) => {
+        const frame = document.querySelector(
+          '[data-preview-session] iframe[data-preview-frame]',
+        )!
+        return Boolean(
+          element.compareDocumentPosition(frame) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+        )
+      }),
+    ).toBe(true)
+    const ring = await width.evaluate((element) => {
+      const pill = element.firstElementChild as HTMLElement
+      const own = getComputedStyle(element)
+      const inner = getComputedStyle(pill)
+      return [own.boxShadow, own.outlineStyle, inner.boxShadow].join(' | ')
+    })
+    expect(ring).toMatch(/rgb/)
+    await shot(page, 'grip-focus')
+  }, 240_000)
+
+  test('[VP-68] the grips stand out from the grey ground at rest, at 3:1 or more', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    await page.mouse.move(2, 2)
+    const ratio = await handle(page, 'right').evaluate((element) => {
+      // A canvas reads any colour notation and lays the pill over the ground.
+      const context = document.createElement('canvas').getContext('2d')!
+      const paint = (...colours: string[]) => {
+        context.clearRect(0, 0, 1, 1)
+        for (const colour of colours) {
+          context.fillStyle = colour
+          context.fillRect(0, 0, 1, 1)
+        }
+        const [r, g, b] = context.getImageData(0, 0, 1, 1).data
+        return { r: r!, g: g!, b: b! }
+      }
+      const stage = element.closest('[data-viewport-stage]')!
+      const groundColour = getComputedStyle(stage).backgroundColor
+      const ground = paint(groundColour)
+      const pill = paint(
+        groundColour,
+        getComputedStyle(element.firstElementChild!).backgroundColor,
+      )
+      const light = (c: { r: number; g: number; b: number }) => {
+        const channel = (v: number) => {
+          const s = v / 255
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+        }
+        return (
+          0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b)
+        )
+      }
+      const a = light(pill)
+      const b = light(ground)
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    })
+    expect(ratio).toBeGreaterThanOrEqual(3)
+    await shot(page, 'grip-rest')
+  }, 240_000)
+
   test('[VP-30] Enter on an edge or the × returns to Fit to window and leaves focus on the Viewport size button', async () => {
     const page = await newPage()
     await openNotes(page, studio(), '?viewport=390x844')

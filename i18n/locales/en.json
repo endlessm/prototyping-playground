@@ -248,7 +248,8 @@
   },
   "viewport": {
     "label": "Viewport size",
-    "named": "Viewport size {size}",
+    "named": "Viewport size, {width} by {height}",
+    "namedScaled": "Viewport size, {width} by {height}, shown at {percent}%",
     "size": "{width} × {height}",
     "scaled": "{size} · {percent}%",
     "fit": "Fit to window",
@@ -260,7 +261,8 @@
     "height": "Viewport height",
     "widthOf": "Viewport width of {name}",
     "heightOf": "Viewport height of {name}",
-    "resizeHint": "Drag to resize. Double-click to fit to window.",
+    "resizeHint": "Drag or use the arrow keys to resize. Double-click or press Enter to fit to window.",
+    "pixels": "{value} pixels",
     "sizes": {
       "smallPhone": "Small phone",
       "phone": "Phone",

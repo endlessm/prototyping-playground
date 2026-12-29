@@ -155,7 +155,7 @@ function start(edge: ViewportEdge, event: PointerEvent) {
   let request = 0
   let last = 0
 
-  function step(now: number) {
+  function advance(now: number) {
     const reach = reachAt(pointer.x, pointer.y)
     drag = dragViewport(drag, {
       edge,
@@ -173,6 +173,9 @@ function start(edge: ViewportEdge, event: PointerEvent) {
       shown = next
       viewport!.preview(next)
     }
+  }
+  function step(now: number) {
+    advance(now)
     request = requestAnimationFrame(step)
   }
   const move = (next: PointerEvent) => {
@@ -182,7 +185,12 @@ function start(edge: ViewportEdge, event: PointerEvent) {
     last = performance.now()
     request = requestAnimationFrame(step)
   }
-  const release = () => finish(true)
+  // A last movement no frame has drawn yet still counts.
+  const release = (next: PointerEvent) => {
+    pointer = { x: next.clientX, y: next.clientY }
+    if (moved) advance(performance.now())
+    finish(true)
+  }
   const cancel = () => finish(false)
   const key = (next: KeyboardEvent) => {
     if (next.key !== 'Escape') return
@@ -289,6 +297,63 @@ const edgeName = (label: 'width' | 'height') =>
     class="relative min-h-0 flex-1 overflow-hidden"
     :class="{ 'bg-muted': size }"
   >
+    <!-- Before the frame, so the keyboard reaches the edges before the view's
+    own controls. -->
+    <template v-for="handle in handles" :key="handle.edge">
+      <div
+        v-if="handle.edge === 'right' || handle.edge === 'bottom'"
+        role="separator"
+        tabindex="0"
+        :data-viewport-handle="handle.edge"
+        :aria-label="edgeName(separators[handle.edge].label)"
+        :aria-orientation="separators[handle.edge].orientation"
+        :aria-valuenow="size?.[separators[handle.edge].side]"
+        :aria-valuetext="
+          t('viewport.pixels', { value: size?.[separators[handle.edge].side] })
+        "
+        :aria-valuemin="VIEWPORT_MIN"
+        :aria-valuemax="VIEWPORT_MAX"
+        :title="t('viewport.resizeHint')"
+        class="group absolute z-10 flex touch-none items-center justify-center outline-none select-none"
+        :class="
+          handle.edge === 'right' ? 'cursor-ew-resize' : 'cursor-ns-resize'
+        "
+        :style="handle.at"
+        @pointerdown="start(handle.edge, $event)"
+        @dblclick="fit"
+        @keydown="key(handle.edge, $event)"
+      >
+        <span
+          class="rounded-full bg-inverted/50 ring-primary ring-offset-2 ring-offset-(--ui-bg-muted) transition-colors group-hover:bg-inverted/80 group-focus-visible:bg-primary group-focus-visible:ring-2"
+          :class="[
+            handle.edge === 'right' ? 'h-8 w-1' : 'h-1 w-8',
+            { 'bg-primary group-hover:bg-primary': dragging === handle.edge },
+          ]"
+        />
+      </div>
+      <div
+        v-else
+        aria-hidden="true"
+        :data-viewport-handle="handle.edge"
+        class="group absolute z-10 flex touch-none items-center justify-center select-none"
+        :class="{
+          'cursor-ew-resize': handle.edge === 'left',
+          'cursor-nesw-resize': handle.edge === 'bottomLeft',
+          'cursor-nwse-resize': handle.edge === 'bottomRight',
+        }"
+        :style="handle.at"
+        @pointerdown="start(handle.edge, $event)"
+        @dblclick="fit"
+      >
+        <span
+          class="rounded-full bg-inverted/50 transition-colors group-hover:bg-inverted/80"
+          :class="[
+            handle.edge === 'left' ? 'h-8 w-1' : 'size-1.5',
+            { 'bg-primary group-hover:bg-primary': dragging === handle.edge },
+          ]"
+        />
+      </div>
+    </template>
     <div
       class="absolute overflow-hidden"
       :class="size ? 'ring-1 ring-default' : 'inset-0'"
@@ -302,57 +367,5 @@ const edgeName = (label: 'width' | 'height') =>
         <slot />
       </div>
     </div>
-    <template v-for="handle in handles" :key="handle.edge">
-      <div
-        v-if="handle.edge === 'right' || handle.edge === 'bottom'"
-        role="separator"
-        tabindex="0"
-        :data-viewport-handle="handle.edge"
-        :aria-label="edgeName(separators[handle.edge].label)"
-        :aria-orientation="separators[handle.edge].orientation"
-        :aria-valuenow="size?.[separators[handle.edge].side]"
-        :aria-valuemin="VIEWPORT_MIN"
-        :aria-valuemax="VIEWPORT_MAX"
-        :title="t('viewport.resizeHint')"
-        class="group absolute flex touch-none items-center justify-center outline-none select-none"
-        :class="
-          handle.edge === 'right' ? 'cursor-ew-resize' : 'cursor-ns-resize'
-        "
-        :style="handle.at"
-        @pointerdown="start(handle.edge, $event)"
-        @dblclick="fit"
-        @keydown="key(handle.edge, $event)"
-      >
-        <span
-          class="rounded-full bg-accented transition-colors group-hover:bg-inverted/50 group-focus-visible:bg-primary"
-          :class="[
-            handle.edge === 'right' ? 'h-8 w-1' : 'h-1 w-8',
-            { 'bg-primary group-hover:bg-primary': dragging === handle.edge },
-          ]"
-        />
-      </div>
-      <div
-        v-else
-        aria-hidden="true"
-        :data-viewport-handle="handle.edge"
-        class="group absolute flex touch-none items-center justify-center select-none"
-        :class="{
-          'cursor-ew-resize': handle.edge === 'left',
-          'cursor-nesw-resize': handle.edge === 'bottomLeft',
-          'cursor-nwse-resize': handle.edge === 'bottomRight',
-        }"
-        :style="handle.at"
-        @pointerdown="start(handle.edge, $event)"
-        @dblclick="fit"
-      >
-        <span
-          class="rounded-full bg-accented transition-colors group-hover:bg-inverted/50"
-          :class="[
-            handle.edge === 'left' ? 'h-8 w-1' : 'size-1.5',
-            { 'bg-primary group-hover:bg-primary': dragging === handle.edge },
-          ]"
-        />
-      </div>
-    </template>
   </div>
 </template>

@@ -33,14 +33,24 @@ const content = computed(
 
 const sizeLabel = ({ width, height }: ViewportSize) =>
   t('viewport.size', { width, height })
+// Never "100%" for a view that is shrunk, however slightly.
+const percent = computed(() => {
+  const scale = props.viewport.scale.value
+  return scale >= 1 ? null : Math.min(99, Math.round(scale * 100))
+})
 const label = computed(() => {
   const size = props.viewport.shown.value
   if (!size) return ''
-  const scale = props.viewport.scale.value
-  if (scale >= 1) return sizeLabel(size)
-  // Never "100%" for a view that is shrunk, however slightly.
-  const percent = Math.min(99, Math.round(scale * 100))
-  return t('viewport.scaled', { size: sizeLabel(size), percent })
+  if (percent.value === null) return sizeLabel(size)
+  return t('viewport.scaled', { size: sizeLabel(size), percent: percent.value })
+})
+// Said in words: "×" and "·" read poorly aloud.
+const spoken = computed(() => {
+  const size = props.viewport.shown.value
+  if (!size) return t('viewport.label')
+  return percent.value === null
+    ? t('viewport.named', size)
+    : t('viewport.namedScaled', { ...size, percent: percent.value })
 })
 
 const FIT = 'fit'
@@ -185,9 +195,7 @@ function fit() {
           variant="ghost"
           :icon="label ? undefined : 'i-lucide-monitor-smartphone'"
           :label="label || undefined"
-          :aria-label="
-            label ? t('viewport.named', { size: label }) : t('viewport.label')
-          "
+          :aria-label="spoken"
           class="tabular-nums"
         />
       </UTooltip>
