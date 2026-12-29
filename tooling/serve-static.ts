@@ -1,6 +1,7 @@
-// Serves the built site the way a plain static host does: files under the base
-// path, and the 404 copy of the app (with a 404 status) for any other address.
-// `yarn preview` and the browser scenarios both use it.
+// Serves the built site: files under the base path, and the app for every page
+// address, which only the app can route. A page answers 200, because link
+// previews skip an address that answers 404; a missing file answers 404.
+// `yarn preview`, the published site and the browser scenarios all use it.
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import path from 'node:path'
@@ -57,6 +58,14 @@ export async function serveStatic({
     return undefined
   }
 
+  // A page's address names no file and stays out of the build's own folders
+  // (`_nuxt`, `_preview`).
+  function isPage(pathname: string) {
+    if (!pathname.startsWith(basePath)) return false
+    const relative = pathname.slice(basePath.length)
+    return !relative.startsWith('_') && !path.posix.extname(relative)
+  }
+
   const server = createServer((request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost')
     if (`${pathname}/` === basePath) {
@@ -69,7 +78,7 @@ export async function serveStatic({
       response.writeHead(404, { 'content-type': TYPES['.txt'] }).end()
       return
     }
-    response.writeHead(file ? 200 : 404, {
+    response.writeHead(file || isPage(pathname) ? 200 : 404, {
       'content-type':
         TYPES[path.extname(served).toLowerCase()] ?? 'application/octet-stream',
     })
