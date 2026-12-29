@@ -232,6 +232,11 @@ const fraction = (value: number) => round(Math.min(1, Math.max(0, value)))
 export function createViewSurface(
   element: HTMLElement,
   frame: HTMLIFrameElement,
+  /**
+   * How much the stage shrinks the frame now (1 at Fit to window), read
+   * live: the fallback while the frame itself can't tell (see `origin`).
+   */
+  scale: () => number = () => 1,
 ): ArtifactSurface {
   const view = () => {
     try {
@@ -242,23 +247,54 @@ export function createViewSurface(
       return null
     }
   }
-  // Where the document's own coordinates start in the studio's window.
+  // Where the document's own coordinates start in the studio's window, the
+  // document's visible box there, and the stage's scale between the two.
+  // The frame's on-screen box is already scaled; its client sizes and
+  // everything inside the document are not, so they are scaled here once.
+  // The scale is read off the frame itself, so it matches what is drawn
+  // this frame; while the frame has no size yet, the stage's live value
+  // stands in, and nothing is ever divided by 0. `offsetWidth` is rounded,
+  // so a box less than a pixel off it is unscaled.
   const origin = () => {
     const box = frame.getBoundingClientRect()
+    const layout = frame.offsetWidth
+    const drawn = !layout
+      ? 0
+      : Math.abs(box.width - layout) < 1
+        ? 1
+        : box.width / layout
+    const factor = drawn > 0 ? drawn : scale() > 0 ? scale() : 1
     return {
-      left: box.left + frame.clientLeft,
-      top: box.top + frame.clientTop,
-      width: frame.clientWidth,
-      height: frame.clientHeight,
+      left: box.left + frame.clientLeft * factor,
+      top: box.top + frame.clientTop * factor,
+      width: frame.clientWidth * factor,
+      height: frame.clientHeight * factor,
+      scale: factor,
     }
   }
+  // The two directions every position goes through: document to studio
+  // window, and back.
   const outward = (box: DOMRect | SurfaceBox): SurfaceBox => {
     const start = origin()
     return {
-      left: box.left + start.left,
-      top: box.top + start.top,
-      width: box.width,
-      height: box.height,
+      left: start.left + box.left * start.scale,
+      top: start.top + box.top * start.scale,
+      width: box.width * start.scale,
+      height: box.height * start.scale,
+    }
+  }
+  const inward = (point: SurfacePoint): SurfacePoint => {
+    const start = origin()
+    return {
+      x: (point.x - start.left) / start.scale,
+      y: (point.y - start.top) / start.scale,
+    }
+  }
+  const toWindow = (point: SurfacePoint): SurfacePoint => {
+    const start = origin()
+    return {
+      x: start.left + point.x * start.scale,
+      y: start.top + point.y * start.scale,
     }
   }
 
@@ -302,11 +338,9 @@ export function createViewSurface(
     const current = view()
     const start = origin()
     if (!current || !inside(point, start)) return null
+    const at = inward(point)
     const subject = subjectOf(
-      current.document.elementFromPoint(
-        point.x - start.left,
-        point.y - start.top,
-      ),
+      current.document.elementFromPoint(at.x, at.y),
       current.document,
     )
     return subject ? targetOf(subject, point, current) : null
@@ -421,10 +455,8 @@ export function createViewSurface(
       const current = view()
       if (!current) return
       const { document, window } = current
-      const point = (event: MouseEvent) => {
-        const start = origin()
-        return { x: event.clientX + start.left, y: event.clientY + start.top }
-      }
+      const point = (event: MouseEvent) =>
+        toWindow({ x: event.clientX, y: event.clientY })
       // Nothing the person presses reaches the view: no button action, no
       // navigation, no menu opening on pointerdown. A press keeps focus where
       // it is; on plain text, with nothing focused, the press goes on so

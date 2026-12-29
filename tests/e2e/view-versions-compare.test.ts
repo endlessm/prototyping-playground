@@ -148,9 +148,10 @@ function sharedScenarios(
       .toBe('Compared version v03')
     expect(artifactOf(page.url())).toBe(CARD.v04)
 
-    // Stepping the open version keeps comparing; it never compares with
-    // itself.
-    await page.getByRole('button', { name: 'Older version' }).click()
+    // Stepping the open version from the strip keeps comparing; it never
+    // compares with itself.
+    await card(page, 'v04').getByRole('link').focus()
+    await page.keyboard.press('ArrowRight')
     await expect.poll(() => artifactOf(page.url()), WAIT).toBe(CARD.v03)
     await expect
       .poll(() => compared(page).getAttribute('aria-label'), WAIT)

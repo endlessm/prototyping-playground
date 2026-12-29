@@ -132,7 +132,8 @@ function scenarios(
     await page.goto(`${studio.url}prototypes/${TRACER}/artifacts/${HOME}`)
     await preview(page, 'Home')
     // Edge to edge beside the navigation, under the page's slim bar (the
-    // view's name and the tools' controls): no strip, no button.
+    // view's name, Viewport size and the tools' controls): no strip, no
+    // other button.
     const area = page
       .locator('[id$="-panel-prototype-artifact"] [data-slot="body"]')
       .first()
@@ -150,7 +151,11 @@ function scenarios(
     expect(await area.getByRole('link').count()).toBe(0)
     // The Comments tool's toolbar floats over the view; it is no strip.
     expect(
-      await area.locator('button:not([role="toolbar"] button)').count(),
+      await area
+        .locator(
+          'button:not([role="toolbar"] button):not([aria-label^="Viewport size"])',
+        )
+        .count(),
     ).toBe(0)
 
     const navigation = page.getByRole('navigation', { name: 'Tracer' })

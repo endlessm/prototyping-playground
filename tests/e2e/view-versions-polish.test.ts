@@ -179,13 +179,16 @@ describe('view versions: polish, on the dev server', () => {
 
     await open(page, CARD.v04)
     await expect.poll(() => inSight(page, 'v04'), WAIT).toBe(true)
-    const older = page.getByRole('button', { name: 'Older version' })
+    // Stepping with the arrow keys from the open card.
+    let from = 'v04'
     for (const [name, id] of [
       ['v03', CARD.v03],
       ['v02', CARD.v02],
       ['v01', CARD.v01],
     ] as const) {
-      await older.click()
+      await card(page, from).getByRole('link').focus()
+      await page.keyboard.press('ArrowRight')
+      from = name
       await expect.poll(() => artifactOf(page.url()), WAIT).toBe(id)
       await expect.poll(() => inSight(page, name), WAIT).toBe(true)
     }

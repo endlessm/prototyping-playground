@@ -33,7 +33,7 @@ The strip shows the count, then the **Next** card, then every version, newest fi
 
 - A rejected version folds to a narrow tab with its struck circle. **Unfold** it to see its picture, and **Fold** it again. The version you have open never folds.
 - The filter buttons, one per status with its icon and count, show one status at a time. Press the same button again to show every version.
-- **Newer version** and **Older version** at the top of the page step through the versions. On a card, the **Left** and **Right** arrow keys do the same.
+- On a card, the **Left** and **Right** arrow keys open the newer and older version. If the strip is hidden, show it first.
 - **Hide versions** at the top of the page hides the strip, for presenting the screen. **Show versions** brings it back. This browser remembers your choice.
 
 ## How do I pick or reject a version?
@@ -54,7 +54,7 @@ The **Next** card shows the version that comes next, the version it will be copi
 
 ## How do I compare two versions?
 
-Choose **Compare** on the open version's card. The page splits in two: the open version on the left and another one on the right, both working. The right side starts with the picked version, or the next newer one that isn't rejected. Its card in the strip has a dashed outline. While comparing, click a card in the strip to put that version on the right. Choose **Compare** again, or **Stop comparing**, to go back.
+Choose **Compare** on the open version's card. The page splits in two: the open version on the left and another one on the right, both working. The right side starts with the picked version, or the next newer one that isn't rejected. Its card in the strip has a dashed outline. While comparing, click a card in the strip to put that version on the right. With a **Viewport size** on, both versions show at that size, at the same scale, and dragging the edge of either changes both. Choose **Compare** again, or **Stop comparing**, to go back.
 
 To see every version side by side on one page, ask your agent for a review canvas of the view's versions.
 
