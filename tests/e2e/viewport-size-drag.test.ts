@@ -18,6 +18,17 @@ import type { Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { useBrowser } from './setup/browser'
 import {
+  artifactOf,
+  choice,
+  choose,
+  field,
+  fitButton,
+  label,
+  panel,
+  trigger,
+  viewportOf,
+} from './setup/viewport'
+import {
   startDevServer,
   startStaticSite,
   type RunningStudio,
@@ -67,34 +78,17 @@ const SHOTS = process.env.VP_SHOTS
 
 const address = (studio: RunningStudio, artifact: string, query = '') =>
   `${studio.url}prototypes/${PROTOTYPE}/artifacts/${artifact}${query}`
-const artifactOf = (url: string) =>
-  new URL(url).pathname.split('/artifacts/')[1]
-const viewportOf = (url: string) => new URL(url).searchParams.get('viewport')
 
-const trigger = (page: Page) =>
-  page.getByRole('button', { name: /^Viewport size/ })
-const panel = (page: Page) =>
-  page.getByRole('dialog', { name: 'Viewport size' })
-const choice = (page: Page, name: string) =>
-  panel(page).getByRole('button', { name: new RegExp(`^${name}\\b`) })
-const field = (page: Page, name: 'Width' | 'Height') =>
-  panel(page).getByRole('textbox', { name })
 const stage = (page: Page) => page.locator('[data-viewport-stage]').first()
 const handle = (page: Page, edge: string) =>
   page.locator(`[data-viewport-handle="${edge}"]`).first()
 // The page's own frame: the strip's pictures have no preview session.
 const viewFrame = (page: Page) =>
   page.locator('[data-preview-session] iframe[data-preview-frame]').first()
-const label = (page: Page) => trigger(page).innerText()
 const row = (page: Page, name: string) =>
   page
     .getByRole('navigation', { name: 'Card Explorations' })
     .getByRole('treeitem', { name, exact: true })
-
-async function choose(page: Page, name: string) {
-  await trigger(page).click()
-  await choice(page, name).click()
-}
 
 /** What the view's own document observes about its screen. */
 async function observed(page: Page) {
@@ -531,10 +525,7 @@ function sharedScenarios(
     const page = await newPage()
     await openNotes(page, studio())
     const fitChoice = choice(page, 'Fit to window')
-    // The × is the other button with that name, outside the panel.
-    const close = page
-      .getByRole('button', { name: 'Fit to window', exact: true })
-      .and(page.locator(':not([data-viewport-choice])'))
+    const close = fitButton(page)
     /** The address and the top bar stay on `want` once writes settle. */
     const settles = async (want: string | null) => {
       await expect.poll(() => viewportOf(page.url()), WAIT).toBe(want)
@@ -858,6 +849,57 @@ function sharedScenarios(
     await shot(page, 'panel')
   }, 240_000)
 
+  test('[VP-75] the keyboard alone reaches the button, a preset, Custom, both fields and Rotate', async () => {
+    const page = await newPage()
+    await openNotes(page, studio())
+    const focused = (locator: ReturnType<typeof trigger>) =>
+      expect
+        .poll(
+          () =>
+            locator.evaluate((element) => element === document.activeElement),
+          WAIT,
+        )
+        .toBe(true)
+    await page.locator('body').focus()
+    for (let presses = 0; presses < 60; presses++) {
+      const name = await page.evaluate(() =>
+        document.activeElement?.getAttribute('aria-label'),
+      )
+      if (name === 'Viewport size') break
+      await page.keyboard.press('Tab')
+    }
+    await focused(trigger(page))
+    await page.keyboard.press('Enter')
+    await expect.poll(() => panel(page).isVisible(), WAIT).toBe(true)
+    await focused(choice(page, 'Fit to window'))
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await focused(choice(page, 'Phone'))
+    await page.keyboard.press('Enter')
+    await sees(page, 390, 844)
+    await expect.poll(() => panel(page).isVisible(), WAIT).toBe(false)
+
+    await focused(trigger(page))
+    await page.keyboard.press('Enter')
+    await focused(choice(page, 'Phone'))
+    await page.keyboard.press('End')
+    await focused(choice(page, 'Custom'))
+    await page.keyboard.press('Enter')
+    await focused(field(page, 'Width'))
+    await page.keyboard.type('500')
+    await page.keyboard.press('Tab')
+    await focused(field(page, 'Height'))
+    await sees(page, 500, 844)
+    await page.keyboard.press('Control+A')
+    await page.keyboard.type('700')
+    await page.keyboard.press('Tab')
+    await focused(panel(page).getByRole('button', { name: 'Rotate' }))
+    await sees(page, 500, 700)
+    await page.keyboard.press('Enter')
+    await sees(page, 700, 500)
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('700x500')
+  }, 240_000)
+
   test('[VP-30] Enter on an edge or the × returns to Fit to window and leaves focus on the Viewport size button', async () => {
     const page = await newPage()
     await openNotes(page, studio(), '?viewport=390x844')
@@ -878,9 +920,7 @@ function sharedScenarios(
       await page.keyboard.press('Escape')
       await expect.poll(() => viewportOf(page.url()), WAIT).toBe('390x844')
     }
-    const close = page
-      .getByRole('button', { name: 'Fit to window', exact: true })
-      .and(page.locator(':not([data-viewport-choice])'))
+    const close = fitButton(page)
     await close.focus()
     await page.keyboard.press('Enter')
     await expect.poll(() => viewportOf(page.url()), WAIT).toBeNull()

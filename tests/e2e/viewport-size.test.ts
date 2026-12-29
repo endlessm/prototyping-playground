@@ -19,6 +19,14 @@ import type { Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { useBrowser } from './setup/browser'
 import {
+  artifactOf,
+  choose,
+  fitButton as fit,
+  label,
+  trigger,
+  viewportOf,
+} from './setup/viewport'
+import {
   startDevServer,
   startStaticSite,
   type RunningStudio,
@@ -103,6 +111,22 @@ writeFileSync(
     2,
   )}\n`,
 )
+writeFileSync(
+  path.join(folder, 'Links.vue'),
+  `<!-- @studio-id vvnk000000000001 -->
+<script setup lang="ts">
+import { PrototypeLink } from '#studio/prototype'
+</script>
+
+<template>
+  <main>
+    <h1>Links</h1>
+    <PrototypeLink to="/prototypes/vv00000000000002/artifacts/vvaw000000000001">Go away</PrototypeLink>
+    <PrototypeLink to="/prototypes/vv00000000000001/artifacts/vv0n000000000001?viewport=820x1180">Notes at tablet</PrototypeLink>
+  </main>
+</template>
+`,
+)
 const meta = JSON.parse(readFileSync(path.join(folder, 'meta.json'), 'utf8'))
 writeFileSync(
   path.join(folder, 'meta.json'),
@@ -117,6 +141,7 @@ writeFileSync(
         'Flow.mmd',
         'Broken.vue',
         'Board.excalidraw',
+        'Links.vue',
       ],
     },
     null,
@@ -149,6 +174,34 @@ writeFileSync(
 </template>
 `,
 )
+// A prototype whose system was deleted: it waits for a rebuild.
+mkdirSync(path.join(content, 'ada/waiting'))
+writeFileSync(
+  path.join(content, 'ada/waiting/meta.json'),
+  JSON.stringify(
+    {
+      formatVersion: 1,
+      title: 'Waiting',
+      created: '2026-12-10',
+      studioId: 'vv00000000000003',
+      ownerContributorId: 'ada0000000000001',
+      systemId: 'gn5y5tem00000001',
+      systemMissing: { systemId: 'gn5y5tem00000001', label: 'Gone' },
+    },
+    null,
+    2,
+  ),
+)
+writeFileSync(
+  path.join(content, 'ada/waiting/Wait.vue'),
+  `<!-- @studio-id vvwt000000000001 -->
+<template>
+  <main>
+    <h1>Wait</h1>
+  </main>
+</template>
+`,
+)
 afterAll(() => {
   rmSync(content, { recursive: true, force: true })
 })
@@ -174,6 +227,9 @@ const FLOW = 'vvdg000000000001'
 const AWAY = 'vvaw000000000001'
 const BROKEN = 'vvbr000000000001'
 const CANVAS = 'vvcv000000000001'
+const LINKS = 'vvnk000000000001'
+const WAITING = 'vv00000000000003'
+const WAIT_VIEW = 'vvwt000000000001'
 const WAIT = { timeout: 60_000 }
 const LIVE = { timeout: 120_000 }
 const PRESETS = [
@@ -192,20 +248,9 @@ const address = (
   query = '',
   prototype = PROTOTYPE,
 ) => `${studio.url}prototypes/${prototype}/artifacts/${artifact}${query}`
-const artifactOf = (url: string) =>
-  new URL(url).pathname.split('/artifacts/')[1]
-const viewportOf = (url: string) => new URL(url).searchParams.get('viewport')
 const opens = (page: Page, id: string) =>
   expect.poll(() => artifactOf(page.url()), WAIT).toBe(id)
 
-const trigger = (page: Page) =>
-  page.getByRole('button', { name: /^Viewport size/ })
-// The × beside the size, not the panel's choice of the same name, which
-// can still be fading out.
-const fit = (page: Page) =>
-  page
-    .getByRole('button', { name: 'Fit to window', exact: true })
-    .and(page.locator(':not([data-viewport-choice])'))
 const tree = (page: Page) =>
   page.getByRole('navigation', { name: 'Card Explorations' })
 const row = (page: Page, name: string) =>
@@ -215,16 +260,6 @@ const stage = (page: Page) => page.locator('[data-viewport-stage]').first()
 // The page's own frame: the strip's pictures have no preview session.
 const viewFrame = (page: Page) =>
   page.locator('[data-preview-session] iframe[data-preview-frame]').first()
-
-const panel = (page: Page) =>
-  page.getByRole('dialog', { name: 'Viewport size' })
-
-async function choose(page: Page, name: string) {
-  await trigger(page).click()
-  await panel(page)
-    .getByRole('button', { name: new RegExp(`^${name}\\b`) })
-    .click()
-}
 
 /** What the view's own document observes about its screen. */
 async function observed(page: Page) {
@@ -257,7 +292,6 @@ const sees = (page: Page, width: number, height: number) =>
     .toEqual([width, height, height])
 const heading = (page: Page, text: string) =>
   expect.poll(async () => (await observed(page))?.heading, LIVE).toBe(text)
-const label = (page: Page) => trigger(page).innerText()
 
 function sharedScenarios(
   studio: () => RunningStudio,
@@ -567,6 +601,64 @@ function sharedScenarios(
     expect(await viewFrame(page).isVisible()).toBe(false)
     expect(viewportOf(page.url())).toBe('390x844')
   }, 240_000)
+
+  test('[VP-71] moving client-side to another prototype, to an address with its own size, and through a diagram', async () => {
+    const page = await newPage()
+    await page.goto(address(studio(), LINKS, '?viewport=390x844'))
+    await heading(page, 'Links')
+    await sees(page, 390, 844)
+    // Another prototype is another page: it opens at Fit to window.
+    await viewFrame(page)
+      .contentFrame()
+      .getByRole('link', { name: 'Go away' })
+      .click()
+    await heading(page, 'Away')
+    expect(new URL(page.url()).pathname).toContain(ELSEWHERE)
+    await page.waitForTimeout(500)
+    expect(viewportOf(page.url())).toBeNull()
+    expect(await label(page)).toBe('')
+    const space = (await stage(page).boundingBox())!
+    await expect
+      .poll(async () => (await observed(page))?.width, WAIT)
+      .toBe(Math.round(space.width))
+
+    // An address with a size of its own wins over the one carried.
+    await page.goBack()
+    await heading(page, 'Links')
+    await sees(page, 390, 844)
+    await viewFrame(page)
+      .contentFrame()
+      .getByRole('link', { name: 'Notes at tablet' })
+      .click()
+    await opens(page, NOTES)
+    await sees(page, 820, 1180)
+    expect(viewportOf(page.url())).toBe('820x1180')
+
+    // A diagram passes the size on to the next view.
+    await row(page, 'Flow').click()
+    await opens(page, FLOW)
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('820x1180')
+    await row(page, 'Notes').click()
+    await opens(page, NOTES)
+    await sees(page, 820, 1180)
+    expect(viewportOf(page.url())).toBe('820x1180')
+  }, 300_000)
+
+  test('[VP-72] the file tree’s Copy link leaves the size out', async () => {
+    const page = await newPage()
+    await page
+      .context()
+      .grantPermissions(['clipboard-read', 'clipboard-write'], {
+        origin: new URL(studio().url).origin,
+      })
+    await page.goto(address(studio(), NOTES, '?viewport=390x844'))
+    await sees(page, 390, 844)
+    await row(page, 'Notes').click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Copy link' }).click()
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()), WAIT)
+      .toBe(address(studio(), NOTES))
+  }, 240_000)
 }
 
 describe('viewport size: presets, on the dev server', () => {
@@ -591,6 +683,17 @@ describe('viewport size: presets, on the dev server', () => {
     await page.keyboard.press("Control+'")
     await expect.poll(() => trigger(page).count(), WAIT).toBe(1)
     await sees(page, 390, 844)
+  }, 240_000)
+
+  test('[VP-73] a prototype waiting for a rebuild has no Viewport size', async () => {
+    const page = await newPage()
+    await page.goto(address(studio, WAIT_VIEW, '?viewport=390x844', WAITING))
+    await expect
+      .poll(() => page.getByText('The Gone system was deleted.').count(), LIVE)
+      .toBeGreaterThan(0)
+    expect(await trigger(page).count()).toBe(0)
+    expect(await fit(page).count()).toBe(0)
+    expect(await page.locator('[data-viewport-handle]').count()).toBe(0)
   }, 240_000)
 })
 

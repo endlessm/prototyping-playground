@@ -10,24 +10,18 @@ import {
   type ViewportSize,
 } from '../../utils/viewportSize'
 
-// The stage a view's frame stands on. At Fit to window (no `size`) the frame
-// fills it. With a size, the frame gets that width and height as its own,
-// so the document's breakpoints and `vh` answer to it, centred across on a
-// grey ground and shrunk to fit the stage's own space, never enlarged. Its
-// elements are the same either way, so the frame inside is never moved or
-// recreated, which would reload its document. It measures only itself, so
-// several can stand side by side. With a size and the page's `viewport`,
-// the frame's sides, bottom and bottom corners drag: the size shows live
-// while dragging and reaches the address on release.
+// With a size, the frame gets that width and height as its own, so the
+// document's breakpoints and `vh` answer to it, and is shrunk to fit, never
+// enlarged. Its elements are the same at Fit to window, so the frame inside
+// is never moved or recreated, which would reload its document. It measures
+// only itself, so several can stand side by side.
 const props = defineProps<{
   size: ViewportSize | null
   viewport?: ViewportSizeOwner | null
   /** The version this frame shows while comparing, to name its edges. */
   name?: string
 }>()
-/** How much the frame is shrunk now: 1 when it isn't, or at Fit to window. */
 const scale = defineModel<number>('scale', { default: 1 })
-/** The space inside the margins, or null before it is measured. */
 const room = defineModel<ViewportSize | null>('room', { default: null })
 const { t } = useI18n()
 
@@ -120,7 +114,6 @@ const rounded = ({ width, height }: ViewportSize) => ({
   height: Math.round(height),
 })
 
-// The handle being dragged, and how to end that drag.
 const dragging = ref<ViewportEdge | null>(null)
 let end: ((keep: boolean) => void) | null = null
 
@@ -227,7 +220,6 @@ function start(edge: ViewportEdge, event: PointerEvent) {
   handle.addEventListener('pointercancel', cancel)
   handle.addEventListener('lostpointercapture', cancel)
   window.addEventListener('keydown', key, true)
-  // While dragging, the cursor stays and text isn't selected anywhere.
   style.cursor = CURSORS[edge]
   style.userSelect = 'none'
 }

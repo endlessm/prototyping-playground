@@ -20,6 +20,7 @@ import path from 'node:path'
 import type { Page } from 'playwright'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { useBrowser } from './setup/browser'
+import { choose as chooseSize } from './setup/viewport'
 import {
   startDevServer,
   startStaticSite,
@@ -66,8 +67,6 @@ const address = (
   prototype = REVIEW,
 ) => `${studio.url}prototypes/${prototype}/artifacts/${artifact}${query}`
 
-const trigger = (page: Page) =>
-  page.getByRole('button', { name: /^Viewport size/ })
 const stage = (page: Page) => page.locator('[data-viewport-stage]').first()
 // The page's own frame for that artifact, never a strip card's picture or
 // Compare's other version.
@@ -90,18 +89,7 @@ const pin = (page: Page, number: number) =>
 const hoverLabel = (page: Page) => page.locator('[data-comment-hover-label]')
 
 async function choose(page: Page, size: Size) {
-  await trigger(page).click()
-  const name = new RegExp(`^${size.name}\\b`)
-  // The presets' menu, or the panel that replaces it with ticket 02.
-  await page
-    .getByRole('menuitemcheckbox', { name })
-    .or(
-      page
-        .getByRole('dialog', { name: 'Viewport size' })
-        .getByRole('button', { name }),
-    )
-    .first()
-    .click()
+  await chooseSize(page, size.name)
   await page.keyboard.press('Escape')
   await sized(page, size)
 }
@@ -605,6 +593,29 @@ describe('viewport size: comments, on the dev server', () => {
         WAIT,
       )
       .toBeLessThan(3)
+  }, 300_000)
+
+  test('[VP-76] a comment’s Copy link leaves the size out', async () => {
+    seed(INVITE, 'Link without a size.', 1)
+    const id = '5eed000000000001'
+    const page = await newPage()
+    await page
+      .context()
+      .grantPermissions(['clipboard-read', 'clipboard-write'], {
+        origin: new URL(studio.url).origin,
+      })
+    await page.setViewportSize({ width: 1600, height: 1100 })
+    await open(page, studio, `?viewport=${PHONE.width}x${PHONE.height}`)
+    await sized(page, PHONE)
+    await pin(page, 1).click()
+    await page
+      .getByRole('dialog', { name: 'Comment 1' })
+      .getByRole('button', { name: 'More' })
+      .click()
+    await page.getByRole('menuitem', { name: 'Copy link' }).click()
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()), WAIT)
+      .toBe(`${address(studio)}?comment=${id}`)
   }, 300_000)
 })
 

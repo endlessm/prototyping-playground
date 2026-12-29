@@ -11,13 +11,8 @@ import {
   type ViewportSize,
 } from '../utils/viewportSize'
 
-// Viewport size, in a view's top bar: at Fit to window an icon, with a size
-// the size itself, its percentage when the view is shrunk, and an × back to
-// Fit to window. It opens a panel rather than a menu, because a menu takes
-// typed letters and arrow keys for itself and holds only items: the panel
-// has the choices (Fit to window, the presets, Custom), the current one
-// marked, then a width and a height field and Rotate. A turned preset still
-// counts as that preset.
+// A panel rather than a menu: a menu takes typed letters and arrow keys for
+// itself and holds only items, and the panel needs fields.
 const props = defineProps<{ viewport: ViewportSizeOwner }>()
 const { t } = useI18n()
 const open = ref(false)
@@ -60,7 +55,6 @@ const current = computed(() => {
   if (!size) return FIT
   return matchPreset(size)?.id ?? CUSTOM
 })
-// Three groups: Fit to window, the presets, Custom.
 const choices = computed(() => [
   { id: FIT, label: t('viewport.fit'), description: '', starts: false },
   ...VIEWPORT_PRESETS.map((preset, index) => ({

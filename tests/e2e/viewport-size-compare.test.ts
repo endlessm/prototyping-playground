@@ -9,6 +9,7 @@ import path from 'node:path'
 import type { Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { useBrowser } from './setup/browser'
+import { artifactOf, choose, label, viewportOf } from './setup/viewport'
 import {
   startDevServer,
   startStaticSite,
@@ -48,15 +49,6 @@ type Size = typeof PHONE
 
 const address = (studio: RunningStudio, artifact: string, query = '') =>
   `${studio.url}prototypes/${PROTOTYPE}/artifacts/${artifact}${query}`
-const artifactOf = (url: string) =>
-  new URL(url).pathname.split('/artifacts/')[1]
-const viewportOf = (url: string) => new URL(url).searchParams.get('viewport')
-
-const trigger = (page: Page) =>
-  page.getByRole('button', { name: /^Viewport size/ })
-const panel = (page: Page) =>
-  page.getByRole('dialog', { name: 'Viewport size' })
-const label = (page: Page) => trigger(page).innerText()
 const strip = (page: Page) => page.getByRole('region', { name: /^Versions/ })
 const compareButton = (page: Page) =>
   strip(page).getByRole('button', { name: 'Compare', exact: true })
@@ -71,13 +63,6 @@ const stageOf = (page: Page, artifact: string) =>
   preview(page, artifact).locator('[data-viewport-stage]')
 const handleOf = (page: Page, artifact: string, edge: string) =>
   preview(page, artifact).locator(`[data-viewport-handle="${edge}"]`)
-
-async function choose(page: Page, name: string) {
-  await trigger(page).click()
-  await panel(page)
-    .getByRole('button', { name: new RegExp(`^${name}\\b`) })
-    .click()
-}
 
 /** What a frame's own document observes about its screen. */
 const observed = (page: Page, artifact: string) =>
