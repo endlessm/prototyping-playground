@@ -1,0 +1,12 @@
+{
+  "order": [
+    "xw421zdmq6wyq2jz",
+    "d43ky6j177ebfm2m"
+  ],
+  "direction": {
+    "xw421zdmq6wyq2jz": "When the sidebar is collapsed, keep the collapse icon peeking out from behind the card, beside the logo, so people see where to click to expand it. It comes out with a bounce."
+  },
+  "status": {
+    "d43ky6j177ebfm2m": "picked"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "yr909v3p0vxjjd0w",
+  "artifact": "d43ky6j177ebfm2m",
+  "artifactTitle": "Sidebar · v02",
+  "anchor": {
+    "kind": "element",
+    "label": "Element \"Sign upLog in\"",
+    "at": {
+      "x": 0.4554,
+      "y": 0.4464
+    },
+    "selector": "div.flex.overflow-hidden:nth-of-type(3)",
+    "tag": "div",
+    "path": ".pls > .peer > .fixed > .flex > .flex",
+    "text": "Sign upLog in",
+    "box": {
+      "left": 24,
+      "top": 632,
+      "width": 224,
+      "height": 112,
+      "viewport": 1227
+    }
+  },
+  "status": "resolved",
+  "resolvedBy": {
+    "contributor": "ma1xykkc2j3d2x24"
+  },
+  "resolvedAt": "2026-12-28T23:39:16.643Z",
+  "messages": [
+    {
+      "id": "ttbx95nzrv5ty5zy",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24"
+      },
+      "body": "Troca a ordem dos botões. Login em cima.",
+      "createdAt": "2026-12-28T23:37:24.161Z"
+    },
+    {
+      "id": "x7gqswfhy1hd6h9r",
+      "author": {
+        "contributor": "ma1xykkc2j3d2x24",
+        "agent": true
+      },
+      "body": "Done in _shell/PlayfulSidebar.vue: Log in now sits above Sign up, with the sidebar open and collapsed. Soft Curves v07 shows the same order, since it follows this version.",
+      "createdAt": "2026-12-28T23:38:54.248Z"
+    }
+  ]
+}
