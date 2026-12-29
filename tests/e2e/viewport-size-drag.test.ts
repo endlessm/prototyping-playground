@@ -520,6 +520,7 @@ function sharedScenarios(
         document.body.style.cursor,
       ]),
     ).toEqual(['', ''])
+    expect(viewportOf(page.url())).not.toBe('490x844')
     await page.goForward()
     await sees(page, 390, 844)
     await showsSize(page, 390, 844)
@@ -809,6 +810,52 @@ function sharedScenarios(
     })
     expect(ratio).toBeGreaterThanOrEqual(3)
     await shot(page, 'grip-rest')
+  }, 240_000)
+
+  test('[VP-70] in the panel, arrows move the one tab stop, the choices repeat no name, and the fields take px', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    await trigger(page).click()
+    await choice(page, 'Phone').focus()
+    await page.keyboard.press('ArrowUp')
+    await expect
+      .poll(() =>
+        choice(page, 'Small phone').evaluate(
+          (element) => element === document.activeElement,
+        ),
+      )
+      .toBe(true)
+    await page.keyboard.press('Tab')
+    await expect
+      .poll(() =>
+        field(page, 'Width').evaluate(
+          (element) => element === document.activeElement,
+        ),
+      )
+      .toBe(true)
+    // Only the panel itself is named Viewport size.
+    expect(
+      await panel(page).getByRole('group', { name: 'Viewport size' }).count(),
+    ).toBe(0)
+    expect(await panel(page).getByText('px', { exact: true }).count()).toBe(2)
+
+    await field(page, 'Width').fill('400px')
+    await field(page, 'Width').press('Enter')
+    await sees(page, 400, 844)
+    await field(page, 'Height').fill('700 PX')
+    await field(page, 'Height').press('Enter')
+    await sees(page, 400, 700)
+    expect(await field(page, 'Width').inputValue()).toBe('400')
+
+    // At Fit to window the fields are empty, with no size suggested.
+    await choice(page, 'Fit to window').click()
+    await trigger(page).click()
+    for (const name of ['Width', 'Height'] as const) {
+      expect(await field(page, name).inputValue()).toBe('')
+      expect(await field(page, name).getAttribute('placeholder')).toBeNull()
+    }
+    await shot(page, 'panel')
   }, 240_000)
 
   test('[VP-30] Enter on an edge or the × returns to Fit to window and leaves focus on the Viewport size button', async () => {

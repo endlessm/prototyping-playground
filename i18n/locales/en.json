@@ -263,6 +263,7 @@
     "heightOf": "Viewport height of {name}",
     "resizeHint": "Drag or use the arrow keys to resize. Double-click or press Enter to fit to window.",
     "pixels": "{value} pixels",
+    "unit": "px",
     "sizes": {
       "smallPhone": "Small phone",
       "phone": "Phone",

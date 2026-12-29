@@ -100,8 +100,14 @@ async function choose(id: string) {
   props.viewport.set(preset ? preset.size : null)
 }
 
-// Up and down arrows walk the choices; Tab leaves them for the fields.
+// Up and down arrows walk the choices; Tab leaves them for the fields. The
+// group's one tab stop is the choice the arrows reached, else the current.
 const list = useTemplateRef('list')
+const reached = ref<string | null>(null)
+const tabStop = computed(() => reached.value ?? current.value)
+watch(open, () => {
+  reached.value = null
+})
 function walk(event: KeyboardEvent) {
   const buttons = [
     ...(list.value?.querySelectorAll<HTMLElement>('[data-viewport-choice]') ??
@@ -116,7 +122,9 @@ function walk(event: KeyboardEvent) {
   }[event.key]
   if (next === undefined || at < 0) return
   event.preventDefault()
-  buttons[(next + buttons.length) % buttons.length]?.focus()
+  const target = buttons[(next + buttons.length) % buttons.length]
+  reached.value = target?.dataset.viewportChoice ?? null
+  target?.focus()
 }
 
 // The fields hold what is typed until it applies: on Enter, on leaving the
@@ -201,23 +209,17 @@ function fit() {
       </UTooltip>
       <template #content>
         <div class="w-64 p-1">
-          <div
-            ref="list"
-            role="group"
-            :aria-label="t('viewport.label')"
-            class="flex flex-col"
-            @keydown="walk"
-          >
+          <div ref="list" class="flex flex-col" @keydown="walk">
             <template v-for="choice in choices" :key="choice.id">
               <USeparator v-if="choice.starts" decorative class="my-1" />
               <UButton
-                data-viewport-choice
+                :data-viewport-choice="choice.id"
                 color="neutral"
                 variant="ghost"
                 size="sm"
                 block
                 class="justify-start"
-                :tabindex="choice.id === current ? 0 : -1"
+                :tabindex="choice.id === tabStop ? 0 : -1"
                 :aria-pressed="choice.id === current"
                 @click="choose(choice.id)"
               >
@@ -245,12 +247,17 @@ function fit() {
                 v-model="drafts.width"
                 inputmode="numeric"
                 autocomplete="off"
-                :placeholder="String(roomSize.width)"
                 class="tabular-nums"
                 @update:model-value="typed.width = true"
                 @keydown.enter.prevent="apply('width')"
                 @blur="apply('width')"
-              />
+              >
+                <template #trailing>
+                  <span class="text-xs text-dimmed">{{
+                    t('viewport.unit')
+                  }}</span>
+                </template>
+              </UInput>
             </UFormField>
             <UFormField
               :label="t('viewport.heightField')"
@@ -261,12 +268,17 @@ function fit() {
                 v-model="drafts.height"
                 inputmode="numeric"
                 autocomplete="off"
-                :placeholder="String(roomSize.height)"
                 class="tabular-nums"
                 @update:model-value="typed.height = true"
                 @keydown.enter.prevent="apply('height')"
                 @blur="apply('height')"
-              />
+              >
+                <template #trailing>
+                  <span class="text-xs text-dimmed">{{
+                    t('viewport.unit')
+                  }}</span>
+                </template>
+              </UInput>
             </UFormField>
             <UTooltip :text="t('viewport.rotate')">
               <UButton

@@ -81,11 +81,12 @@ export const clampViewportSide = (side: number) =>
 
 /**
  * A side the person typed, held to the limits, or null when it is empty or
- * not a whole number, so the field returns to the current size.
+ * not a whole number (a trailing "px" is allowed), so the field returns to
+ * the current size.
  */
 export function readViewportSide(text: string) {
-  const trimmed = text.trim()
-  return /^\d+$/.test(trimmed) ? clampViewportSide(Number(trimmed)) : null
+  const digits = /^(\d+)\s*(?:px)?$/i.exec(text.trim())?.[1]
+  return digits ? clampViewportSide(Number(digits)) : null
 }
 
 /** The handles a sized view can be dragged by. */

@@ -132,6 +132,14 @@ describe('[VP-20] typed sides', () => {
     expect(readViewportSide('99999999999999999999')).toBe(3840)
   })
 
+  test('[VP-69] a trailing px, in either case, is read too', () => {
+    expect(readViewportSide('400px')).toBe(400)
+    expect(readViewportSide('400 PX')).toBe(400)
+    expect(readViewportSide(' 820Px ')).toBe(820)
+    for (const text of ['px', '400 px px', 'px400', '400pt'])
+      expect(readViewportSide(text), text).toBeNull()
+  })
+
   test('an empty or unreadable value gives nothing, so the field returns to the current size', () => {
     for (const text of [
       '',
