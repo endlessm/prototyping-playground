@@ -1,0 +1,22 @@
+{
+  "order": [
+    "2cdr86dr7e6x2vpd",
+    "x2wrvm13bkcykcq2",
+    "wn96ykhs6xc0n3p4",
+    "tw6d254hkq2006gc",
+    "pf6vab4skx3m0ggh",
+    "mztkvvwytsgswr3a",
+    "8wb0da64rm38zyt3"
+  ],
+  "direction": {
+    "2cdr86dr7e6x2vpd": "Remove the profile card and rebuild everything under the hero with the design system: UCard, UBadge, UButton, UAvatar and semantic colours in place of the older app components.",
+    "x2wrvm13bkcykcq2": "The hero from the Studios Home Exploration (Hero v10) in place of the carousel, calmer: playful and elegant. No grid behind it, no opening with the changing logos, no top bar (the sidebar stays). The hero keeps one colour whatever is picked: white, grey and black with the brand orange; any other colour only supports.",
+    "wn96ykhs6xc0n3p4": "Soft Curves. Take away the line that crosses the hero and bring back some of the background it had before, without the grid or the lit squares: a very soft gradient in the brand orange, a little more striking than v03 and still elegant. Set the page in Allo.",
+    "tw6d254hkq2006gc": "The moving background of header.design's Quilt header in place of the orange folds: a field of small squares, diamonds and dots that swell in waves and grow near the pointer, without the coloured band at its foot. The coloured shapes take the platform's five domain colours: Game Design cyan, Art purple, Go to Market green, Engineering orange, Management & Production rose.",
+    "pf6vab4skx3m0ggh": "The sidebar as a floating card: 24px from the edges of the screen, with the radius and shadow of the page's cards, and the hero's background and the footer running under it. The page's official background is slate-50, so the neutrals go from stone to slate.",
+    "mztkvvwytsgswr3a": "The hero from Hero v02: small shapes wrapped around the words, at 48% opacity. The sidebar opens and closes as in Sidebar motion's 4 Playful, with the parameters Bernardo tuned."
+  },
+  "status": {
+    "8wb0da64rm38zyt3": "picked"
+  }
+}

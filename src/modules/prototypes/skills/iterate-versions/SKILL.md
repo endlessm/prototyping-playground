@@ -7,6 +7,14 @@ description: Make a view versioned, make its next version from a direction, writ
 
 Versions keep successive attempts at one screen side by side instead of overwriting the view or copying it loose. The [prototypes README](../../README.md), "Versions", is the contract; the Manual's Versions chapter is what the person reads. Writing directions and making versions is the agent's job: the person picks, rejects, compares and comments in the studio, and the page has no button for a new version.
 
+## Only when the person asks
+
+Make a new version only when the person asks for one. Any other change, however large, edits the version they are working on: the one they name or link, else the one the view opens. This holds for a plain view too: edit it, and don't make it versioned.
+
+When a change seems significant enough to keep the current version for comparison (another layout, another look, a part replaced), ask before editing whether they want a new version, and wait for the answer. Ask once per request, and don't ask about small corrections. A no means editing in place.
+
+A piece several versions share (a helper in `_parts/`) changes in all of them. When the change is for one version, keep the others as they are, with an optional prop for example, and when it reaches them, say so in your reply.
+
 ## What a versioned view is
 
 A folder named after the view, with one view file per version beside a `versions.json`:
@@ -41,7 +49,7 @@ Home/
 
 ## Make a view versioned
 
-4. When the person asks for a new version of a plain view, that request is their agreement to make it versioned; say in your reply that you did. For anything less explicit ("try another layout"), ask whether to keep the current one as a version first.
+4. When the person asks for a new version of a plain view, that request is their agreement to make it versioned; say in your reply that you did. For anything less explicit ("try another layout"), ask first, as in "Only when the person asks".
 5. Run `yarn studio versions src/prototypes/<contributor>/<folder>/<View>.vue make` to preview, then the same with `--yes`. The view becomes `<View>/v01.vue` and keeps its permanent ID, so its address, comments and named states stay, and links to it are repaired. The person can do the same with **Make versioned** in the view's menu in the file tree. Never move the file into a folder by hand.
 
 ## Make the next version
@@ -51,7 +59,7 @@ Home/
 8. **Make it.** The same with `--yes` writes `vNN.vue` with new permanent IDs for the view and each named state, moves `next` onto the copied version's direction and clears `next`. It prints the file and address. Pass its refusals on as they are (not yours, archived). Never copy a version file yourself: two files with one ID stop the build.
 9. **Apply the direction** to the new `vNN.vue` only. Leave every other version as it is: they are the record of what was tried. Then check the preview (see "Check it").
 
-To make several alternatives at once, make the versions one after another, writing each one's brief into `next` before its `next --yes`, and tell the person which version follows which direction.
+When the person asks for several alternatives at once, make the versions one after another, writing each one's brief into `next` before its `next --yes`, and tell the person which version follows which direction.
 
 ## Directions
 

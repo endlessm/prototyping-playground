@@ -18,7 +18,7 @@ The page the Site builder opens with, on every computer and on the published sit
 10. Closing CTA: v06
 11. Footer: v07
 
-Fonts: figtree-inter
+Fonts: allo
 
 ```json
 {
@@ -48,6 +48,6 @@ Fonts: figtree-inter
     "Closing CTA": 6,
     "Footer": 7
   },
-  "fonts": "figtree-inter"
+  "fonts": "allo"
 }
 ```

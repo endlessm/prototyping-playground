@@ -46,10 +46,16 @@ describe('[CL-108] yarn preview serves the built site locally', () => {
     expect(asset.headers.get('content-type')).toMatch(/javascript/)
   })
 
-  test('[CL-111] a deep link gets the 404 copy of the app, as a static host answers', async () => {
+  test('[CL-111] a deep link gets the app with a 200, so link previews read it', async () => {
     const response = await fetch(new URL('prototypes/some/view', url))
-    expect(response.status).toBe(404)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toMatch(/html/)
     expect(await response.text()).toBe('<p>app copy</p>')
+  })
+
+  test('[CL-112] a missing file answers 404', async () => {
+    for (const file of ['_nuxt/gone.js', '_preview/gone', 'brand/gone.svg'])
+      expect((await fetch(new URL(file, url))).status, file).toBe(404)
   })
 
   test('the base path without its slash redirects, and nothing outside it is served', async () => {

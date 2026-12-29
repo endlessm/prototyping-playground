@@ -95,6 +95,7 @@ describe('what each chapter answers', () => {
       'How do I start versions of a view?',
       'How do I read the Versions strip?',
       'How do I pick or reject a version?',
+      'When does my agent make a new version?',
       'How do I brief the next version?',
       'How do I compare two versions?',
       'Who can change versions?',
