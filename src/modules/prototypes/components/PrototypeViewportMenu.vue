@@ -44,8 +44,12 @@ const spoken = computed(() => {
   const size = props.viewport.shown.value
   if (!size) return t('viewport.label')
   return percent.value === null
-    ? t('viewport.named', size)
-    : t('viewport.namedScaled', { ...size, percent: percent.value })
+    ? t('viewport.named', { width: size.width, height: size.height })
+    : t('viewport.namedScaled', {
+        width: size.width,
+        height: size.height,
+        percent: percent.value,
+      })
 })
 
 const FIT = 'fit'
