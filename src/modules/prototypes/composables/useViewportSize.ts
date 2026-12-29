@@ -44,8 +44,8 @@ const SCALE: InjectionKey<ViewportReport | null> = Symbol('viewport-scale')
  * it. Every control reads that size, so nothing waits for the router:
  * Rotate turns a width typed a moment ago, a release keeps its size, and a
  * move to another artifact of the prototype, whatever caused it, carries
- * the latest size. Only an address that brings a size of its own when the
- * artifact changes replaces it.
+ * the latest size. Only an address that brings a size of its own replaces
+ * it.
  */
 export function provideViewportSize() {
   const route = useRoute()
@@ -62,18 +62,22 @@ export function provideViewportSize() {
   // another one is under way would cancel it, so it waits and lands on
   // wherever that one arrives.
   let moving: unknown = null
+  // The last write: the address it asked for and the size it put there.
+  let written: { address: string; given: unknown } | null = null
+  // Only the navigation under way ends the wait, not an older one failing
+  // late. A refused write isn't asked again, or it would repeat for ever:
+  // the next size, or the next navigation, brings the address up to date.
+  function settle(to: { fullPath: string }, failed: boolean) {
+    if (moving === to) moving = null
+    if (failed && to.fullPath === written?.address) return
+    void nextTick(follow)
+  }
   const stops = [
     router.beforeEach((to) => {
       moving = to
     }),
-    router.afterEach((to) => {
-      if (moving === to) moving = null
-      void nextTick(follow)
-    }),
-    router.onError(() => {
-      moving = null
-      void nextTick(follow)
-    }),
+    router.afterEach((to, _from, failure) => settle(to, !!failure)),
+    router.onError((_error, to) => settle(to, true)),
   ]
   let later: ReturnType<typeof setTimeout> | undefined
   onScopeDispose(() => {
@@ -90,9 +94,12 @@ export function provideViewportSize() {
     const query = { ...current.query }
     if (size) query.viewport = formatViewport(size)
     else delete query.viewport
-    router
-      .replace({ path: current.path, query, hash: current.hash })
-      .catch(() => {})
+    const target = { path: current.path, query, hash: current.hash }
+    written = {
+      address: router.resolve(target).fullPath,
+      given: query.viewport,
+    }
+    router.replace(target).catch(() => {})
   }
   // A click that also takes focus from a field asks for a size and starts a
   // navigation in the same moment, in either order: the write waits a task,
@@ -105,9 +112,11 @@ export function provideViewportSize() {
   watch(
     () => [route.params.artifactId, route.query.viewport] as const,
     ([artifact, given], [before, left]) => {
-      // A size of the destination's own, rather than one copied along from
-      // the address it left.
-      if (artifact !== before && given !== undefined && given !== left)
+      const own = artifact === before && given === written?.given
+      if (own) written = null
+      // A size the address brings, rather than one copied along from the
+      // address it left or written here.
+      else if (given !== undefined && given !== left)
         wanted.value = parseViewport(given)
       schedule()
     },

@@ -623,6 +623,104 @@ function sharedScenarios(
     await sees(page, 540, 844)
   }, 240_000)
 
+  test('[VP-77] a size whose write fails late never cancels a newer move, and the size goes along', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    await page.evaluate(() => {
+      const root = document.querySelector('#__nuxt') as unknown as {
+        __vue_app__: {
+          config: { globalProperties: { $router: import('vue-router').Router } }
+        }
+      }
+      const router = root.__vue_app__.config.globalProperties.$router
+      const pause = (time: number) =>
+        new Promise((resolve) => setTimeout(resolve, time))
+      let failed = false
+      router.beforeEach(async (to, from) => {
+        if (to.path !== from.path) return void (await pause(400))
+        if (failed) return
+        failed = true
+        await pause(150)
+        throw new Error('The write failed')
+      })
+    })
+    await choose(page, 'Tablet')
+    await page.waitForTimeout(50)
+    await row(page, 'Card').click()
+    await expect.poll(() => artifactOf(page.url()), WAIT).toMatch(/^vvc/)
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('820x1180')
+    await page.waitForTimeout(800)
+    expect(artifactOf(page.url())).toMatch(/^vvc/)
+    await sees(page, 820, 1180)
+  }, 240_000)
+
+  test('[VP-78] a refused write is not repeated, and the next size is written', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    await page.evaluate(() => {
+      const root = document.querySelector('#__nuxt') as unknown as {
+        __vue_app__: {
+          config: { globalProperties: { $router: import('vue-router').Router } }
+        }
+      }
+      const probe = window as unknown as { asked: number; allow: boolean }
+      probe.asked = 0
+      probe.allow = false
+      root.__vue_app__.config.globalProperties.$router.beforeEach(() => {
+        probe.asked += 1
+        // Stops a runaway loop, so a failure reads as a count.
+        return probe.allow || probe.asked > 20
+      })
+    })
+    await choose(page, 'Tablet')
+    await sees(page, 820, 1180)
+    await page.waitForTimeout(800)
+    expect(
+      await page.evaluate(() => (window as unknown as { asked: number }).asked),
+    ).toBe(1)
+    await page.evaluate(() => {
+      ;(window as unknown as { allow: boolean }).allow = true
+    })
+    await choose(page, 'Laptop')
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('1280x800')
+  }, 240_000)
+
+  test('[VP-79] an address that brings another size to the open view is followed', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=640x600')
+    await sees(page, 640, 600)
+    const go = (viewport: string) =>
+      page.evaluate(async (size) => {
+        const root = document.querySelector('#__nuxt') as unknown as {
+          __vue_app__: {
+            config: {
+              globalProperties: { $router: import('vue-router').Router }
+            }
+          }
+        }
+        const router = root.__vue_app__.config.globalProperties.$router
+        await router.push({
+          path: router.currentRoute.value.path,
+          query: { viewport: size },
+        })
+      }, viewport)
+    await go('820x1180')
+    await sees(page, 820, 1180)
+    await page.waitForTimeout(800)
+    expect(viewportOf(page.url())).toBe('820x1180')
+    // Also a size the control itself wrote earlier.
+    await choose(page, 'Laptop')
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('1280x800')
+    await go('640x600')
+    await sees(page, 640, 600)
+    await go('1280x800')
+    await sees(page, 1280, 800)
+    await page.waitForTimeout(800)
+    expect(viewportOf(page.url())).toBe('1280x800')
+  }, 240_000)
+
   test('[VP-62] releasing a drag never lays the view out at the old size again', async () => {
     const page = await newPage()
     await openNotes(page, studio(), '?viewport=390x844')
