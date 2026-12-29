@@ -78,7 +78,7 @@ const roomSize = computed<ViewportSize>(() => {
 const widthField = useTemplateRef('widthField')
 async function choose(id: string) {
   if (id === CUSTOM) {
-    if (!props.viewport.shown.value) await props.viewport.set(roomSize.value)
+    if (!props.viewport.shown.value) props.viewport.set(roomSize.value)
     await nextTick()
     const input = widthField.value?.inputRef
     input?.focus()
@@ -87,7 +87,7 @@ async function choose(id: string) {
   }
   open.value = false
   const preset = VIEWPORT_PRESETS.find((each) => each.id === id)
-  await props.viewport.set(preset ? preset.size : null)
+  props.viewport.set(preset ? preset.size : null)
 }
 
 // Up and down arrows walk the choices; Tab leaves them for the fields.
@@ -109,31 +109,55 @@ function walk(event: KeyboardEvent) {
   buttons[(next + buttons.length) % buttons.length]?.focus()
 }
 
-// The fields hold what is typed until it applies: on Enter or on leaving
-// the field. Whatever can't be read returns to the current size.
+// The fields hold what is typed until it applies: on Enter, on leaving the
+// field, or when the panel closes by any way but Escape, which throws it
+// away. Whatever can't be read returns to the current size.
 const drafts = reactive({ width: '', height: '' })
-function reset() {
+const typed = reactive({ width: false, height: false })
+const sideText = (side: keyof ViewportSize) => {
   const size = props.viewport.shown.value
-  drafts.width = size ? String(size.width) : ''
-  drafts.height = size ? String(size.height) : ''
+  return size ? String(size[side]) : ''
+}
+function reset() {
+  drafts.width = sideText('width')
+  drafts.height = sideText('height')
+  typed.width = typed.height = false
 }
 watch(() => props.viewport.shown.value, reset, { immediate: true })
-watch(open, reset)
+// Seen before the panel's own Escape handling closes it.
+let escaped = false
+useEventListener(
+  window,
+  'keydown',
+  (event: KeyboardEvent) => {
+    if (open.value && event.key === 'Escape') escaped = true
+  },
+  { capture: true },
+)
+watch(open, (now) => {
+  if (now) {
+    escaped = false
+    reset()
+  } else if (escaped) reset()
+  else for (const side of ['width', 'height'] as const) apply(side)
+})
 
-async function apply(side: keyof ViewportSize) {
+function apply(side: keyof ViewportSize) {
+  if (!typed[side]) return
+  typed[side] = false
   const value = readViewportSide(drafts[side])
   const base = props.viewport.shown.value ?? roomSize.value
   if (value === null) {
-    reset()
+    drafts[side] = sideText(side)
     return
   }
   drafts[side] = String(value)
-  await props.viewport.set({ ...base, [side]: value })
+  props.viewport.set({ ...base, [side]: value })
 }
 
 function rotate() {
   const size = props.viewport.shown.value
-  if (size) void props.viewport.set(rotateViewport(size))
+  if (size) props.viewport.set(rotateViewport(size))
 }
 
 // The button is where focus returns when the size's own controls go away
@@ -146,7 +170,7 @@ watchEffect(() => {
 onBeforeUnmount(() => props.viewport.setButton(null))
 function fit() {
   props.viewport.button.value?.focus()
-  void props.viewport.set(null)
+  props.viewport.set(null)
 }
 </script>
 
@@ -215,6 +239,7 @@ function fit() {
                 autocomplete="off"
                 :placeholder="String(roomSize.width)"
                 class="tabular-nums"
+                @update:model-value="typed.width = true"
                 @keydown.enter.prevent="apply('width')"
                 @blur="apply('width')"
               />
@@ -230,6 +255,7 @@ function fit() {
                 autocomplete="off"
                 :placeholder="String(roomSize.height)"
                 class="tabular-nums"
+                @update:model-value="typed.height = true"
                 @keydown.enter.prevent="apply('height')"
                 @blur="apply('height')"
               />

@@ -207,7 +207,7 @@ function start(edge: ViewportEdge, event: PointerEvent) {
     style.cursor = before.cursor
     style.userSelect = before.userSelect
     dragging.value = null
-    if (keep && moved) void viewport!.set(shown)
+    if (keep && moved) viewport!.set(shown)
     else viewport!.cancel()
   }
 
@@ -240,7 +240,7 @@ function fit() {
   if (!viewport) return
   if (space.value?.contains(document.activeElement))
     viewport.button.value?.focus()
-  void viewport.set(null)
+  viewport.set(null)
 }
 
 function key(edge: ViewportEdge, event: KeyboardEvent) {
@@ -269,7 +269,7 @@ function key(edge: ViewportEdge, event: KeyboardEvent) {
   if (next === undefined) return
   event.preventDefault()
   const held = Math.min(VIEWPORT_MAX, Math.max(VIEWPORT_MIN, next))
-  void viewport.set({ ...size, [side]: held })
+  viewport.set({ ...size, [side]: held })
 }
 
 const separators = {

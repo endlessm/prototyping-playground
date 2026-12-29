@@ -42,7 +42,7 @@ The size stays while you move between the prototype's views and versions, follow
 
 ## How do I check a size no preset has?
 
-Type it: **Viewport size** has a **Width** and a **Height** field, which apply when you press Enter or leave the field. Each side goes from 240 to 3840 pixels. **Custom** starts from the space you have, or keeps the size you're on, and puts you in the width field. **Rotate** swaps width and height, for landscape.
+Type it: **Viewport size** has a **Width** and a **Height** field, which apply when you press Enter or leave the field, also by clicking elsewhere. Escape closes the panel without applying what you typed. Each side goes from 240 to 3840 pixels. **Custom** starts from the space you have, or keeps the size you're on, and puts you in the width field. **Rotate** swaps width and height, for landscape.
 
 Or drag. With a size on, the view's sides, its bottom edge and its bottom corners have small handles just outside it. Both sides move together, so the view stays centred, and the size shows in the top bar while you drag, so you can note where the layout breaks. Hold the pointer past the edge of the space and the size keeps growing while the view shrinks to stay in sight. Press Escape to give up a drag. The right and bottom edges also take the arrow keys (Shift for bigger steps). A double-click on any handle, or Enter on a focused edge, goes back to Fit to window.
 

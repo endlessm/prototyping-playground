@@ -216,6 +216,53 @@ function sharedScenarios(
     await bothSee(page, width!, height!)
   }, 300_000)
 
+  test('[VP-65] releasing a drag in Compare never lays either frame out at the old size again', async () => {
+    const page = await newPage()
+    await openComparing(
+      page,
+      studio(),
+      `?viewport=${PHONE.width}x${PHONE.height}`,
+    )
+    await bothSee(page, PHONE.width, PHONE.height)
+    for (const artifact of [CARD.v04, CARD.v02])
+      await frameOf(page, artifact)
+        .contentFrame()
+        .locator('html')
+        .evaluate(() => {
+          const seen: number[] = []
+          ;(window as unknown as { widths: number[] }).widths = seen
+          new ResizeObserver(() => seen.push(innerWidth)).observe(
+            document.documentElement,
+          )
+        })
+    const right = await box(handleOf(page, CARD.v02, 'right'))
+    const grip = { x: right.x + right.width / 2, y: right.y + right.height / 2 }
+    await page.mouse.move(grip.x, grip.y)
+    await page.mouse.down()
+    await page.mouse.move(grip.x + 30, grip.y, { steps: 4 })
+    await expect
+      .poll(async () => (await observed(page, CARD.v02))?.[0], WAIT)
+      .toBeGreaterThan(PHONE.width + 40)
+    await page.waitForTimeout(300)
+    const held = (await observed(page, CARD.v02))![0]!
+    await page.mouse.up()
+    await expect
+      .poll(() => viewportOf(page.url()), WAIT)
+      .toBe(`${held}x${PHONE.height}`)
+    await page.waitForTimeout(500)
+    for (const artifact of [CARD.v04, CARD.v02]) {
+      const widths = await frameOf(page, artifact)
+        .contentFrame()
+        .locator('html')
+        .evaluate(() => (window as unknown as { widths: number[] }).widths)
+      const peak = widths.indexOf(held)
+      expect(peak, `${artifact}: ${widths.join(' ')}`).toBeGreaterThan(-1)
+      expect(widths.slice(peak), `${artifact}: ${widths.join(' ')}`).toEqual(
+        widths.slice(peak).map(() => held),
+      )
+    }
+  }, 300_000)
+
   test('[VP-52] turning Compare on or off, or choosing another version, keeps the size', async () => {
     const page = await newPage()
     await page.setViewportSize({ width: 1600, height: 1100 })

@@ -86,6 +86,10 @@ const handle = (page: Page, edge: string) =>
 const viewFrame = (page: Page) =>
   page.locator('[data-preview-session] iframe[data-preview-frame]').first()
 const label = (page: Page) => trigger(page).innerText()
+const row = (page: Page, name: string) =>
+  page
+    .getByRole('navigation', { name: 'Card Explorations' })
+    .getByRole('treeitem', { name, exact: true })
 
 async function choose(page: Page, name: string) {
   await trigger(page).click()
@@ -564,6 +568,137 @@ function sharedScenarios(
     })
     await settles(null)
     await expect.poll(() => label(page), WAIT).toBe('')
+  }, 240_000)
+
+  test('[VP-60] a width typed and left for another view opens that view at the typed width', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=600x844')
+    await sees(page, 600, 844)
+    await trigger(page).click()
+    await field(page, 'Width').fill('650')
+    // An ordinary click: the field leaves as the pointer goes down.
+    await row(page, 'Card').click()
+    await expect.poll(() => artifactOf(page.url()), WAIT).toMatch(/^vvc/)
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('650x844')
+    await sees(page, 650, 844)
+    await page.waitForTimeout(800)
+    expect(viewportOf(page.url())).toBe('650x844')
+    expect(artifactOf(page.url())).toMatch(/^vvc/)
+  }, 240_000)
+
+  test('[VP-61] a move to another artifact wins over a size still being written, in either order, and a cancelled move leaves the size where it was asked', async () => {
+    const page = await newPage()
+    /** Types `width`, then runs `steps` in one task: blur, click on a row. */
+    const race = async (width: string, steps: string[]) => {
+      await trigger(page).click()
+      await field(page, 'Width').fill(width)
+      await page.evaluate((order) => {
+        const rowLink = (name: string) =>
+          [
+            ...document.querySelectorAll<HTMLElement>('nav [role="treeitem"]'),
+          ].find((item) => item.textContent?.trim().startsWith(name))!
+        for (const step of order) {
+          if (step === 'blur') (document.activeElement as HTMLElement).blur()
+          else (rowLink(step).querySelector('a') ?? rowLink(step)).click()
+        }
+      }, steps)
+    }
+    const settles = async (artifact: RegExp | string, size: string) => {
+      await expect.poll(() => artifactOf(page.url()), WAIT).toMatch(artifact)
+      await expect.poll(() => viewportOf(page.url()), WAIT).toBe(size)
+      await page.waitForTimeout(800)
+      expect(artifactOf(page.url())).toMatch(artifact)
+      expect(viewportOf(page.url())).toBe(size)
+    }
+
+    await openNotes(page, studio(), '?viewport=600x844')
+    await sees(page, 600, 844)
+    await race('500', ['blur', 'Card'])
+    await settles(/^vvc/, '500x844')
+    await sees(page, 500, 844)
+
+    await row(page, 'Notes').click()
+    await settles(NOTES, '500x844')
+    await sees(page, 500, 844)
+    await race('520', ['Card', 'blur'])
+    await settles(/^vvc/, '520x844')
+    await sees(page, 520, 844)
+
+    // The move to Notes is cancelled by a click back on the open view.
+    const open = artifactOf(page.url())
+    await race('540', ['blur', 'Notes', 'Card'])
+    await settles(open!, '540x844')
+    await sees(page, 540, 844)
+  }, 240_000)
+
+  test('[VP-62] releasing a drag never lays the view out at the old size again', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    // Every width the view's own document lays out at, as it happens.
+    await viewFrame(page)
+      .contentFrame()
+      .locator('html')
+      .evaluate(() => {
+        const seen: number[] = []
+        ;(window as unknown as { widths: number[] }).widths = seen
+        new ResizeObserver(() => seen.push(innerWidth)).observe(
+          document.documentElement,
+        )
+      })
+    const right = await centreOf(page, 'right')
+    await page.mouse.move(right.x, right.y)
+    await page.mouse.down()
+    await page.mouse.move(right.x + 60, right.y, { steps: 6 })
+    await showsSize(page, 510, 844)
+    await page.mouse.up()
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('510x844')
+    await page.waitForTimeout(500)
+    const widths = await viewFrame(page)
+      .contentFrame()
+      .locator('html')
+      .evaluate(() => (window as unknown as { widths: number[] }).widths)
+    const peak = widths.indexOf(510)
+    expect(peak, widths.join(' ')).toBeGreaterThan(-1)
+    expect(widths.slice(peak), widths.join(' ')).toEqual(
+      widths.slice(peak).map(() => 510),
+    )
+  }, 240_000)
+
+  test('[VP-63] Rotate after a typed width, without Enter, turns the typed size', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=510x844')
+    await sees(page, 510, 844)
+    await trigger(page).click()
+    await field(page, 'Width').fill('600')
+    await panel(page).getByRole('button', { name: 'Rotate' }).click()
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('844x600')
+    await sees(page, 844, 600)
+    await page.waitForTimeout(800)
+    expect(viewportOf(page.url())).toBe('844x600')
+  }, 240_000)
+
+  test('[VP-64] a typed size applies when a click outside closes the panel, and Escape throws it away', async () => {
+    const page = await newPage()
+    await openNotes(page, studio(), '?viewport=390x844')
+    await sees(page, 390, 844)
+    await trigger(page).click()
+    await field(page, 'Width').fill('640')
+    // The grey ground beside the frame.
+    const ground = (await stage(page).boundingBox())!
+    await page.mouse.click(ground.x + 4, ground.y + 4)
+    await expect.poll(() => panel(page).isVisible(), WAIT).toBe(false)
+    await expect.poll(() => viewportOf(page.url()), WAIT).toBe('640x844')
+    await sees(page, 640, 844)
+
+    await trigger(page).click()
+    await field(page, 'Height').fill('700')
+    await page.keyboard.press('Escape')
+    await expect.poll(() => panel(page).isVisible(), WAIT).toBe(false)
+    await page.waitForTimeout(800)
+    expect(viewportOf(page.url())).toBe('640x844')
+    await trigger(page).click()
+    expect(await field(page, 'Height').inputValue()).toBe('844')
   }, 240_000)
 
   test('[VP-30] Enter on an edge or the × returns to Fit to window and leaves focus on the Viewport size button', async () => {
