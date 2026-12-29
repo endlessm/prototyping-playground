@@ -203,6 +203,7 @@ function start(edge: ViewportEdge, event: PointerEvent) {
     handle.removeEventListener('pointercancel', cancel)
     handle.removeEventListener('lostpointercapture', cancel)
     window.removeEventListener('keydown', key, true)
+    window.removeEventListener('popstate', cancel)
     if (handle.hasPointerCapture(event.pointerId))
       handle.releasePointerCapture(event.pointerId)
     style.cursor = before.cursor
@@ -220,6 +221,8 @@ function start(edge: ViewportEdge, event: PointerEvent) {
   handle.addEventListener('pointercancel', cancel)
   handle.addEventListener('lostpointercapture', cancel)
   window.addEventListener('keydown', key, true)
+  // Back or Forward mid-drag leaves the artifact before the router says so.
+  window.addEventListener('popstate', cancel)
   style.cursor = CURSORS[edge]
   style.userSelect = 'none'
 }
