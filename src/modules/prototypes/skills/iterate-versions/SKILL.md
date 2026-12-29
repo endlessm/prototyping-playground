@@ -75,7 +75,7 @@ When the person asks for several alternatives at once, make the versions one aft
 
 ## Compare and review
 
-13. To look at two versions side by side, point the person to **Compare** on the open version's card: it changes no files, and a card clicked in the strip goes to the right side.
+13. To look at two versions side by side, point the person to **Compare** on the open version's card: it changes no files, and a card clicked in the strip goes to the right side. With a **Viewport size** on, both sides show at that size, at the same scale.
 14. Make a Review canvas (every version side by side, each linked to its address) only when the person asks, with the [canvas skill](../../../canvas/skills/use-canvas/SKILL.md) and the version files (`<view>/v01.vue`, …).
 
 ## Check it
