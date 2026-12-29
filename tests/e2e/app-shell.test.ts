@@ -676,6 +676,7 @@ describe('the studio frame on the deployed site', () => {
     })
     expect(head.title).toBe(`${name}: ${tagline}`)
     expect(head.description).toContain('Endless team')
+    expect(head.description).toContain('Endless Studios’ own screens')
     expect(head.preview).toBe(head.description)
     expect(head.description).not.toMatch(/open source|Patrick/i)
     for (const url of [

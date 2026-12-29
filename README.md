@@ -33,7 +33,7 @@ yarn preview     # serve the static site locally
 yarn build:inspect
 ```
 
-Set `STUDIO_BASE_PATH` (for example `/studio/`) when building a site that is served under a sub-path, and `STUDIO_PUBLIC_URL` for its public address.
+Set `STUDIO_BASE_PATH` (for example `/studio/`) when building a site that is served under a sub-path, and `STUDIO_PUBLIC_URL` for its public address, which link previews need to show their image.
 
 ## License
 

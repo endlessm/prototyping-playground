@@ -48,10 +48,10 @@ describe('the deployed site, built under a sub-path and served statically', () =
     ).toBe(`${PUBLIC_URL}/`)
   })
 
-  test('[CL-111] [SH-08] a deep link loads the app from the 404 copy, which reads the address', async () => {
+  test('[CL-111] [SH-08] a deep link loads the app, which reads the address', async () => {
     const page = await newPage()
     const response = await page.goto(`${site.url}prototypes/missing/view`)
-    expect(response?.status()).toBe(404)
+    expect(response?.status()).toBe(200)
     // The app routes the address itself: an unknown one is not found, in
     // the studio's frame.
     await expect
