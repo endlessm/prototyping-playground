@@ -232,6 +232,13 @@ function start(edge: ViewportEdge, event: PointerEvent) {
   style.userSelect = 'none'
 }
 onBeforeUnmount(() => end?.(false))
+// Leaving the artifact mid-drag drops the drag at once: the outgoing page
+// can stay on screen a moment, and a release there must not ask for a size.
+const router = useRouter()
+watch(
+  () => router.currentRoute.value.params.artifactId,
+  () => end?.(false),
+)
 // A size that goes away mid-drag, such as on Back to a view without one,
 // takes its handles with it, and the drag ends there.
 watch(
